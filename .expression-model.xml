@@ -1,0 +1,481 @@
+<expression-model><expression-tree>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.studRefNum" type="java.lang.String">
+		<name>studRefNum</name>
+		<display-name>Stud Ref Num</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["studRefNum.field"]' type="java.lang.String">
+		<name>studRefNum.field</name>
+		<display-name>Stud Ref Num.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["studRefNum.operator"]' type="java.lang.String">
+		<name>studRefNum.operator</name>
+		<display-name>Stud Ref Num.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields.studRefNum" type="java.lang.String">
+		<name>studRefNum</name>
+		<display-name>Stud Ref Num</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["studRefNum.field"]' type="java.lang.String">
+		<name>studRefNum.field</name>
+		<display-name>Stud Ref Num.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["studRefNum.operator"]' type="java.lang.String">
+		<name>studRefNum.operator</name>
+		<display-name>Stud Ref Num.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.forenames" type="java.lang.String">
+		<name>forenames</name>
+		<display-name>Forenames</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["forenames.field"]' type="java.lang.String">
+		<name>forenames.field</name>
+		<display-name>Forenames.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["forenames.operator"]' type="java.lang.String">
+		<name>forenames.operator</name>
+		<display-name>Forenames.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields.forenames" type="java.lang.String">
+		<name>forenames</name>
+		<display-name>Forenames</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["forenames.field"]' type="java.lang.String">
+		<name>forenames.field</name>
+		<display-name>Forenames.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["forenames.operator"]' type="java.lang.String">
+		<name>forenames.operator</name>
+		<display-name>Forenames.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.forenames" type="java.lang.String">
+		<name>forenames</name>
+		<display-name>Forenames</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["forenames.field"]' type="java.lang.String">
+		<name>forenames.field</name>
+		<display-name>Forenames.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["forenames.operator"]' type="java.lang.String">
+		<name>forenames.operator</name>
+		<display-name>Forenames.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields.forenames" type="java.lang.String">
+		<name>forenames</name>
+		<display-name>Forenames</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["forenames.field"]' type="java.lang.String">
+		<name>forenames.field</name>
+		<display-name>Forenames.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["forenames.operator"]' type="java.lang.String">
+		<name>forenames.operator</name>
+		<display-name>Forenames.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.surname" type="java.lang.String">
+		<name>surname</name>
+		<display-name>Surname</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["surname.field"]' type="java.lang.String">
+		<name>surname.field</name>
+		<display-name>Surname.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["surname.operator"]' type="java.lang.String">
+		<name>surname.operator</name>
+		<display-name>Surname.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields.surname" type="java.lang.String">
+		<name>surname</name>
+		<display-name>Surname</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["surname.field"]' type="java.lang.String">
+		<name>surname.field</name>
+		<display-name>Surname.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["surname.operator"]' type="java.lang.String">
+		<name>surname.operator</name>
+		<display-name>Surname.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.instCode" type="java.lang.String">
+		<name>instCode</name>
+		<display-name>Inst Code</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["instCode.field"]' type="java.lang.String">
+		<name>instCode.field</name>
+		<display-name>Inst Code.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["instCode.operator"]' type="java.lang.String">
+		<name>instCode.operator</name>
+		<display-name>Inst Code.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields.instCode" type="java.lang.String">
+		<name>instCode</name>
+		<display-name>Inst Code</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["instCode.field"]' type="java.lang.String">
+		<name>instCode.field</name>
+		<display-name>Inst Code.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["instCode.operator"]' type="java.lang.String">
+		<name>instCode.operator</name>
+		<display-name>Inst Code.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.instName" type="java.lang.String">
+		<name>instName</name>
+		<display-name>Inst Name</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["instName.field"]' type="java.lang.String">
+		<name>instName.field</name>
+		<display-name>Inst Name.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["instName.operator"]' type="java.lang.String">
+		<name>instName.operator</name>
+		<display-name>Inst Name.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields.instName" type="java.lang.String">
+		<name>instName</name>
+		<display-name>Inst Name</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["instName.field"]' type="java.lang.String">
+		<name>instName.field</name>
+		<display-name>Inst Name.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["instName.operator"]' type="java.lang.String">
+		<name>instName.operator</name>
+		<display-name>Inst Name.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.crseCode" type="java.lang.String">
+		<name>crseCode</name>
+		<display-name>Crse Code</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["crseCode.field"]' type="java.lang.String">
+		<name>crseCode.field</name>
+		<display-name>Crse Code.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["crseCode.operator"]' type="java.lang.String">
+		<name>crseCode.operator</name>
+		<display-name>Crse Code.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields.crseCode" type="java.lang.String">
+		<name>crseCode</name>
+		<display-name>Crse Code</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["crseCode.field"]' type="java.lang.String">
+		<name>crseCode.field</name>
+		<display-name>Crse Code.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["crseCode.operator"]' type="java.lang.String">
+		<name>crseCode.operator</name>
+		<display-name>Crse Code.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.crseName" type="java.lang.String">
+		<name>crseName</name>
+		<display-name>Crse Name</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["crseName.field"]' type="java.lang.String">
+		<name>crseName.field</name>
+		<display-name>Crse Name.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["crseName.operator"]' type="java.lang.String">
+		<name>crseName.operator</name>
+		<display-name>Crse Name.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields.crseName" type="java.lang.String">
+		<name>crseName</name>
+		<display-name>Crse Name</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["crseName.field"]' type="java.lang.String">
+		<name>crseName.field</name>
+		<display-name>Crse Name.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["crseName.operator"]' type="java.lang.String">
+		<name>crseName.operator</name>
+		<display-name>Crse Name.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.nino" type="java.lang.String">
+		<name>nino</name>
+		<display-name>Nino</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["nino.field"]' type="java.lang.String">
+		<name>nino.field</name>
+		<display-name>Nino.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["nino.operator"]' type="java.lang.String">
+		<name>nino.operator</name>
+		<display-name>Nino.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields.nino" type="java.lang.String">
+		<name>nino</name>
+		<display-name>Nino</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["nino.field"]' type="java.lang.String">
+		<name>nino.field</name>
+		<display-name>Nino.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["nino.operator"]' type="java.lang.String">
+		<name>nino.operator</name>
+		<display-name>Nino.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.slc_ref_no" type="java.lang.String">
+		<name>slc_ref_no</name>
+		<display-name>Slc_ref_no</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["slc_ref_no.field"]' type="java.lang.String">
+		<name>slc_ref_no.field</name>
+		<display-name>Slc_ref_no.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["slc_ref_no.operator"]' type="java.lang.String">
+		<name>slc_ref_no.operator</name>
+		<display-name>Slc_ref_no.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields.slc_ref_no" type="java.lang.String">
+		<name>slc_ref_no</name>
+		<display-name>Slc_ref_no</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["slc_ref_no.field"]' type="java.lang.String">
+		<name>slc_ref_no.field</name>
+		<display-name>Slc_ref_no.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["slc_ref_no.operator"]' type="java.lang.String">
+		<name>slc_ref_no.operator</name>
+		<display-name>Slc_ref_no.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.dob" type="java.lang.String">
+		<name>dob</name>
+		<display-name>Dob</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["dob.field"]' type="java.lang.String">
+		<name>dob.field</name>
+		<display-name>Dob.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["dob.operator"]' type="java.lang.String">
+		<name>dob.operator</name>
+		<display-name>Dob.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields.dob" type="java.lang.String">
+		<name>dob</name>
+		<display-name>Dob</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["dob.field"]' type="java.lang.String">
+		<name>dob.field</name>
+		<display-name>Dob.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["dob.operator"]' type="java.lang.String">
+		<name>dob.operator</name>
+		<display-name>Dob.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.postCode" type="java.lang.String">
+		<name>postCode</name>
+		<display-name>Post Code</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["postCode.field"]' type="java.lang.String">
+		<name>postCode.field</name>
+		<display-name>Post Code.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["postCode.operator"]' type="java.lang.String">
+		<name>postCode.operator</name>
+		<display-name>Post Code.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields.postCode" type="java.lang.String">
+		<name>postCode</name>
+		<display-name>Post Code</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["postCode.field"]' type="java.lang.String">
+		<name>postCode.field</name>
+		<display-name>Post Code.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["postCode.operator"]' type="java.lang.String">
+		<name>postCode.operator</name>
+		<display-name>Post Code.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.dateDue" type="java.lang.String">
+		<name>dateDue</name>
+		<display-name>Date Due</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["dateDue.field"]' type="java.lang.String">
+		<name>dateDue.field</name>
+		<display-name>Date Due.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["dateDue.operator"]' type="java.lang.String">
+		<name>dateDue.operator</name>
+		<display-name>Date Due.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields.dateDue" type="java.lang.String">
+		<name>dateDue</name>
+		<display-name>Date Due</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["dateDue.field"]' type="java.lang.String">
+		<name>dateDue.field</name>
+		<display-name>Date Due.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["dateDue.operator"]' type="java.lang.String">
+		<name>dateDue.operator</name>
+		<display-name>Date Due.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.dateReceived" type="java.lang.String">
+		<name>dateReceived</name>
+		<display-name>Date Received</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["dateReceived.field"]' type="java.lang.String">
+		<name>dateReceived.field</name>
+		<display-name>Date Received.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["dateReceived.operator"]' type="java.lang.String">
+		<name>dateReceived.operator</name>
+		<display-name>Date Received.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields.dateReceived" type="java.lang.String">
+		<name>dateReceived</name>
+		<display-name>Date Received</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["dateReceived.field"]' type="java.lang.String">
+		<name>dateReceived.field</name>
+		<display-name>Date Received.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["dateReceived.operator"]' type="java.lang.String">
+		<name>dateReceived.operator</name>
+		<display-name>Date Received.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.taskType" type="java.lang.String">
+		<name>taskType</name>
+		<display-name>Task Type</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["taskType.field"]' type="java.lang.String">
+		<name>taskType.field</name>
+		<display-name>Task Type.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["taskType.operator"]' type="java.lang.String">
+		<name>taskType.operator</name>
+		<display-name>Task Type.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields.taskType" type="java.lang.String">
+		<name>taskType</name>
+		<display-name>Task Type</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["taskType.field"]' type="java.lang.String">
+		<name>taskType.field</name>
+		<display-name>Task Type.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["taskType.operator"]' type="java.lang.String">
+		<name>taskType.operator</name>
+		<display-name>Task Type.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.taskstatus" type="java.lang.String">
+		<name>taskstatus</name>
+		<display-name>Taskstatus</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["taskstatus.field"]' type="java.lang.String">
+		<name>taskstatus.field</name>
+		<display-name>Taskstatus.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["taskstatus.operator"]' type="java.lang.String">
+		<name>taskstatus.operator</name>
+		<display-name>Taskstatus.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields.taskstatus" type="java.lang.String">
+		<name>taskstatus</name>
+		<display-name>Taskstatus</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["taskstatus.field"]' type="java.lang.String">
+		<name>taskstatus.field</name>
+		<display-name>Taskstatus.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["taskstatus.operator"]' type="java.lang.String">
+		<name>taskstatus.operator</name>
+		<display-name>Taskstatus.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.workQueue" type="java.lang.String">
+		<name>workQueue</name>
+		<display-name>Work Queue</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["workQueue.field"]' type="java.lang.String">
+		<name>workQueue.field</name>
+		<display-name>Work Queue.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["workQueue.operator"]' type="java.lang.String">
+		<name>workQueue.operator</name>
+		<display-name>Work Queue.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields.workQueue" type="java.lang.String">
+		<name>workQueue</name>
+		<display-name>Work Queue</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["workQueue.field"]' type="java.lang.String">
+		<name>workQueue.field</name>
+		<display-name>Work Queue.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["workQueue.operator"]' type="java.lang.String">
+		<name>workQueue.operator</name>
+		<display-name>Work Queue.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.taskTypeDisplayLabel" type="java.lang.String">
+		<name>taskTypeDisplayLabel</name>
+		<display-name>Task Type Display Label</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["taskTypeDisplayLabel.field"]' type="java.lang.String">
+		<name>taskTypeDisplayLabel.field</name>
+		<display-name>Task Type Display Label.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["taskTypeDisplayLabel.operator"]' type="java.lang.String">
+		<name>taskTypeDisplayLabel.operator</name>
+		<display-name>Task Type Display Label.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields.taskTypeDisplayLabel" type="java.lang.String">
+		<name>taskTypeDisplayLabel</name>
+		<display-name>Task Type Display Label</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["taskTypeDisplayLabel.field"]' type="java.lang.String">
+		<name>taskTypeDisplayLabel.field</name>
+		<display-name>Task Type Display Label.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["taskTypeDisplayLabel.operator"]' type="java.lang.String">
+		<name>taskTypeDisplayLabel.operator</name>
+		<display-name>Task Type Display Label.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.category" type="java.lang.String">
+		<name>category</name>
+		<display-name>Category</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["category.field"]' type="java.lang.String">
+		<name>category.field</name>
+		<display-name>Category.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["category.operator"]' type="java.lang.String">
+		<name>category.operator</name>
+		<display-name>Category.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields.category" type="java.lang.String">
+		<name>category</name>
+		<display-name>Category</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["category.field"]' type="java.lang.String">
+		<name>category.field</name>
+		<display-name>Category.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["category.operator"]' type="java.lang.String">
+		<name>category.operator</name>
+		<display-name>Category.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.categoryDisplayLabel" type="java.lang.String">
+		<name>categoryDisplayLabel</name>
+		<display-name>Category Display Label</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["categoryDisplayLabel.field"]' type="java.lang.String">
+		<name>categoryDisplayLabel.field</name>
+		<display-name>Category Display Label.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields["categoryDisplayLabel.operator"]' type="java.lang.String">
+		<name>categoryDisplayLabel.operator</name>
+		<display-name>Category Display Label.operator</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields.categoryDisplayLabel" type="java.lang.String">
+		<name>categoryDisplayLabel</name>
+		<display-name>Category Display Label</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["categoryDisplayLabel.field"]' type="java.lang.String">
+		<name>categoryDisplayLabel.field</name>
+		<display-name>Category Display Label.field</display-name>
+	</expression-node>
+	<expression-node parent-path="StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields" path='StudentTaskV2InboxResultsDefaultviewView.activeSearchQuery.refineFields["categoryDisplayLabel.operator"]' type="java.lang.String">
+		<name>categoryDisplayLabel.operator</name>
+		<display-name>Category Display Label.operator</display-name>
+	</expression-node></expression-tree></expression-model>

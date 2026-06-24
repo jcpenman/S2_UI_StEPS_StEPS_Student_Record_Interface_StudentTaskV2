@@ -1,0 +1,20 @@
+<CONFIG xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xsi:noNamespaceSchemaLocation="http://www.webmethods.com/schema/xmlImport.xsd"
+>	<CONTEXT alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.task.app">
+		<folder name="Student Task V2 Start" description="Student Task V2 Start" alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.task.app.start.page" isTaskFolder="false">
+			<Mode type="sync">
+	            <page>
+	            	<row>
+	            		<column>
+	            			<studenttaskv2___studenttaskv2start name="Task Start" alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.task.app.start.portlet">
+	                            <layout name="titlebar" value="false"/>
+	                            <layout name="border" value="false"/>            			
+	            			</studenttaskv2___studenttaskv2start>
+	                    </column>
+	                </row>
+	                <hobos/>
+	            </page>
+	        </Mode>
+        </folder>
+    </CONTEXT>
+</CONFIG>

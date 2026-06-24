@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:caf_f="http://webmethods.com/jsf/caf/core"
+	xmlns:caf_h="http://webmethods.com/jsf/caf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:h="http://xmlns.jcp.org/jsf/html">
+<ui:composition>
+	<caf_f:view pageManagedBean="StudentTaskV2InboxBarDefaultviewView"
+		preferencesBean="StudentTaskV2InboxBar">
+		<caf_f:design-time-attribute name="taskTypeID"
+			value="2FAD9E78-AD6F-50D2-FA3B-628375B5C488"></caf_f:design-time-attribute>
+		<caf_f:design-time-attribute name="taskPortletType"
+			value="taskInboxBar"></caf_f:design-time-attribute>
+		<caf_f:design-time-attribute name="portlet"
+			value="StudentTaskV2InboxBar"></caf_f:design-time-attribute>
+		<caf_h:form
+			defaultFocus="#{activePageBean.searchBarControl.defaultFocusId}"
+			defaultCommand="#{activePageBean.searchBarControl.defaultCommandId}"
+			id="searchBarForm" enctype="application/x-www-form-urlencoded"
+			requireSessionToken="true" validateOnBlur="false">
+			<caf_h:formattedMessages globalOnly="true">
+				<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+			</caf_h:formattedMessages>
+			<caf_h:panelStaticRow id="staticRow">
+				<caf_h:panelStaticCell id="staticCell">
+					<caf_h:outputText value="My" raw="true" id="htmlOutputText"
+						style="font-size:25px;&#10;	"
+						rendered="#{empty StudentTaskV2InboxBarDefaultviewView.studentTaskV2InboxBar.headerTitle}"
+						escape="true"></caf_h:outputText>
+					<caf_h:outputText
+						value="#{StudentTaskV2InboxBarDefaultviewView.studentTaskV2InboxBar.headerTitle}"
+						raw="false" id="htmlOutputText1"
+						style="font-size:25px;&#10;margin-bottom:10px;" rendered="true"
+						escape="true"></caf_h:outputText>
+					<caf_h:outputText value="Inbox" raw="false" id="htmlOutputText2"
+						rendered="true" escape="true"
+						style="font-size:25px;&#10;margin-left:10px;"></caf_h:outputText>
+				</caf_h:panelStaticCell>
+			</caf_h:panelStaticRow>
+			<caf_h:panelSearchBar keywordsFieldAvailable="false"
+				id="searchBarControl" advancedSearchAvailable="false"
+				useOrConditionAvailable="false"
+				searchOptionsManager="#{activePageBean.searchOptionsManager}"
+				searchQueryFactory="#{activePageBean.searchQueryFactory}"
+				savedSearchProvider="#{activePageBean.savedSearchProvider}"
+				buildQueryStringAction="#{activePageBean.doSearch}"
+				saveSearchAvailable="true" userSearchOptionsAvailable="true"
+				refineSearchButtonAvailable="true" clearFormButtonAvailable="true">
+				<f:facet name="refinePanel">
+					<caf_h:panelBlock id="blockPanel">
+						<caf_h:panelStaticRow style="min-width: 800px" id="staticRow"
+							width="100%">
+							<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+							<caf_h:panelStaticCell width="50%" id="studentDetailsStaticCell"
+								rendered="true">
+								<caf_h:panelPropertyGroup id="studDetailsPropertyGroup"
+									rendered="true">
+									<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+									<f:facet name="label">
+										<caf_h:outputText id="detailsOutputText"
+											value='STUDENT DETAILS' rendered="true" escape="true"
+											raw="false"></caf_h:outputText>
+									</f:facet>
+									<caf_h:panelPropertyLine label="STUDENT REFERENCE NUMBER"
+										id="studRefNumPropertyLine">
+										<caf_h:inputText width="input20"
+											id="studentReferenceNumberTextField" tabindex="1"
+											readonly="false" disabled="false" immediate="false"
+											value="#{StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.studRefNum}"></caf_h:inputText>
+									</caf_h:panelPropertyLine>
+									<caf_h:panelPropertyLine label="FORENAME(S)"
+										id="forenamePropertyLine">
+										<caf_h:inputText width="input20" id="fornameInputText"
+											tabindex="2" readonly="false" disabled="false"
+											immediate="false"
+											value="#{StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.forenames}"
+											onblur="value=value.toUpperCase()">
+
+										</caf_h:inputText>
+									</caf_h:panelPropertyLine>
+									<caf_h:panelPropertyLine label="SURNAME"
+										id="surnamePropertyLine">
+										<caf_h:inputText width="input20" id="surnamesInputText"
+											tabindex="3" readonly="false" disabled="false"
+											immediate="false"
+											value="#{StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.surname}"
+											onblur="value=value.toUpperCase()"></caf_h:inputText>
+									</caf_h:panelPropertyLine>
+									<caf_h:panelPropertyLine label="DATE OF BIRTH"
+										id="dobPropertyLine">
+										<caf_h:inputText width="input20" id="dobInputText"
+											tabindex="4" readonly="false" disabled="false"
+											immediate="false"
+											value="#{StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.dob}"
+											rendered="true"></caf_h:inputText>
+										<caf_h:outputText value="In the format DD/MM/YYYY" raw="false"
+											id="dobOutputText" style="margin-left:10px;" rendered="true"
+											escape="true"></caf_h:outputText>
+									</caf_h:panelPropertyLine>
+									<caf_h:panelPropertyLine label="NI NUMBER"
+										id="ninoPropertyLine" rendered="true">
+										<caf_h:inputText width="input20" id="ninoInputText"
+											tabindex="5" readonly="false" disabled="false"
+											immediate="false"
+											value="#{StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.nino}"
+											rendered="true" onblur="value=value.toUpperCase()"></caf_h:inputText>
+									</caf_h:panelPropertyLine>
+									<caf_h:panelPropertyLine label="SLC REFERENCE"
+										id="slcPropertyLine" rendered="true">
+										<caf_h:inputText width="input20" id="slcInputText"
+											tabindex="6" readonly="false" disabled="false"
+											immediate="false"
+											value="#{StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.slc_ref_no}"
+											rendered="true" onblur="value=value.toUpperCase()"></caf_h:inputText>
+									</caf_h:panelPropertyLine>
+									<caf_h:panelPropertyLine label="POST CODE"
+										id="pCodePropertyLine" rendered="true">
+										<caf_h:inputText width="input20" id="pCodeInputText"
+											tabindex="7" readonly="false" disabled="false"
+											immediate="false"
+											value="#{StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.postCode}"
+											rendered="true" onblur="value=value.toUpperCase()"></caf_h:inputText>
+									</caf_h:panelPropertyLine>
+								</caf_h:panelPropertyGroup>
+								<caf_h:panelPropertyGroup id="searchOptionsPropertyGroup"
+									rendered="true" disabled="false">
+									<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+									<f:facet name="label">
+										<caf_h:outputText id="workItemOutputText"
+											value='SEARCH OPTIONS' rendered="true" escape="true"
+											raw="false"></caf_h:outputText>
+									</f:facet>
+									<caf_h:panelPropertyLine label="HIDE ACCEPTED BY OTHERS"
+										id="accByOthPropertyLine" rendered="true">
+										<caf_h:selectBooleanCheckbox id="accByOthBooleanCheckbox"
+											tabindex="-1"
+											value="#{StudentTaskV2InboxBarDefaultviewView.studentTaskV2InboxBar.hideAcceptedByOthers}" immediate="true" selected="true">
+											<caf_f:convertBoolean></caf_f:convertBoolean>
+										</caf_h:selectBooleanCheckbox>
+
+
+									</caf_h:panelPropertyLine>
+									<caf_h:panelPropertyLine label="HIDE OPTIONAL RESULTS COLUMNS"
+										id="optResColPropertyLine" rendered="true">
+										<caf_h:selectBooleanCheckbox id="htmlSelectBooleanCheckbox2"
+											value="#{StudentTaskV2InboxBarDefaultviewView.studentTaskV2InboxBar.hideNonSearchableColumns}"
+											rendered="true" disabled="false" readonly="false"
+											tabindex="-1" immediate="true" selected="true"
+											required="false" useClientSideValidation="true">
+											<caf_f:convertBoolean></caf_f:convertBoolean>
+										</caf_h:selectBooleanCheckbox>
+
+
+									</caf_h:panelPropertyLine>
+								</caf_h:panelPropertyGroup>
+							</caf_h:panelStaticCell>
+							<caf_h:panelStaticCell width="50%" id="crseDetailsStaticCell"
+								rendered="true">
+								<caf_h:panelPropertyGroup id="crseDetailsPropertyGroup"
+									rendered="true">
+									<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+									<f:facet name="label">
+										<caf_h:outputText id="htmlOutputText" value='COURSE DETAILS'></caf_h:outputText>
+									</f:facet>
+									<caf_h:panelPropertyLine label="INSTITUTION CODE"
+										id="instCodePropertyLine" rendered="true">
+										<caf_h:inputText width="input10" id="instCodeTextField"
+											tabindex="8" readonly="false" disabled="false"
+											immediate="false"
+											value="#{StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.instCode}"
+											rendered="true" onblur="value=value.toUpperCase()"></caf_h:inputText>
+									</caf_h:panelPropertyLine>
+									<caf_h:panelPropertyLine label="INSTITUTION NAME"
+										id="instNamePropertyLine2" rendered="true">
+										<caf_h:inputText width="input20" id="instNameInputText"
+											tabindex="9" readonly="false" disabled="false"
+											immediate="false"
+											value="#{StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.instName}"
+											rendered="true" onblur="value=value.toUpperCase()"></caf_h:inputText>
+									</caf_h:panelPropertyLine>
+									<caf_h:panelPropertyLine label="COURSE CODE"
+										id="crseCodePropertyLine" rendered="true">
+										<caf_h:inputText width="input10" id="crseCodeInputText"
+											tabindex="10" readonly="false" disabled="false"
+											immediate="false"
+											value="#{StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.crseCode}"
+											rendered="true" onblur="value=value.toUpperCase()"></caf_h:inputText>
+									</caf_h:panelPropertyLine>
+									<caf_h:panelPropertyLine label="COURSE NAME"
+										id="crseNamePropertyLine" rendered="true">
+										<caf_h:inputText width="input20" id="crseNameInputText"
+											tabindex="11" readonly="false" disabled="false"
+											immediate="false"
+											value="#{StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.crseName}"
+											rendered="true" onblur="value=value.toUpperCase()"></caf_h:inputText>
+
+									</caf_h:panelPropertyLine>
+								</caf_h:panelPropertyGroup>
+								<caf_h:panelPropertyGroup id="workItemPropertyGroup"
+									rendered="true">
+									<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+									<f:facet name="label">
+										<caf_h:outputText id="workItemOutputText2"
+											value='WORK ITEM DETAILS' rendered="true" escape="true"
+											raw="false"></caf_h:outputText>
+									</f:facet>
+									<caf_h:panelPropertyLine label="STATUS" id="statusPropertyLine"
+										rendered="true">
+										<caf_h:selectOneMenu width="input20" disabledClass="disabled"
+											enabledClass="enabled" id="statusSelectOneMenu"
+											rendered="true" tabindex="12" disabled="false"
+											readonly="false"
+											value="#{StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.taskstatus}"
+											sortByLabel="false" immediate="false">
+											<caf_f:selectItem id="selectItem" rendered="true"
+												itemDisabled="false" itemLabel="Any"></caf_f:selectItem>
+											<caf_f:selectItems id="selectItems1" rendered="true"
+												value="#{StudentTaskV2InboxBarDefaultviewView.taskStatusesProvider}"></caf_f:selectItems>
+										</caf_h:selectOneMenu>
+
+									</caf_h:panelPropertyLine>
+									<caf_h:panelDisableable id="disableablePanel"
+										disabled="#{StudentTaskV2InboxBarDefaultviewView.studentTaskV2InboxBar.taskType ne null and StudentTaskV2InboxBarDefaultviewView.studentTaskV2InboxBar.taskType ne '' and StudentTaskV2InboxBarDefaultviewView.studentTaskV2InboxBar.taskType ne 'NOTSPECIFIED' and StudentTaskV2InboxBarDefaultviewView.studentTaskV2InboxBar.taskType ne'LOGIN'}">
+										<caf_h:panelPropertyLine label="TASK TYPE"
+											id="instNamePropertyLine" rendered="true">
+
+											<caf_h:selectOneMenu width="input20" disabledClass="disabled"
+												enabledClass="enabled" id="htmlSelectOneMenu1"
+												value="#{StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.taskType}"
+												immediate="false" sortByLabel="false">
+												<caf_f:selectItem id="selectItem2" itemLabel="Any"
+													itemDisabled="false"></caf_f:selectItem>
+												<caf_f:selectItems id="selectItems3"
+													value="#{StudentTaskV2InboxBarDefaultviewView.appTypesProvider}"></caf_f:selectItems>
+											</caf_h:selectOneMenu>
+										</caf_h:panelPropertyLine>
+									</caf_h:panelDisableable>
+									
+									<caf_h:panelPropertyLine label="WORK QUEUE"
+										id="workQPropertyLine" rendered="true">
+										<caf_h:selectOneMenu width="input20" disabledClass="disabled"
+											enabledClass="enabled" id="htmlSelectOneMenu2"
+											value="#{StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.workQueue}"
+											immediate="false" sortByLabel="false">
+											<caf_f:selectItem id="selectItem3" itemLabel="All Available"
+												itemDisabled="false"></caf_f:selectItem>
+											<caf_f:selectItems id="selectItems4"
+												value="#{StudentTaskV2InboxBarDefaultviewView.availableWorkQsProvider}"></caf_f:selectItems>
+										</caf_h:selectOneMenu>
+
+									</caf_h:panelPropertyLine>
+									<caf_h:panelPropertyLine label="CATEGORY"
+										id="categoryPropertyLine"
+										rendered="#{StudentTaskV2InboxBarDefaultviewView.studentTaskV2InboxBar.taskType ne 'STUDENTADHOCQA' and StudentTaskV2InboxBarDefaultviewView.studentTaskV2InboxBar.taskType ne 'STUDENTADHOCQAREWORK'}">
+										<caf_h:selectOneMenu width="input20" disabledClass="disabled"
+											enabledClass="enabled" id="categorySelectOneMenu"
+											rendered="true" tabindex="14"
+											value="#{StudentTaskV2InboxBarDefaultviewView.activeSearchQuery.refineFields.category}"
+											sortByLabel="false" immediate="false">
+											<caf_f:selectItem id="selectItem1" value="Any"
+												itemLabel="Any" itemDisabled="false" itemEscaped="true"></caf_f:selectItem>
+											<caf_f:selectItems id="selectItems2"
+												value="#{StudentTaskV2InboxBarDefaultviewView.categoriesByTaskTypeProvider}"></caf_f:selectItems>
+										</caf_h:selectOneMenu>
+
+
+									</caf_h:panelPropertyLine>
+								</caf_h:panelPropertyGroup>
+								<caf_h:panelStaticRow id="lastSearchStaticRow" rendered="false">
+									<caf_h:panelStaticCell id="lastSearchStaticCell">
+										<caf_h:outputText value="Last Search State" raw="false"
+											id="lastSearchOutputText" rendered="true" escape="true"></caf_h:outputText>
+										<caf_h:outputText value="insert text here" raw="false"
+											id="lastSearchOutputText2" style="margin-left:10px;"
+											rendered="true" escape="true"></caf_h:outputText>
+									</caf_h:panelStaticCell>
+								</caf_h:panelStaticRow>
+							</caf_h:panelStaticCell>
+						</caf_h:panelStaticRow>
+						<caf_h:panelStaticRow id="staticRow4" rendered="false">
+							<caf_h:panelStaticCell width="45%" id="staticCell">
+								<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+								<caf_h:panelPropertyGroup id="groupTaskInfo">
+									<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+									<f:facet name="label">
+										<caf_h:outputText id="htmlOutputText2"
+											value='#{activePreferencesBean.portletResourcesProvider["inbox.refine.group.info.label"]}'></caf_h:outputText>
+									</f:facet>
+									<caf_h:panelStaticRow id="staticRow1">
+										<caf_h:panelStaticCell width="40%" id="staticCell3">
+											<caf_h:outputText styleClass="portlet-form-field-label"
+												id="htmlOutputText1"
+												value='#{activePreferencesBean.portletResourcesProvider["inbox.refine.task.id.label"]}:'></caf_h:outputText>
+										</caf_h:panelStaticCell>
+										<caf_h:panelStaticCell id="staticCell4" align="left">
+											<caf_h:inputText id="htmlInputText"
+												value="#{activePageBean.activeSearchQuery.refineFields.taskID}"
+												width="input10"></caf_h:inputText>
+										</caf_h:panelStaticCell>
+									</caf_h:panelStaticRow>
+									<caf_h:panelStaticRow id="staticRow2">
+										<caf_h:panelStaticCell width="40%" id="staticCell5">
+											<caf_h:outputText styleClass="portlet-form-field-label"
+												id="htmlOutputText4"
+												value='#{activePreferencesBean.portletResourcesProvider["inbox.refine.task.priority.label"]}:'></caf_h:outputText>
+										</caf_h:panelStaticCell>
+										<caf_h:panelStaticCell id="staticCell6" align="left">
+											<caf_h:selectOneMenu enabledClass="enabled"
+												id="htmlSelectOneMenu"
+												value="#{activePageBean.activeSearchQuery.refineFields.priority}"
+												disabledClass="disabled" width="input10">
+												<caf_f:selectItems id="selectItems"
+													value="#{activePageBean.taskPriorityMapProvider}"></caf_f:selectItems>
+											</caf_h:selectOneMenu>
+										</caf_h:panelStaticCell>
+									</caf_h:panelStaticRow>
+									<caf_h:panelStaticRow id="staticRow3">
+										<caf_h:panelStaticCell width="40%" id="staticCell7">
+											<caf_h:outputText styleClass="portlet-form-field-label"
+												id="htmlOutputText5"></caf_h:outputText>
+										</caf_h:panelStaticCell>
+										<caf_h:panelStaticCell id="staticCell8" align="left">
+											<caf_h:selectBooleanCheckbox id="htmlSelectBooleanCheckbox"
+												value="#{activePageBean.acceptedByCurrentUser}"
+												label='#{activePreferencesBean.portletResourcesProvider["inbox.refine.task.accepted.label"]}  '>
+												<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+											</caf_h:selectBooleanCheckbox>
+										</caf_h:panelStaticCell>
+									</caf_h:panelStaticRow>
+								</caf_h:panelPropertyGroup>
+							</caf_h:panelStaticCell>
+							<caf_h:panelStaticCell width="45%" id="staticCell2">
+								<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+								<caf_h:panelPropertyGroup id="groupDateRanges">
+									<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+									<f:facet name="label">
+										<caf_h:outputText id="htmlOutputText3"
+											value='#{activePreferencesBean.portletResourcesProvider["inbox.group.date.ranges"]}'></caf_h:outputText>
+									</f:facet>
+									<caf_h:inputDateRange id="createdDateRangeControl"
+										value="#{activePageBean.createdRange}"
+										label='#{activePreferencesBean.portletResourcesProvider["inbox.refine.created.label"]}'
+										layout="collapsed">
+										<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+									</caf_h:inputDateRange>
+									<caf_h:inputDateRange futureRanges="true"
+										id="expiredDateRangeControl"
+										value="#{activePageBean.expiredRange}"
+										label='#{activePreferencesBean.portletResourcesProvider["inbox.refine.expired.label"]}'
+										layout="collapsed"></caf_h:inputDateRange>
+									<caf_h:inputDateRange id="modifiedDateRangeControl"
+										value="#{activePageBean.modifiedRange}"
+										label='#{activePreferencesBean.portletResourcesProvider["inbox.refine.modified.label"]}'
+										layout="collapsed"></caf_h:inputDateRange>
+								</caf_h:panelPropertyGroup>
+							</caf_h:panelStaticCell>
+						</caf_h:panelStaticRow>
+					</caf_h:panelBlock>
+				</f:facet>
+			</caf_h:panelSearchBar>
+			<caf_h:panelStaticRow id="doSearchStaticRow">
+				<caf_h:panelStaticCell id="doSearchStaticCell">
+					<caf_h:asyncCommandHidden id="doSearchHiddenCommand"
+						rendered="true" refresh="_none" immediate="false"
+						action="#{StudentTaskV2InboxBarDefaultviewView.doSearch}"
+						disabled="false"></caf_h:asyncCommandHidden>
+					<caf_h:scriptBlock id="doSearchAndRefreshResultsScriptBlock"
+						rendered="true"
+						value="#{StudentTaskV2InboxBarDefaultviewView.searchAndRefreshResultsScript}">
+						<caf_f:design-time-attribute name="controlGetterMethod"
+							value="getDoSearchAndRefreshResultsScriptBlock"></caf_f:design-time-attribute>
+					</caf_h:scriptBlock>
+				</caf_h:panelStaticCell>
+			</caf_h:panelStaticRow>
+		</caf_h:form>
+	</caf_f:view>
+</ui:composition>
+</html>

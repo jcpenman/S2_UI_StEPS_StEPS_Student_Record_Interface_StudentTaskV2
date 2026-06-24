@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="auditEmployeeActivityWSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Core/EmployeeActivity/WSD/auditEmployeeActivityWSD" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Core/EmployeeActivity/WSD/auditEmployeeActivityWSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/STEPS_UI_Core/EmployeeActivity/WSD/auditEmployeeActivityWSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Core/EmployeeActivity/WSD/auditEmployeeActivityWSD">
+          <xsd:complexType name="auditEmployeeActivity">
+            <xsd:sequence>
+              <xsd:element name="username" nillable="true" type="xsd:string"/>
+              <xsd:element name="workType" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="auditEmployeeActivityResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+              <xsd:element name="row_count" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="auditEmployeeActivity" type="tns:auditEmployeeActivity"/>
+			<xsd:element name="auditEmployeeActivityResponse" type="tns:auditEmployeeActivityResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="auditEmployeeActivityWSD_PortType_auditEmployeeActivity">
+    <wsdl:part name="parameters" element="tns:auditEmployeeActivity">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="auditEmployeeActivityWSD_PortType_auditEmployeeActivityResponse">
+    <wsdl:part name="parameters" element="tns:auditEmployeeActivityResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="auditEmployeeActivityWSD_PortType">
+    <wsdl:operation name="auditEmployeeActivity">
+      <wsdl:input message="tns:auditEmployeeActivityWSD_PortType_auditEmployeeActivity">
+    </wsdl:input>
+      <wsdl:output message="tns:auditEmployeeActivityWSD_PortType_auditEmployeeActivityResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Core_EmployeeActivity_WSD_auditEmployeeActivityWSD_Binder" type="tns:auditEmployeeActivityWSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="auditEmployeeActivity">
+      <soap:operation soapAction="STEPS_UI_Core_EmployeeActivity_WSD_auditEmployeeActivityWSD_Binder_auditEmployeeActivity" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="auditEmployeeActivityWSD">
+    <wsdl:port name="STEPS_UI_Core_EmployeeActivity_WSD_auditEmployeeActivityWSD_Port" binding="tns:STEPS_UI_Core_EmployeeActivity_WSD_auditEmployeeActivityWSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Core.EmployeeActivity.WSD:auditEmployeeActivityWSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

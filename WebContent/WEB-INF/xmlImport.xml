@@ -1,0 +1,3 @@
+<CONFIG xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.webmethods.com/schema/xmlImport.xsd">
+	<include include="/WEB-INF/shells/page_xhtml.xml"></include>
+<include include="/WEB-INF/tasks/2FAD9E78-AD6F-50D2-FA3B-628375B5C488/taskDefinition.xml"></include></CONFIG>

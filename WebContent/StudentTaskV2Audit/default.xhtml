@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:caf_f="http://webmethods.com/jsf/caf/core"
+	xmlns:caf_h="http://webmethods.com/jsf/caf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:h="http://xmlns.jcp.org/jsf/html">
+<ui:composition>
+	<caf_f:view pageManagedBean="StudentTaskV2AuditDefaultviewView"
+		preferencesBean="StudentTaskV2Audit">
+		<caf_f:design-time-attribute name="taskTypeID"
+			value="2FAD9E78-AD6F-50D2-FA3B-628375B5C488"></caf_f:design-time-attribute>
+		<caf_f:design-time-attribute name="taskPortletType"
+			value="taskAuditView"></caf_f:design-time-attribute>
+		<caf_f:design-time-attribute name="portlet" value="StudentTaskV2Audit"></caf_f:design-time-attribute>
+		<caf_h:formattedMessages globalOnly="true"></caf_h:formattedMessages>
+		<caf_f:logicIf id="if"
+			value="#{StudentTaskV2AuditDefaultviewView.studentTaskV21.canUserViewTaskData}">
+			<caf_h:form defaultFocus="_first" id="defaultForm">
+				<caf_h:panelPropertyGroup id="propertyGroup" label="Task Audit Log">
+					<f:facet name="label"></f:facet>
+					<caf_h:dataTable
+						rowClasses="portlet-section-body,portlet-section-alternate"
+						id="AuditTable"
+						value="#{StudentTaskV2AuditDefaultviewView.taskAuditListProvider}"
+						var="row" rows="50" headerClass="portlet-section-subheader"
+						footerClass="portlet-section-footer"
+						selectedRowClass="portlet-section-selected" width="100%">
+						<f:facet name="caption"></f:facet>
+						<f:facet name="header"></f:facet>
+						<f:facet name="footer">
+							<caf_h:dataPrevNext id="prevNext">
+								<caf_h:panelBlock id="blockPanel">
+									<caf_h:dataTotal id="dataTotal"></caf_h:dataTotal>
+								</caf_h:panelBlock>
+							</caf_h:dataPrevNext>
+						</f:facet>
+						<f:facet name="empty"></f:facet>
+						<caf_h:columnStandard width="10%" id="id">
+							<f:facet name="header">
+								<caf_h:outputText id="htmlOutputText1" value="ID"></caf_h:outputText>
+							</f:facet>
+							<caf_h:outputText id="htmlOutputText"
+								value="#{StudentTaskV2AuditDefaultviewView.taskAuditDisplayProvider.ID}"></caf_h:outputText>
+						</caf_h:columnStandard>
+						<caf_h:columnStandard width="20%" id="operation">
+							<f:facet name="header">
+								<caf_h:outputText id="htmlOutputText4" value="Operation"></caf_h:outputText>
+							</f:facet>
+							<caf_f:logicIf id="if"
+								value="#{empty StudentTaskV2AuditDefaultviewView.taskAuditDisplayProvider.differences}">
+								<caf_h:outputText id="operationText"
+									value="#{StudentTaskV2AuditDefaultviewView.taskAuditDisplayProvider.operationDisplayName}"></caf_h:outputText>
+							</caf_f:logicIf>
+							<caf_f:logicElse id="else" value="true">
+								<caf_h:oneWayToggleLink for="popupAuditDiff"
+									id="oneWayToggleLink" way="show">
+									<caf_h:outputText id="operationTextLink"
+										value="#{StudentTaskV2AuditDefaultviewView.taskAuditDisplayProvider.operationDisplayName}"></caf_h:outputText>
+								</caf_h:oneWayToggleLink>
+							</caf_f:logicElse>
+							<caf_h:modalDialog progressFlashOnComplete="false"
+								id="popupAuditDiff">
+								<f:facet name="title">
+									<caf_h:outputText id="htmlOutputText2"
+										value="Task Update Details"></caf_h:outputText>
+								</f:facet>
+								<f:facet name="submit"></f:facet>
+								<f:facet name="cancel">
+									<caf_h:oneWayToggleButton for="popupAuditDiff"
+										id="oneWayToggleButton" way="hide">
+										<caf_h:outputText id="htmlOutputText3" value="Close"></caf_h:outputText>
+									</caf_h:oneWayToggleButton>
+								</f:facet>
+								<f:facet name="other"></f:facet>
+								<caf_h:dataListbox var="row" rows="1000" size="10"
+									width="input40" id="listbox"
+									value="#{StudentTaskV2AuditDefaultviewView.taskAuditDisplayProvider.differences}">
+									<caf_h:outputText id="htmlOutputText" value="#{row}"
+										escape="false"></caf_h:outputText>
+								</caf_h:dataListbox>
+							</caf_h:modalDialog>
+						</caf_h:columnStandard>
+						<caf_h:columnStandard width="20%" id="createdDate">
+							<f:facet name="header">
+								<caf_h:outputText id="htmlOutputText6" value="Created Date"></caf_h:outputText>
+							</f:facet>
+							<caf_h:outputText id="htmlOutputText5"
+								value="#{StudentTaskV2AuditDefaultviewView.taskAuditDisplayProvider.date}">
+								<caf_f:convertFormattedDateTime displayTime="true"
+									timePrecision="0"
+									pattern='#{portletUserAttributes["user.default.date.format"]}'
+									timeZone='#{portletUserAttributes["user.default.time_zone"]}'
+									patternTime='#{portletUserAttributes["user.default.time.format"]}'></caf_f:convertFormattedDateTime>
+							</caf_h:outputText>
+						</caf_h:columnStandard>
+						<caf_h:columnStandard width="20%" id="sourceName">
+							<f:facet name="header">
+								<caf_h:outputText id="htmlOutputText7" value="Source"></caf_h:outputText>
+							</f:facet>
+							<caf_f:logicIf id="if1"
+								value="#{not empty StudentTaskV2AuditDefaultviewView.taskAuditDisplayProvider.sourceDisplayName}">
+								<caf_h:outputLink
+									disabled="#{empty StudentTaskV2AuditDefaultviewView.taskAuditDisplayProvider.sourceDirectoryURI}"
+									id="htmlOutputLink"
+									value="#{StudentTaskV2AuditDefaultviewView.taskAuditDisplayProvider.sourceDirectoryURI}"
+									label="#{StudentTaskV2AuditDefaultviewView.taskAuditDisplayProvider.sourceDisplayName}"></caf_h:outputLink>
+							</caf_f:logicIf>
+						</caf_h:columnStandard>
+						<caf_h:columnStandard width="20%" id="delegatedBy">
+							<f:facet name="header">
+								<caf_h:outputText id="htmlOutputText8" value="Delegated By"></caf_h:outputText>
+							</f:facet>
+							<caf_f:logicIf id="if2"
+								value="#{StudentTaskV2AuditDefaultviewView.taskAuditDisplayProvider.delegated}">
+								<caf_h:outputLink id="htmlOutputLink1"
+									value="#{StudentTaskV2AuditDefaultviewView.taskAuditDisplayProvider.delegateID}"
+									label="#{StudentTaskV2AuditDefaultviewView.taskAuditDisplayProvider.delegateDisplayName}"></caf_h:outputLink>
+							</caf_f:logicIf>
+						</caf_h:columnStandard>
+						<caf_h:columnStandard label="Roll Back"
+							rendered="#{StudentTaskV2AuditDefaultviewView.taskDisplayProvider.activeStatus}"
+							width="20%" id="rollback">
+							<f:facet name="header">
+								<caf_h:outputText id="htmlOutputText9" value="Roll Back"></caf_h:outputText>
+							</f:facet>
+							<caf_h:commandLink
+								action="#{StudentTaskV2AuditDefaultviewView.cmdRollbackTask}"
+								disabled="#{not StudentTaskV2AuditDefaultviewView.taskAuditDisplayProvider.rollbackAllowed}"
+								id="htmlCommandLink" immediate="true">
+								<h:graphicImage title="Roll Back" id="htmlGraphicImage"
+									value="/skin/images/Icon_Rollback.gif"></h:graphicImage>
+							</caf_h:commandLink>
+						</caf_h:columnStandard>
+					</caf_h:dataTable>
+				</caf_h:panelPropertyGroup>
+				<caf_h:panelSubmitGroup id="propertySubmit">
+					<f:facet name="submit"></f:facet>
+					<f:facet name="cancel">
+						<caf_h:commandButton
+							action="#{StudentTaskV2AuditDefaultviewView.commandReturn_action}"
+							id="commandReturn" value="Return"
+							rendered="#{not empty StudentTaskV2AuditDefaultviewView.studentTaskV2Audit.finishUrl}"></caf_h:commandButton>
+					</f:facet>
+					<f:facet name="previous"></f:facet>
+					<f:facet name="next"></f:facet>
+				</caf_h:panelSubmitGroup>
+			</caf_h:form>
+		</caf_f:logicIf>
+		<caf_f:logicElse id="else" value="true">
+			<caf_h:outputText style="color: #FF0000; font-weight: bold"
+				id="htmlOutputText" value="You can not view this task"></caf_h:outputText>
+		</caf_f:logicElse>
+	</caf_f:view>
+</ui:composition>
+</html>

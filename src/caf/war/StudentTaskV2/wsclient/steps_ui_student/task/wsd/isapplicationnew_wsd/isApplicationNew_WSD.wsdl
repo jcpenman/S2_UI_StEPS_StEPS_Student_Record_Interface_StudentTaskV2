@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="isApplicationNew_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Task/WSD/isApplicationNew_WSD" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Task/WSD/isApplicationNew_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Task/WSD/isApplicationNew_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Task/WSD/isApplicationNew_WSD">
+          <xsd:complexType name="isApplicationNew">
+            <xsd:sequence>
+              <xsd:element name="studCrseYearId" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="isApplicationNewResponse">
+            <xsd:sequence>
+              <xsd:element name="ApplicationNew" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="isApplicationNew" type="tns:isApplicationNew"/>
+			<xsd:element name="isApplicationNewResponse" type="tns:isApplicationNewResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="isApplicationNew_WSD_PortType_isApplicationNewResponse">
+    <wsdl:part name="parameters" element="tns:isApplicationNewResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="isApplicationNew_WSD_PortType_isApplicationNew">
+    <wsdl:part name="parameters" element="tns:isApplicationNew">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="isApplicationNew_WSD_PortType">
+    <wsdl:operation name="isApplicationNew">
+      <wsdl:input message="tns:isApplicationNew_WSD_PortType_isApplicationNew">
+    </wsdl:input>
+      <wsdl:output message="tns:isApplicationNew_WSD_PortType_isApplicationNewResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Task_WSD_isApplicationNew_WSD_Binder" type="tns:isApplicationNew_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="isApplicationNew">
+      <soap:operation soapAction="STEPS_UI_Student_Task_WSD_isApplicationNew_WSD_Binder_isApplicationNew" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="isApplicationNew_WSD">
+    <wsdl:port name="STEPS_UI_Student_Task_WSD_isApplicationNew_WSD_Port" binding="tns:STEPS_UI_Student_Task_WSD_isApplicationNew_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Task.WSD:isApplicationNew_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

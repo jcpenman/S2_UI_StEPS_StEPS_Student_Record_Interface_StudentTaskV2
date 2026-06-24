@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:caf_f="http://webmethods.com/jsf/caf/core"
+	xmlns:caf_h="http://webmethods.com/jsf/caf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:cafp_h="http://webmethods.com/jsf/cafp/html"
+	xmlns:mws_f="http://webmethods.com/jsf/mws/core"
+	xmlns:mws_h="http://webmethods.com/jsf/mws/html">
+<ui:composition>
+	<caf_f:view pageManagedBean="StudentTaskV2InboxResultsDefaultviewView"
+		preferencesBean="StudentTaskV2InboxResults">
+		<caf_f:design-time-attribute name="taskTypeID"
+			value="2FAD9E78-AD6F-50D2-FA3B-628375B5C488"></caf_f:design-time-attribute>
+		<caf_f:design-time-attribute name="taskPortletType"
+			value="taskInboxResult"></caf_f:design-time-attribute>
+		<caf_f:design-time-attribute name="portlet"
+			value="StudentTaskV2InboxResults"></caf_f:design-time-attribute>
+		<caf_f:design-time-attribute name="convertedFile" value="true"></caf_f:design-time-attribute>
+		<caf_h:form defaultFocus="_first" id="searchResultsForm">
+			<caf_h:formattedMessages globalOnly="true">
+				<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+			</caf_h:formattedMessages>
+			<caf_h:scriptCustom
+				code="CAF.model('#{activePageBean.clientIds['searchResultsTableControl']}').addRowChangeListener(&#10;  function(id, rowId, type) {&#10;    var disabled = true;&#10;    if (  CAF.model ( id ).getRowSelectedCount () &gt; 0 ) &#10;    {&#10;      disabled = false;&#10;    }&#10;    CAF.model('#{activePageBean.clientIds[&quot;toggleDelegateDialog&quot;]}').setDisabled ( disabled );&#10;    CAF.model('#{activePageBean.clientIds[&quot;toggleUndelegateDialog&quot;]}').setDisabled ( disabled );&#10;  }&#10;);&#10;"
+				id="buttonDisableScript" event="none" rendered="false">
+
+
+			</caf_h:scriptCustom>
+			<caf_h:panelBlockEdge rendered="false">
+				<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+				<f:facet name="leftEdge">
+					<h:panelGroup>
+						<caf_h:asyncCommandButton
+							action="#{activePageBean.taskSearchProvider.refresh}"
+							id="button1"
+							value='#{activePreferencesBean.portletResources["button.action.refresh"]}'
+							rendered="#{not activePageBean.searchBarAvailable}"></caf_h:asyncCommandButton>						<caf_h:oneWayToggleButton for="delegatePrincipalPicker"
+							disabled="true" id="toggleDelegateDialog"
+							value='#{activePreferencesBean.portletResourcesProvider["button.action.delegate"]}'
+							way="show"></caf_h:oneWayToggleButton>
+						<caf_h:oneWayToggleButton for="dialogUndelegate" disabled="true"
+							id="toggleUndelegateDialog"
+							value='#{activePreferencesBean.portletResourcesProvider["button.action.undelegate"]}'
+							way="show"></caf_h:oneWayToggleButton>
+					</h:panelGroup>
+				</f:facet>
+				<f:facet name="rightEdge">
+					<h:panelGroup>
+						<cafp_h:portletSimpleLink
+							value='#{activePreferencesBean.portletResourcesProvider["button.action.manage.subscribe"]}'>
+							<f:facet name="href">
+								<mws_f:extendedPortletUrl
+									baseUrl="webm.apps.workflow.inbox.subscription">
+									<mws_f:extendedPortletUrl
+										portlet="webm.apps.workflow.inbox.subscription.portlet">
+										<mws_f:extendedPortletParameter name="source" value="inbox"></mws_f:extendedPortletParameter>
+									</mws_f:extendedPortletUrl>
+								</mws_f:extendedPortletUrl>
+							</f:facet>
+							<caf_h:outputText
+								value='#{activePreferencesBean.portletResourcesProvider["button.action.manage.subscribe"]}'></caf_h:outputText>
+						</cafp_h:portletSimpleLink>
+						<caf_h:outputText value="&amp;nbsp;&amp;nbsp;" escape="false"></caf_h:outputText>
+						<cafp_h:portletSimpleLink
+							value='#{activePreferencesBean.portletResourcesProvider["button.action.manage.delegate"]}'>
+							<f:facet name="href">
+								<mws_f:extendedPortletUrl
+									baseUrl="webm.apps.workflow.inbox.sched.delegation">
+									<mws_f:extendedPortletUrl
+										portlet="webm.apps.workflow.inbox.sched.delegation.portlet">
+										<mws_f:extendedPortletParameter name="source" value="inbox"></mws_f:extendedPortletParameter>
+									</mws_f:extendedPortletUrl>
+								</mws_f:extendedPortletUrl>
+							</f:facet>
+							<caf_h:outputText
+								value='#{activePreferencesBean.portletResourcesProvider["button.action.manage.delegate"]}'></caf_h:outputText>
+						</cafp_h:portletSimpleLink>
+					</h:panelGroup>
+				</f:facet>
+			</caf_h:panelBlockEdge>
+			<caf_h:panelBlock id="refreshPanel">
+				<caf_h:scriptBlock
+					rendered="#{StudentTaskV2InboxResultsDefaultviewView.isErrorPresent}"
+					id="createErrorTagScript"
+					value="#{StudentTaskV2InboxResultsDefaultviewView.createErrorTag.result.sharedMessage}"></caf_h:scriptBlock>
+				<caf_h:dataAsyncSearchResultTable id="searchResultsTableControl"
+					var="row" flashOnChange="false"
+					rowClasses="portlet-section-body,portlet-section-alternate"
+					value="#{activePageBean.taskSearchProvider}" maxOrdinal="1"
+					rows="#{activePreferencesBean.initialPageSize}"
+					headerClass="portlet-section-subheader"
+					footerClass="portlet-section-footer" width="100%" exportButtonAvailable="true" exportFileName="StudentTaskInbox.csv" exportShowEncodingDialog="true" exportCharacterEncoding="UTF-16LE" rendered="true" first="0" clientSideCache="true" bufferMin="20" bufferMax="60">
+					<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+					<caf_h:columnStandard
+						label='#{activePreferencesBean.portletResourcesProvider["task.accepted.header"]}'
+						sort="#{row.taskInfo.currentUserAccepted}" rendered="false"
+						width="1%" id="taskAcceptedColumn">
+						<f:facet name="header">
+							<h:panelGroup id="htmlPanelGroup">
+								<h:graphicImage
+									title='#{activePreferencesBean.portletResourcesProvider["task.accepted.tooltip"]}'
+									id="htmlGraphicImage1"
+									alt='#{activePreferencesBean.portletResourcesProvider["task.accepted.tooltip"]}'
+									url="/img/icon_yellow_check.gif" style="border:0"></h:graphicImage>
+							</h:panelGroup>
+						</f:facet>
+						<h:graphicImage
+							title='#{activePreferencesBean.portletResourcesProvider["task.accepted.tooltip"]}'
+							id="htmlGraphicImage"
+							alt='#{activePreferencesBean.portletResourcesProvider["task.accepted.tooltip"]}'
+							url="/img/icon_yellow_check.gif"
+							rendered="#{row.taskInfo.currentUserAccepted}"></h:graphicImage>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard
+						label='#{activePreferencesBean.portletResourcesProvider["task.delegated.to.icon.header"]}'
+						rendered="false" width="1%" id="taskDelegatedToIconColumn">
+						<f:facet name="header">
+							<h:graphicImage
+								title='#{activePreferencesBean.portletResourcesProvider["task.delegated.to.icon.tooltip"]}'
+								id="htmlGraphicImage3"
+								alt='#{activePreferencesBean.portletResourcesProvider["task.delegated.to.icon.tooltip"]}'
+								url="/img/icon_delegate.gif" style="border:0">
+								<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+							</h:graphicImage>
+						</f:facet>
+						<h:graphicImage
+							title="#{activePageBean.taskDisplayProvider.delegatedDisplayName}"
+							id="htmlGraphicImage2"
+							alt="#{activePageBean.taskDisplayProvider.delegatedDisplayName}"
+							url="/img/icon_delegate.gif"
+							rendered="#{activePageBean.taskDisplayProvider.delegatedToCurrentUser}"
+							style="border:0"></h:graphicImage>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard
+						label='#{activePreferencesBean.portletResourcesProvider["task.delegated.from.icon.header"]}'
+						rendered="false" width="1%" id="taskDelegatedFromIconColumn">
+						<f:facet name="header">
+							<h:graphicImage
+								title='#{activePreferencesBean.portletResourcesProvider["task.delegated.from.icon.tooltip"]}'
+								id="htmlGraphicImage5"
+								alt='#{activePreferencesBean.portletResourcesProvider["task.delegated.from.icon.tooltip"]}'
+								url="/img/icon_delegate_from.gif" style="border:0"></h:graphicImage>
+						</f:facet>
+						<h:graphicImage
+							title="#{activePageBean.taskDisplayProvider.delegatedDisplayName}"
+							id="htmlGraphicImage4"
+							alt="#{activePageBean.taskDisplayProvider.delegatedDisplayName}"
+							url="/img/icon_delegate_from.gif"
+							rendered="#{activePageBean.taskDisplayProvider.delegatedFromCurrentUser}"
+							style="border:0"></h:graphicImage>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard
+						label='#{activePreferencesBean.portletResourcesProvider["task.id.header"]}'
+						sort="#{row.taskInfo.taskID}" id="taskIdColumn" rendered="#{not StudentTaskV2InboxResultsDefaultviewView.hideNonSearchableResultsColumns}" exportable="true" ascending="true" allowToggle="true">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText1"
+								value='#{activePreferencesBean.portletResourcesProvider["task.id.header"]}'></caf_h:outputText>
+						</f:facet>
+						<caf_h:commandLink action="#{activePageBean.acceptAndOpenTask}"
+							id="openTaskCommandLink" rendered="true">
+							<f:param name="currentTaskID" value="#{row.taskInfo.taskID}"></f:param>
+							<caf_h:outputText id="htmlOutputText"
+								value="#{row.taskInfo.taskID}" rendered="true"></caf_h:outputText>
+							<f:param name="currentStudRef" value='#{row.taskData["studRefNum"]}'></f:param>
+						</caf_h:commandLink>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard id="studRefColumn" sort='#{row.taskData["studRefNum"]}' label="studRefNum" align="center"><f:facet name="header"><caf_h:outputText value="STUDENT REFERENCE NUMBER" raw="true" id="htmlOutputText20"></caf_h:outputText></f:facet>
+						<caf_h:commandLink id="openTaskStudLink" rendered="true" action="#{activePageBean.acceptAndOpenTask}" immediate="false">
+							<caf_h:outputText raw="true" id="studRefText"
+								value='#{row.taskData["studRefNum"]}' rendered="true"></caf_h:outputText>
+							<f:param name="currentTaskID"  value="#{row.taskInfo.taskID}"></f:param>
+							<f:param name="currentStudRef" value='#{row.taskData["studRefNum"]}'></f:param>
+						</caf_h:commandLink>
+					</caf_h:columnStandard><caf_h:columnStandard id="slcRefColumn" sort='#{row.taskData["slc_ref_no"]}' label="slc_ref_no" rendered="#{not StudentTaskV2InboxResultsDefaultviewView.hideNonSearchableResultsColumns}" exportable="true"><f:facet name="header"><caf_h:outputText value="SLC REFERENCE" raw="true" id="htmlOutputText36"></caf_h:outputText></f:facet><caf_h:outputText value='#{row.taskData["slc_ref_no"]}' raw="true" id="slcRefText"></caf_h:outputText></caf_h:columnStandard><caf_h:columnStandard id="forenamesColumn" sort='#{row.taskData["forenames"]}' label=""><f:facet name="header"><caf_h:outputText value="FORENAMES" raw="true" id="htmlOutputText22"></caf_h:outputText></f:facet><caf_h:outputText value='#{row.taskData["forenames"]}' raw="true" id="forenamesText"></caf_h:outputText></caf_h:columnStandard><caf_h:columnStandard id="surnameColumn" sort='#{row.taskData["surname"]}' label="surname"><f:facet name="header"><caf_h:outputText value="SURNAME" raw="true" id="htmlOutputText24"></caf_h:outputText></f:facet><caf_h:outputText value='#{row.taskData["surname"]}' raw="true" id="surnameText"></caf_h:outputText></caf_h:columnStandard><caf_h:columnStandard id="dobColumn" sort='#{row.taskData["sortableDob"]}' label="dob" allowToggle="false"><f:facet name="header"><caf_h:outputText value="DATE OF BIRTH" raw="true" id="htmlOutputText38"></caf_h:outputText></f:facet><caf_h:outputText value='#{row.taskData["dob"]}' raw="true" id="dobText"></caf_h:outputText></caf_h:columnStandard><caf_h:columnStandard id="postCodeColumn" sort='#{row.taskData["postCode"]}' label="postCode"><f:facet name="header"><caf_h:outputText value="POST CODE" raw="true" id="htmlOutputText40"></caf_h:outputText></f:facet><caf_h:outputText value='#{row.taskData["postCode"]}' raw="true" id="postCodeText"></caf_h:outputText></caf_h:columnStandard><caf_h:columnStandard id="ninoColumn" sort='#{row.taskData["nino"]}' label="nino" rendered="#{not StudentTaskV2InboxResultsDefaultviewView.hideNonSearchableResultsColumns}" exportable="true"><f:facet name="header"><caf_h:outputText value="NINO" raw="true" id="htmlOutputText34"></caf_h:outputText></f:facet><caf_h:outputText value='#{row.taskData["nino"]}' raw="true" id="ninoText"></caf_h:outputText></caf_h:columnStandard><caf_h:columnStandard id="instCodeColumn" sort='#{row.taskData["instCode"]}' label="instCode"><f:facet name="header"><caf_h:outputText value="INSTITUTE CODE" raw="true" id="htmlOutputText26"></caf_h:outputText></f:facet><caf_h:outputText value='#{row.taskData["instCode"]}' raw="true" id="instCodeText"></caf_h:outputText></caf_h:columnStandard><caf_h:columnStandard id="instNameColumn" sort='#{row.taskData["instName"]}' label="instName"><f:facet name="header"><caf_h:outputText value="INSTITUTE NAME" raw="true" id="htmlOutputText28"></caf_h:outputText></f:facet><caf_h:outputText value='#{row.taskData["instName"]}' raw="true" id="instNameText29"></caf_h:outputText></caf_h:columnStandard><caf_h:columnStandard id="crseCodeColumn" sort='#{row.taskData["crseCode"]}' label="crseCode"><f:facet name="header"><caf_h:outputText value="COURSE CODE" raw="true" id="htmlOutputText30"></caf_h:outputText></f:facet><caf_h:outputText value='#{row.taskData["crseCode"]}' raw="true" id="crseCodeText"></caf_h:outputText></caf_h:columnStandard><caf_h:columnStandard id="crseNameColumn" sort='#{row.taskData["crseName"]}' label="crseName"><f:facet name="header"><caf_h:outputText value="COURSE NAME" raw="true" id="htmlOutputText32"></caf_h:outputText></f:facet><caf_h:outputText value='#{row.taskData["crseName"]}' raw="true" id="crseNameText"></caf_h:outputText></caf_h:columnStandard><caf_h:columnStandard label='#{activePreferencesBean.portletResourcesProvider["task.type.header"]}' sort="#{row.taskInfo.taskTypeID}" id="taskTypeDispColumn" rendered="false">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText17" value='#{activePreferencesBean.portletResourcesProvider["task.type.header"]}'></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText id="taskTypeDisplayText" value="#{activePageBean.taskDisplayProvider.taskTypeDisplayName}"></caf_h:outputText>
+					</caf_h:columnStandard><caf_h:columnStandard id="taskLabelColumn" sort='#{row.taskData["taskTypeDisplayLabel"]}' label="taskTypeDisplayLabel"><f:facet name="header"><caf_h:outputText value="TASK TYPE" raw="true" id="htmlOutputText56"></caf_h:outputText></f:facet><caf_h:outputText value='#{row.taskData["taskTypeDisplayLabel"]}' raw="true" id="taskLabelText"></caf_h:outputText></caf_h:columnStandard><caf_h:columnStandard id="categoryColumn" sort='#{row.taskData["category"]}' label="category" rendered="false"><f:facet name="header"><caf_h:outputText value="CATEGORY" raw="true" id="htmlOutputText62"></caf_h:outputText></f:facet><caf_h:outputText value='#{row.taskData["category"]}' raw="true" id="categoryText"></caf_h:outputText></caf_h:columnStandard><caf_h:columnStandard id="catLabelColumn" sort='#{row.taskData["categoryDisplayLabel"]}' label="categoryDisplayLabel"><f:facet name="header"><caf_h:outputText value="CATEGORY" raw="true" id="htmlOutputText64"></caf_h:outputText></f:facet><caf_h:outputText value='#{row.taskData["categoryDisplayLabel"]}' raw="true" id="catLabelText"></caf_h:outputText></caf_h:columnStandard><caf_h:columnStandard label='#{activePreferencesBean.portletResourcesProvider["task.assignedto.header"]}' id="taskAssignedColumn" rendered="#{not StudentTaskV2InboxResultsDefaultviewView.hideNonSearchableResultsColumns}" exportable="true">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText18" value='#{activePreferencesBean.portletResourcesProvider["task.assignedto.header"]}'></caf_h:outputText>
+						</f:facet>
+						<caf_h:dataSimpleList var="assigned" rows="10" id="simple" value="#{activePageBean.taskDisplayProvider.assignedPrincipalsListProvider}">
+							<caf_h:outputText id="htmlOutputText" value="#{assigned}"></caf_h:outputText>
+						</caf_h:dataSimpleList>
+					</caf_h:columnStandard><caf_h:columnStandard label='#{activePreferencesBean.portletResourcesProvider["task.acceptedby.header"]}' id="taskAcceptedByColumn" rendered="#{not StudentTaskV2InboxResultsDefaultviewView.hideNonSearchableResultsColumns}">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText19" value='#{activePreferencesBean.portletResourcesProvider["task.acceptedby.header"]}'></caf_h:outputText>
+						</f:facet>
+						<caf_h:dataSimpleList var="accepted" rows="10" id="simple1" value="#{activePageBean.taskDisplayProvider.acceptedPrincipalsListProvider}">
+							<caf_h:outputText id="htmlOutputText" value="#{accepted}"></caf_h:outputText>
+						</caf_h:dataSimpleList>
+					</caf_h:columnStandard><caf_h:columnStandard id="statusColumn" sort='#{row.taskData["taskstatus"]}' label="taskstatus"><f:facet name="header"><caf_h:outputText value="STATUS" raw="true" id="htmlOutputText48"></caf_h:outputText></f:facet><caf_h:outputText value='#{row.taskData["taskstatus"]}' raw="true" id="statusText"></caf_h:outputText></caf_h:columnStandard><caf_h:columnStandard id="dateDueColumn" sort='#{row.taskData["sortableDateDue"]}' label="dateDue" rendered="true"><f:facet name="header"><caf_h:outputText value="DATE DUE" raw="true" id="htmlOutputText42"></caf_h:outputText></f:facet><caf_h:outputText value='#{row.taskData["dateDue"]}' raw="true" id="dateDueText"></caf_h:outputText>
+						
+					</caf_h:columnStandard><caf_h:columnStandard id="dateRecdColumn" sort='#{row.taskData["sortableDateReceived"]}' label="dateReceived"><f:facet name="header"><caf_h:outputText value="DATE RECEIVED" raw="true" id="htmlOutputText44"></caf_h:outputText></f:facet><caf_h:outputText value='#{row.taskData["dateReceived"]}' raw="true" id="dateRecdText"></caf_h:outputText></caf_h:columnStandard><caf_h:columnStandard id="userIDColumn" sort='#{row.taskData["userID"]}' label="userID" rendered="#{not StudentTaskV2InboxResultsDefaultviewView.hideNonSearchableResultsColumns}"><f:facet name="header"><caf_h:outputText value="CASEWORKER USERNAME" raw="true" id="htmlOutputText54"></caf_h:outputText></f:facet><caf_h:outputText value="#{row.taskData['userID']}" raw="false" id="userIDText" rendered="#{row.taskData['userID'] != 'system' and (not row.taskData['isAssgToNonCaseworkRole'] || row.taskData['taskType'] eq 'STUDENTADHOCQA' || row.taskData['taskType'] == 'STUDENTADHOCQAREWORK')}" escape="true"></caf_h:outputText>
+						<caf_h:outputText value="#{row.taskData['previousUserID']}" raw="false"
+							id="prevUserIDText" rendered="#{row.taskData['previousUserID'] != 'system' and (row.taskData['isAssgToNonCaseworkRole'] and row.taskData['taskType'] != 'STUDENTADHOCQA' and row.taskData['taskType'] != 'STUDENTADHOCQAREWORK')}" escape="true"></caf_h:outputText>
+					</caf_h:columnStandard><caf_h:columnStandard id="prevUserIdColumn" sort='#{row.taskData["previousUserID"]}' label="previousUserID" rendered="false"><f:facet name="header"><caf_h:outputText value="PREVIOUS USER ID" raw="true" id="htmlOutputText58"></caf_h:outputText></f:facet><caf_h:outputText value='#{row.taskData["previousUserID"]}' raw="true" id="prevUserIdText"></caf_h:outputText></caf_h:columnStandard><caf_h:columnStandard id="qaUserColumn" sort='#{row.taskData["qaID"]}' label="qaID" rendered="#{not StudentTaskV2InboxResultsDefaultviewView.hideNonSearchableResultsColumns}"><f:facet name="header"><caf_h:outputText value="QA USER" raw="true" id="htmlOutputText52"></caf_h:outputText></f:facet><caf_h:outputText value='#{row.taskData["qaID"]}' raw="true" id="qaUserText"></caf_h:outputText><caf_h:outputText value='#{row.taskData["previousQAID"]}' raw="false" id="previousQAIDText" rendered="#{row.taskData['previousQAID'] != 'system' and (row.taskData['isAssgToNonCaseworkRole'] and row.taskData['taskType'] != 'STUDENTADHOCQA' and row.taskData['taskType'] != 'STUDENTADHOCQAREWORK')}" escape="true"></caf_h:outputText></caf_h:columnStandard><caf_h:columnStandard id="prevQaIdColumn" sort='#{row.taskData["previousQAID"]}' label="previousQAID" rendered="false"><f:facet name="header"><caf_h:outputText value="PREVIOUS QA ID" raw="true" id="htmlOutputText60"></caf_h:outputText></f:facet><caf_h:outputText value='#{row.taskData["previousQAID"]}' raw="true" id="prevQaIdText"></caf_h:outputText>
+						
+					</caf_h:columnStandard><caf_h:columnStandard id="nonCaseRoleColumn" sort='#{row.taskData["isAssgToNonCaseworkRole"]}' label="isAssgToNonCaseworkRole" rendered="false"><f:facet name="header"><caf_h:outputText value="Is Assigned to Non Caseworker Role" raw="true" id="htmlOutputText66"></caf_h:outputText></f:facet><caf_h:outputText value='#{row.taskData["isAssgToNonCaseworkRole"]}' raw="true" id="nonCaseRoleText"></caf_h:outputText></caf_h:columnStandard><caf_h:columnStandard
+						label='#{activePreferencesBean.portletResourcesProvider["task.priority.header"]}'
+						sort="#{row.taskInfo.priority}" id="taskPriorityColumn" rendered="false">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText3"
+								value='#{activePreferencesBean.portletResourcesProvider["task.priority.header"]}'></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText id="htmlOutputText2"
+							value="#{activePageBean.taskDisplayProvider.priorityDisplayName}"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard
+						label='#{activePreferencesBean.portletResourcesProvider["task.createdby.header"]}'
+						sort="#{row.taskInfo.createdBy}" id="taskCreatedByColumn" rendered="false">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText5"
+								value='#{activePreferencesBean.portletResourcesProvider["task.createdby.header"]}'></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText id="htmlOutputText4"
+							value="#{activePageBean.taskDisplayProvider.createdByDisplayName}"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard
+						label='#{activePreferencesBean.portletResourcesProvider["task.modifiedby.header"]}'
+						sort="#{row.taskInfo.lastModifiedBy}"
+						id="taskLastModifiedByColumn" rendered="false">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText7"
+								value='#{activePreferencesBean.portletResourcesProvider["task.modifiedby.header"]}'></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText id="htmlOutputText6"
+							value="#{activePageBean.taskDisplayProvider.lastModifiedDisplayName}"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard
+						label='#{activePreferencesBean.portletResourcesProvider["task.created.header"]}'
+						sort="#{row.taskInfo.createdDate}" id="taskCreatedDateColumn" rendered="false">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText9"
+								value='#{activePreferencesBean.portletResourcesProvider["task.created.header"]}'></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText id="htmlOutputText8"
+							value="#{row.taskInfo.createdDate}">
+							<caf_f:convertFormattedDateTime displayTime="true"
+								timePrecision="0"
+								pattern='#{portletUserAttributes["user.default.date.format"]}'
+								timeZone='#{portletUserAttributes["user.default.time_zone"]}'
+								patternTime='#{portletUserAttributes["user.default.time.format"]}'></caf_f:convertFormattedDateTime>
+						</caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard
+						label='#{activePreferencesBean.portletResourcesProvider["task.expiration.header"]}'
+						sort="#{row.taskInfo.expireDate}" id="taskExpirationColumn" rendered="false">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText11"
+								value='#{activePreferencesBean.portletResourcesProvider["task.expiration.header"]}'></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText id="htmlOutputText10"
+							value="#{row.taskInfo.expireDate}">
+							<caf_f:convertFormattedDateTime displayTime="true"
+								timePrecision="0"
+								pattern='#{portletUserAttributes["user.default.date.format"]}'
+								timeZone='#{portletUserAttributes["user.default.time_zone"]}'
+								patternTime='#{portletUserAttributes["user.default.time.format"]}'></caf_f:convertFormattedDateTime>
+						</caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard
+						label='#{activePreferencesBean.portletResourcesProvider["task.updated.header"]}'
+						sort="#{row.taskInfo.lastModifiedDate}" id="taskUpdatedDateColumn" rendered="false">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText13"
+								value='#{activePreferencesBean.portletResourcesProvider["task.updated.header"]}'></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText id="htmlOutputText12"
+							value="#{row.taskInfo.lastModifiedDate}">
+							<caf_f:convertFormattedDateTime displayTime="true"
+								timePrecision="0"
+								pattern='#{portletUserAttributes["user.default.date.format"]}'
+								timeZone='#{portletUserAttributes["user.default.time_zone"]}'
+								patternTime='#{portletUserAttributes["user.default.time.format"]}'></caf_f:convertFormattedDateTime>
+						</caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard
+						label='#{activePreferencesBean.portletResourcesProvider["task.custom.header"]}'
+						sort="#{row.taskInfo.customTaskID}" id="taskCustomIDColumn" rendered="false">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText15"
+								value='#{activePreferencesBean.portletResourcesProvider["task.custom.header"]}'></caf_h:outputText>
+						</f:facet>
+						<caf_h:commandLink action="#{activePageBean.acceptAndOpenTask}"
+							id="htmlCommandLink">
+							<f:param name="currentTaskID" value="#{row.taskInfo.taskID}"></f:param>
+							<caf_h:outputText id="htmlOutputText14"
+								value="#{row.taskInfo.customTaskID}"></caf_h:outputText>
+						</caf_h:commandLink>
+					</caf_h:columnStandard>
+					
+					
+					
+				<caf_h:columnStandard id="workQColumn" sort='#{row.taskData["workQueue"]}' label="workQueue" rendered="false"><f:facet name="header"><caf_h:outputText value="WORK QUEUE" raw="true" id="htmlOutputText50"></caf_h:outputText></f:facet><caf_h:outputText value='#{row.taskData["workQueue"]}' raw="true" id="htmlOutputText51"></caf_h:outputText>
+						
+					</caf_h:columnStandard>
+					
+					
+					
+					
+					
+					
+					
+					
+					</caf_h:dataAsyncSearchResultTable>
+			</caf_h:panelBlock>
+			<caf_h:modalDialog refreshOnShow="true" lazy="true"
+				id="dialogUndelegate">
+				<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+				<f:facet name="title">
+					<caf_h:outputText
+						value='#{activePreferencesBean.portletResourcesProvider["dialog.undelegate.header.text"]}'></caf_h:outputText>
+				</f:facet>
+				<f:facet name="submit">
+					<caf_h:asyncCommandButton
+						action="#{activePageBean.commandUndelegate_action}"
+						id="commandUndelegate"
+						value='#{activePreferencesBean.portletResourcesProvider["button.action.undelegate"]}'
+						onclick="CAF.model('#{activePageBean.clientIds['dialogUndelegate']}').hide()"></caf_h:asyncCommandButton>
+				</f:facet>
+				<f:facet name="cancel">
+					<caf_h:asyncCommandButton
+						action="#{activePageBean.doDelegateCancel}"
+						id="commandUndelegateCancel"
+						value='#{activePreferencesBean.portletResourcesProvider["button.action.cancel"]}'
+						onclick="CAF.model('#{activePageBean.clientIds['dialogUndelegate']}').hide()"></caf_h:asyncCommandButton>
+				</f:facet>
+				<f:facet name="other"></f:facet>
+				<caf_f:logicIf
+					value="#{activePageBean.selectedTaskInfosProvider.rowCount gt 0}">
+					<caf_h:dataSimpleList var="selectedTaskRow" rows="10" layout="ul"
+						value="#{activePageBean.selectedTaskInfosProvider}"
+						selected="true">
+						<caf_h:outputFormat
+							value='#{activePreferencesBean.portletResourcesProvider["task.dialog.task.list.text"]} '>
+							<f:param value="#{selectedTaskRow.taskID}"></f:param>
+						</caf_h:outputFormat>
+						<caf_f:logicIf
+							value="#{not activePageBean.taskDisplayProviderForDialog.delegatedFromCurrentUser}">
+							<caf_h:outputText
+								value=' - #{activePreferencesBean.portletResourcesProvider["task.confirm.not.delegated"]}'></caf_h:outputText>
+						</caf_f:logicIf>
+						<caf_f:logicIf rendered="false"
+							value="#{not activePageBean.taskContentProviderExtended.canUserDelegateTask}">
+							<caf_h:outputText
+								value=' - #{activePreferencesBean.portletResourcesProvider["task.dialog.action.notallowed"]}'></caf_h:outputText>
+						</caf_f:logicIf>
+					</caf_h:dataSimpleList>
+				</caf_f:logicIf>
+				<caf_f:logicElse
+					value="#{activePageBean.selectedTaskInfosProvider.rowCount le 0}">
+					<caf_h:outputText
+						value='#{activePreferencesBean.portletResourcesProvider["task.dialog.nonselected"]}'></caf_h:outputText>
+				</caf_f:logicElse>
+			</caf_h:modalDialog>
+			<mws_h:peoplePickerDialog refreshOnShow="true" lazy="true"
+				groupSearchAllowed="false"
+				targetValue="#{activePageBean.delegatePrincipal}"
+				id="delegatePrincipalPicker" multipleSelectionsAllowed="false"
+				roleSearchAllowed="false"
+				applyButtonAction="#{activePageBean.doDelegateSelectedTasks}">
+				<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+				<caf_f:design-time-attribute name="controlGetterMethod"
+					value="getDelegatePrincipalPicker"></caf_f:design-time-attribute>
+				<f:facet name="popupPanel">
+					<f:subview id="delegateTargetPickerPopup">
+						<caf_h:asyncCommandLink id="showAvailability"
+							value='#{activePreferencesBean.portletResourcesProvider["task.availability"]}'
+							onclick="CAF.Popup.hideAll();" refresh="personCalendarDialog"
+							toggle="personCalendarDialog">
+							<f:param name="personURI" value="#{row.principalURI}"></f:param>
+						</caf_h:asyncCommandLink>
+					</f:subview>
+				</f:facet>
+			</mws_h:peoplePickerDialog>
+			<caf_h:panelBlock rendered="false" id="panelDelegateConfirm">
+				<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+				<caf_f:design-time-attribute name="controlGetterMethod"
+					value="getPanelDelegateConfirm"></caf_f:design-time-attribute>
+				<caf_h:outputText
+					value='#{activePreferencesBean.portletResourcesProvider["task.delegate.confirm.header"]}'></caf_h:outputText>
+				<caf_f:logicIf
+					value="#{activePageBean.selectedTaskInfosProvider.rowCount gt 0}">
+					<caf_h:dataSimpleList var="selectedTaskRow" rows="100" layout="ul"
+						value="#{activePageBean.selectedTaskInfosProvider}"
+						selected="true">
+						<caf_h:outputFormat
+							value='#{activePreferencesBean.portletResourcesProvider["task.dialog.task.list.text"]} '>
+							<f:param value="#{selectedTaskRow.taskID}"></f:param>
+						</caf_h:outputFormat>
+						<caf_f:logicIf
+							value="#{not activePageBean.taskContentProviderExtendedForList.canUserDelegateTask}">
+							<caf_h:outputText
+								value=' - #{activePreferencesBean.portletResourcesProvider["task.dialog.action.notallowed"]}'></caf_h:outputText>
+						</caf_f:logicIf>
+						<caf_f:logicIf
+							value="#{activePageBean.taskDisplayProviderForDialog.delegatedFromCurrentUser}">
+							<caf_h:outputText
+								value=' - #{activePreferencesBean.portletResourcesProvider["task.confirm.already.delegated"]}'></caf_h:outputText>
+						</caf_f:logicIf>
+					</caf_h:dataSimpleList>
+				</caf_f:logicIf>
+				<caf_f:logicElse
+					value="#{activePageBean.selectedTaskInfosProvider.rowCount le 0}">
+					<caf_h:outputText
+						value='#{activePreferencesBean.portletResourcesProvider["task.dialog.nonselected"]}'></caf_h:outputText>
+				</caf_f:logicElse>
+			</caf_h:panelBlock>
+			<mws_h:personCalendarDialog id="personCalendarDialog"
+				personURI="#{param.personURI}"></mws_h:personCalendarDialog>
+		</caf_h:form>
+	</caf_f:view>
+</ui:composition>
+</html>

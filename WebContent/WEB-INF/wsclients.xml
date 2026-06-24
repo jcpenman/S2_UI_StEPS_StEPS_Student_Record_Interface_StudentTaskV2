@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsclients>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:reassignToUser_WSD?WSDL" isService="STEPS_UI_Student.Task.WSD:reassignToUser_WSD" name="reassignToUser_WSD" package="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.reassigntouser_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="administrator" wsdlFile="src/caf/war/StudentTaskV2/wsclient/steps_ui_student/task/wsd/reassigntouser_wsd/reassignToUser_WSD.wsdl" wsdlURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:reassignToUser_WSD?WSDL">
+<wsproxy className="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.reassigntouser_wsd.IreassignToUser_WSD_PortType">
+<wsclient annotated="true" managedBean="ReassignToUser" operation="reassignToUser"/>
+</wsproxy>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\reassigntouser_wsd\IreassignToUser_WSD_PortType.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\reassigntouser_wsd\reassignToUser_WSDHelper.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\reassigntouser_wsd\reassignToUser.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\reassigntouser_wsd\reassignToUserResponse.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\reassigntouser_wsd\reassignToUser_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.35:5555/ws/STEPS_UI_Core.EmployeeActivity.WSD:auditEmployeeActivityWSD?WSDL" isService="STEPS_UI_Core.EmployeeActivity.WSD:auditEmployeeActivityWSD" name="auditEmployeeActivityWSD" package="caf.war.StudentTaskV2.wsclient.steps_ui_core.employeeactivity.wsd.auditemployeeactivitywsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="administrator" wsdlFile="src/caf/war/StudentTaskV2/wsclient/steps_ui_core/employeeactivity/wsd/auditemployeeactivitywsd/auditEmployeeActivityWSD.wsdl" wsdlURL="http://172.26.33.35:5555/ws/STEPS_UI_Core.EmployeeActivity.WSD:auditEmployeeActivityWSD?WSDL">
+<wsproxy className="caf.war.StudentTaskV2.wsclient.steps_ui_core.employeeactivity.wsd.auditemployeeactivitywsd.IauditEmployeeActivityWSD_PortType">
+<wsclient annotated="true" managedBean="AuditEmployeeActivity" operation="auditEmployeeActivity"/>
+</wsproxy>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_core\employeeactivity\wsd\auditemployeeactivitywsd\IauditEmployeeActivityWSD_PortType.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_core\employeeactivity\wsd\auditemployeeactivitywsd\auditEmployeeActivityWSDHelper.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_core\employeeactivity\wsd\auditemployeeactivitywsd\auditEmployeeActivity.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_core\employeeactivity\wsd\auditemployeeactivitywsd\auditEmployeeActivityResponse.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_core\employeeactivity\wsd\auditemployeeactivitywsd\auditEmployeeActivityWSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:isApplicationNew_WSD?WSDL" isService="STEPS_UI_Student.Task.WSD:isApplicationNew_WSD" name="isApplicationNew_WSD" package="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.isapplicationnew_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="administrator" wsdlFile="src/caf/war/StudentTaskV2/wsclient/steps_ui_student/task/wsd/isapplicationnew_wsd/isApplicationNew_WSD.wsdl" wsdlURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:isApplicationNew_WSD?WSDL">
+<wsproxy className="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.isapplicationnew_wsd.IisApplicationNew_WSD_PortType">
+<wsclient annotated="true" managedBean="IsApplicationNew" operation="isApplicationNew"/>
+</wsproxy>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\isapplicationnew_wsd\IisApplicationNew_WSD_PortType.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\isapplicationnew_wsd\isApplicationNew_WSDHelper.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\isapplicationnew_wsd\isApplicationNew.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\isapplicationnew_wsd\isApplicationNewResponse.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\isapplicationnew_wsd\isApplicationNew_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:getAvailableWorkQaByUserRole_WSD?WSDL" isService="STEPS_UI_Student.Task.WSD:getAvailableWorkQaByUserRole_WSD" name="getAvailableWorkQaByUserRole_WSD" package="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.getavailableworkqabyuserrole_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="administrator" wsdlFile="src/caf/war/StudentTaskV2/wsclient/steps_ui_student/task/wsd/getavailableworkqabyuserrole_wsd/getAvailableWorkQaByUserRole_WSD.wsdl" wsdlURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:getAvailableWorkQaByUserRole_WSD?WSDL">
+<wsproxy className="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.getavailableworkqabyuserrole_wsd.IgetAvailableWorkQaByUserRole_WSD_PortType">
+<wsclient annotated="true" managedBean="GetAvailableWorkQsByUserRole" operation="getAvailableWorkQsByUserRole"/>
+</wsproxy>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getavailableworkqabyuserrole_wsd\IgetAvailableWorkQaByUserRole_WSD_PortType.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getavailableworkqabyuserrole_wsd\getAvailableWorkQaByUserRole_WSDHelper.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getavailableworkqabyuserrole_wsd\getAvailableWorkQsByUserRole.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getavailableworkqabyuserrole_wsd\getAvailableWorkQsByUserRoleResponse.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getavailableworkqabyuserrole_wsd\getAvailableWorkQaByUserRole_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:getTaskTypes?WSDL" isService="STEPS_UI_Student.Task.WSD:getTaskTypes" name="getTaskTypes" package="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.gettasktypes" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="administrator" wsdlFile="src/caf/war/StudentTaskV2/wsclient/steps_ui_student/task/wsd/gettasktypes/getTaskTypes.wsdl" wsdlURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:getTaskTypes?WSDL">
+<wsproxy className="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.gettasktypes.IgetTaskTypes_PortType">
+<wsclient annotated="true" managedBean="GetTaskTypes" operation="getTaskTypes"/>
+</wsproxy>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\gettasktypes\IgetTaskTypes_PortType.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\gettasktypes\getTaskTypesHelper.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\gettasktypes\getAppTypes.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\gettasktypes\GenericDD.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\gettasktypes\getAppTypesResponse.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\gettasktypes\getTaskTypes.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:getQACount_WSD?WSDL" isService="STEPS_UI_Student.Task.WSD:getQACount_WSD" name="getQACount_WSD" package="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.getqacount_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="administrator" wsdlFile="src/caf/war/StudentTaskV2/wsclient/steps_ui_student/task/wsd/getqacount_wsd/getQACount_WSD.wsdl" wsdlURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:getQACount_WSD?WSDL">
+<wsproxy className="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.getqacount_wsd.IgetQACount_WSD_PortType">
+<wsclient annotated="true" managedBean="GetQACount" operation="getQACount"/>
+</wsproxy>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getqacount_wsd\IgetQACount_WSD_PortType.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getqacount_wsd\getQACount_WSDHelper.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getqacount_wsd\getQACount.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getqacount_wsd\getQACountResponse.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getqacount_wsd\getQACount_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.35:5555/ws/STEPS_UI_Core.RecordLocking.WSD:requestLock_WSD?WSDL" isService="STEPS_UI_Core.RecordLocking.WSD:requestLock_WSD" name="requestLock_WSD" package="caf.war.StudentTaskV2.wsclient.steps_ui_core.recordlocking.wsd.requestlock_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="administrator" wsdlFile="src/caf/war/StudentTaskV2/wsclient/steps_ui_core/recordlocking/wsd/requestlock_wsd/requestLock_WSD.wsdl" wsdlURL="http://172.26.33.35:5555/ws/STEPS_UI_Core.RecordLocking.WSD:requestLock_WSD?WSDL">
+<wsproxy className="caf.war.StudentTaskV2.wsclient.steps_ui_core.recordlocking.wsd.requestlock_wsd.IrequestLock_WSD_PortType">
+<wsclient annotated="true" managedBean="RequestLock" operation="requestLock"/>
+</wsproxy>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_core\recordlocking\wsd\requestlock_wsd\IrequestLock_WSD_PortType.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_core\recordlocking\wsd\requestlock_wsd\requestLock_WSDHelper.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_core\recordlocking\wsd\requestlock_wsd\requestLock.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_core\recordlocking\wsd\requestlock_wsd\LockInfo.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_core\recordlocking\wsd\requestlock_wsd\requestLockResponse.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_core\recordlocking\wsd\requestlock_wsd\requestLock_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:reassignToWQ_WSD?WSDL" isService="STEPS_UI_Student.Task.WSD:reassignToWQ_WSD" name="reassignToWQ_WSD" package="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.reassigntowq_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="administrator" wsdlFile="src/caf/war/StudentTaskV2/wsclient/steps_ui_student/task/wsd/reassigntowq_wsd/reassignToWQ_WSD.wsdl" wsdlURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:reassignToWQ_WSD?WSDL">
+<wsproxy className="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.reassigntowq_wsd.IreassignToWQ_WSD_PortType">
+<wsclient annotated="true" managedBean="ReassignToWorkQ" operation="reassignToWorkQ"/>
+</wsproxy>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\reassigntowq_wsd\IreassignToWQ_WSD_PortType.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\reassigntowq_wsd\reassignToWQ_WSDHelper.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\reassigntowq_wsd\reassignToWorkQ.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\reassigntowq_wsd\reassignToWorkQResponse.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\reassigntowq_wsd\reassignToWQ_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.35:5555/ws/STEPS_UI_Common.WSD.SharedMessaging:createErrorTag_WSD?WSDL" isService="STEPS_UI_Common.WSD.SharedMessaging:createErrorTag_WSD" name="createErrorTag_WSD" package="caf.war.StudentTaskV2.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="administrator" wsdlFile="src/caf/war/StudentTaskV2/wsclient/steps_ui_common/wsd/sharedmessaging/createerrortag_wsd/createErrorTag_WSD.wsdl" wsdlURL="http://172.26.33.35:5555/ws/STEPS_UI_Common.WSD.SharedMessaging:createErrorTag_WSD?WSDL">
+<wsproxy className="caf.war.StudentTaskV2.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd.IcreateErrorTag_WSD_PortType">
+<wsclient annotated="true" managedBean="CreateErrorTag" operation="createErrorTag"/>
+</wsproxy>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_common\wsd\sharedmessaging\createerrortag_wsd\IcreateErrorTag_WSD_PortType.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_common\wsd\sharedmessaging\createerrortag_wsd\createErrorTag_WSDHelper.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_common\wsd\sharedmessaging\createerrortag_wsd\createErrorTag.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_common\wsd\sharedmessaging\createerrortag_wsd\createErrorTagResponse.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_common\wsd\sharedmessaging\createerrortag_wsd\createErrorTag_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.Task.WSD:completeRelatedTask_WSD?WSDL" isService="STEPS_UI_Student.Task.WSD:completeRelatedTask_WSD" name="completeRelatedTask_WSD" package="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.completerelatedtask_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/caf/war/StudentTaskV2/wsclient/steps_ui_student/task/wsd/completerelatedtask_wsd/completeRelatedTask_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.Task.WSD:completeRelatedTask_WSD?WSDL">
+<wsproxy className="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.completerelatedtask_wsd.IcompleteRelatedTask_WSD_PortType">
+<wsclient annotated="true" managedBean="CompleteRelatedTask" operation="completeRelatedTask"/>
+</wsproxy>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\completerelatedtask_wsd\IcompleteRelatedTask_WSD_PortType.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\completerelatedtask_wsd\completeRelatedTask_WSDHelper.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\completerelatedtask_wsd\completeRelatedTask.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\completerelatedtask_wsd\completeRelatedTask_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:incrementFailedQA_WSD?WSDL" isService="STEPS_UI_Student.Task.WSD:incrementFailedQA_WSD" name="incrementFailedQA_WSD" package="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.incrementfailedqa_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="administrator" wsdlFile="src/caf/war/StudentTaskV2/wsclient/steps_ui_student/task/wsd/incrementfailedqa_wsd/incrementFailedQA_WSD.wsdl" wsdlURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:incrementFailedQA_WSD?WSDL">
+<wsproxy className="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.incrementfailedqa_wsd.IincrementFailedQA_WSD_PortType">
+<wsclient annotated="true" managedBean="IncrementFailedQA" operation="incrementFailedQA"/>
+</wsproxy>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\incrementfailedqa_wsd\IincrementFailedQA_WSD_PortType.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\incrementfailedqa_wsd\incrementFailedQA_WSDHelper.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\incrementfailedqa_wsd\incFailedQA.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\incrementfailedqa_wsd\incFailedQAResponse.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\incrementfailedqa_wsd\incrementFailedQA_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:getReassignReason_WSD?WSDL" isService="STEPS_UI_Student.Task.WSD:getReassignReason_WSD" name="getReassignReason_WSD" package="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.getreassignreason_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="administrator" wsdlFile="src/caf/war/StudentTaskV2/wsclient/steps_ui_student/task/wsd/getreassignreason_wsd/getReassignReason_WSD.wsdl" wsdlURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:getReassignReason_WSD?WSDL">
+<wsproxy className="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.getreassignreason_wsd.IgetReassignReason_WSD_PortType">
+<wsclient annotated="true" managedBean="GetReassignmentReasons" operation="getReassignmentReasons"/>
+</wsproxy>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getreassignreason_wsd\IgetReassignReason_WSD_PortType.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getreassignreason_wsd\getReassignReason_WSDHelper.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getreassignreason_wsd\getReassignReason.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getreassignreason_wsd\GenericDD.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getreassignreason_wsd\getReassignReasonResponse.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getreassignreason_wsd\getReassignReason_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.Task.WSD:getStudentTasks_WSD?WSDL" isService="STEPS_UI_Student.Task.WSD:getStudentTasks_WSD" name="getStudentTasks_WSD" package="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.getstudenttasks_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/caf/war/StudentTaskV2/wsclient/steps_ui_student/task/wsd/getstudenttasks_wsd/getStudentTasks_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.Task.WSD:getStudentTasks_WSD?WSDL">
+<wsproxy className="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.getstudenttasks_wsd.IgetStudentTasks_WSD_PortType">
+<wsclient annotated="true" managedBean="GetStudentTasks" operation="getStudentTasks"/>
+</wsproxy>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getstudenttasks_wsd\IgetStudentTasks_WSD_PortType.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getstudenttasks_wsd\getStudentTasks_WSDHelper.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getstudenttasks_wsd\getStudentTasks.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getstudenttasks_wsd\studtasks.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getstudenttasks_wsd\getStudentTasks_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:getWorkQueues_WSD?WSDL" isService="STEPS_UI_Student.Task.WSD:getWorkQueues_WSD" name="getWorkQueues_WSD" package="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.getworkqueues_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="administrator" wsdlFile="src/caf/war/StudentTaskV2/wsclient/steps_ui_student/task/wsd/getworkqueues_wsd/getWorkQueues_WSD.wsdl" wsdlURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:getWorkQueues_WSD?WSDL">
+<wsproxy className="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.getworkqueues_wsd.IgetWorkQueues_WSD_PortType">
+<wsclient annotated="true" managedBean="GetWorkQueues" operation="getWorkQueues"/>
+</wsproxy>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getworkqueues_wsd\IgetWorkQueues_WSD_PortType.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getworkqueues_wsd\getWorkQueues_WSDHelper.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getworkqueues_wsd\getWorkQs.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getworkqueues_wsd\GenericDD.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getworkqueues_wsd\getWorkQsResponse.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\getworkqueues_wsd\getWorkQueues_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:reassignToTLQ_WSD?WSDL" isService="STEPS_UI_Student.Task.WSD:reassignToTLQ_WSD" name="reassignToTLQ_WSD" package="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.reassigntotlq_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="administrator" wsdlFile="src/caf/war/StudentTaskV2/wsclient/steps_ui_student/task/wsd/reassigntotlq_wsd/reassignToTLQ_WSD.wsdl" wsdlURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:reassignToTLQ_WSD?WSDL">
+<wsproxy className="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.reassigntotlq_wsd.IreassignToTLQ_WSD_PortType">
+<wsclient annotated="true" managedBean="ReassignToTLQ" operation="reassignToTLQ"/>
+</wsproxy>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\reassigntotlq_wsd\IreassignToTLQ_WSD_PortType.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\reassigntotlq_wsd\reassignToTLQ_WSDHelper.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\reassigntotlq_wsd\reassignToTLQ.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\reassigntotlq_wsd\reassignToTLQResponse.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\reassigntotlq_wsd\reassignToTLQ_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:getTaskPendStatuses_WSD?WSDL" isService="STEPS_UI_Student.Task.WSD:getTaskPendStatuses_WSD" name="getTaskPendStatuses_WSD" package="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.gettaskpendstatuses_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="administrator" wsdlFile="src/caf/war/StudentTaskV2/wsclient/steps_ui_student/task/wsd/gettaskpendstatuses_wsd/getTaskPendStatuses_WSD.wsdl" wsdlURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:getTaskPendStatuses_WSD?WSDL">
+<wsproxy className="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.gettaskpendstatuses_wsd.IgetTaskPendStatuses_WSD_PortType">
+<wsclient annotated="true" managedBean="GetTaskPendStatuses" operation="getTaskPendStatuses"/>
+</wsproxy>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\gettaskpendstatuses_wsd\IgetTaskPendStatuses_WSD_PortType.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\gettaskpendstatuses_wsd\getTaskPendStatuses_WSDHelper.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\gettaskpendstatuses_wsd\getAppStatus.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\gettaskpendstatuses_wsd\GenericDD.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\gettaskpendstatuses_wsd\getAppStatusResponse.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\gettaskpendstatuses_wsd\getTaskPendStatuses_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://172.26.33.73:5555/ws/StEPS_AutoTaskAllocation.flow:getLastAcceptedByForSRN_WSD?WSDL" isService="StEPS_AutoTaskAllocation.flow:getLastAcceptedByForSRN_WSD" name="getLastAcceptedByForSRN_WSD" package="caf.war.StudentTaskV2.wsclient.steps_autotaskallocation.flow.getlastacceptedbyforsrn_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="wss" useNamespaceForPackage="false" username="administrator" wsdlFile="src/caf/war/StudentTaskV2/wsclient/steps_autotaskallocation/flow/getlastacceptedbyforsrn_wsd/getLastAcceptedByForSRN_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/StEPS_AutoTaskAllocation.flow:getLastAcceptedByForSRN_WSD?WSDL">
+<wsproxy className="caf.war.StudentTaskV2.wsclient.steps_autotaskallocation.flow.getlastacceptedbyforsrn_wsd.StEPS_AutoTaskAllocationFlowGetLastAcceptedByForSRN_WSDStub">
+<wsclient annotated="true" managedBean="GetLastAcceptedByForSRN" operation="getLastAcceptedByForSRN"/>
+</wsproxy>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_autotaskallocation\flow\getlastacceptedbyforsrn_wsd\StEPS_AutoTaskAllocationFlowGetLastAcceptedByForSRN_WSDStub.java</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:getTaskTypeCategories_WSD?WSDL" isService="STEPS_UI_Student.Task.WSD:getTaskTypeCategories_WSD" name="getTaskTypeCategories_WSD" package="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.gettasktypecategories_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="administrator" wsdlFile="src/caf/war/StudentTaskV2/wsclient/steps_ui_student/task/wsd/gettasktypecategories_wsd/getTaskTypeCategories_WSD.wsdl" wsdlURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:getTaskTypeCategories_WSD?WSDL">
+<wsproxy className="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.gettasktypecategories_wsd.IgetTaskTypeCategories_WSD_PortType">
+<wsclient annotated="true" managedBean="GetTaskTypeCategories" operation="getTaskTypeCategories"/>
+</wsproxy>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\gettasktypecategories_wsd\IgetTaskTypeCategories_WSD_PortType.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\gettasktypecategories_wsd\getTaskTypeCategories_WSDHelper.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\gettasktypecategories_wsd\getCategoriesByTaskType.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\gettasktypecategories_wsd\Category.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\gettasktypecategories_wsd\getCategoriesByTaskTypeResponse.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\gettasktypecategories_wsd\getTaskTypeCategories_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.35:5555/ws/StEPS_DiscovererReporting.WSD:auditCompleteTask_WSD?WSDL" isService="StEPS_DiscovererReporting.WSD:auditCompleteTask_WSD" name="auditCompleteTask_WSD" package="caf.war.StudentTaskV2.wsclient.steps_discovererreporting.wsd.auditcompletetask_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="administrator" wsdlFile="src/caf/war/StudentTaskV2/wsclient/steps_discovererreporting/wsd/auditcompletetask_wsd/auditCompleteTask_WSD.wsdl" wsdlURL="http://172.26.33.35:5555/ws/StEPS_DiscovererReporting.WSD:auditCompleteTask_WSD?WSDL">
+<wsproxy className="caf.war.StudentTaskV2.wsclient.steps_discovererreporting.wsd.auditcompletetask_wsd.IauditCompleteTask_WSD_PortType">
+<wsclient annotated="true" managedBean="AuditCompleteTask" operation="auditCompleteTask"/>
+</wsproxy>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_discovererreporting\wsd\auditcompletetask_wsd\IauditCompleteTask_WSD_PortType.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_discovererreporting\wsd\auditcompletetask_wsd\auditCompleteTask_WSDHelper.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_discovererreporting\wsd\auditcompletetask_wsd\auditCompleteTask.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_discovererreporting\wsd\auditcompletetask_wsd\auditCompleteTaskResponse.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_discovererreporting\wsd\auditcompletetask_wsd\auditCompleteTask_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:setQACount_WSD?WSDL" isService="STEPS_UI_Student.Task.WSD:setQACount_WSD" name="setQACount_WSD" package="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.setqacount_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="administrator" wsdlFile="src/caf/war/StudentTaskV2/wsclient/steps_ui_student/task/wsd/setqacount_wsd/setQACount_WSD.wsdl" wsdlURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:setQACount_WSD?WSDL">
+<wsproxy className="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.setqacount_wsd.IsetQACount_WSD_PortType">
+<wsclient annotated="true" managedBean="SetQACount" operation="setQACount"/>
+</wsproxy>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\setqacount_wsd\IsetQACount_WSD_PortType.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\setqacount_wsd\setQACount_WSDHelper.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\setqacount_wsd\setQACount.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\setqacount_wsd\setQACountResponse.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\setqacount_wsd\setQACount_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:getTaskStatuses_WSD?WSDL" isService="STEPS_UI_Student.Task.WSD:getTaskStatuses_WSD" name="getTaskStatuses_WSD" package="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.gettaskstatuses_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="administrator" wsdlFile="src/caf/war/StudentTaskV2/wsclient/steps_ui_student/task/wsd/gettaskstatuses_wsd/getTaskStatuses_WSD.wsdl" wsdlURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Task.WSD:getTaskStatuses_WSD?WSDL">
+<wsproxy className="caf.war.StudentTaskV2.wsclient.steps_ui_student.task.wsd.gettaskstatuses_wsd.IgetTaskStatuses_WSD_PortType">
+<wsclient annotated="true" managedBean="GetTaskStatuses" operation="getTaskStatuses"/>
+</wsproxy>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\gettaskstatuses_wsd\IgetTaskStatuses_WSD_PortType.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\gettaskstatuses_wsd\getTaskStatuses_WSDHelper.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\gettaskstatuses_wsd\getAppStatus.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\gettaskstatuses_wsd\GenericDD.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\gettaskstatuses_wsd\getAppStatusResponse.java</generatedfile>
+<generatedfile>caf\war\StudentTaskV2\wsclient\steps_ui_student\task\wsd\gettaskstatuses_wsd\getTaskStatuses_WSD.map</generatedfile>
+</webservice>
+</wsclients>

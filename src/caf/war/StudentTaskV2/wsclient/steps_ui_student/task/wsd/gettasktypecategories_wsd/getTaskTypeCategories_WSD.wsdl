@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="getTaskTypeCategories_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Task/WSD/getTaskTypeCategories_WSD" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Task/WSD/getTaskTypeCategories_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Task/WSD/getTaskTypeCategories_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Task/WSD/getTaskTypeCategories_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+          
+          <xsd:complexType name="getCategoriesByTaskType">
+            <xsd:sequence>
+              <xsd:element name="taskType" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getCategoriesByTaskTypeResponse">
+            <xsd:sequence>
+              <xsd:element name="categoriesByTaskType" nillable="true" type="tns:ArrayOfCategory"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Category">
+            <xsd:sequence>
+              <xsd:element name="batchTypeCode" nillable="true" type="xsd:string" minOccurs="0"/>
+              <xsd:element name="documentTypeCode" nillable="true" type="xsd:string" minOccurs="0"/>
+              <xsd:element name="taskType" nillable="true" type="xsd:string" minOccurs="0"/>
+              <xsd:element name="categoryName" nillable="true" type="xsd:string"/>
+              <xsd:element name="categoryNameDisplayLabel" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfCategory">
+<xsd:sequence>
+			<xsd:element name="ArrayOfCategoryItem" type="tns:Category" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getCategoriesByTaskType" type="tns:getCategoriesByTaskType"/>
+			<xsd:element name="getCategoriesByTaskTypeResponse" type="tns:getCategoriesByTaskTypeResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getTaskTypeCategories_WSD_PortType_getCategoriesByTaskType">
+    <wsdl:part name="parameters" element="tns:getCategoriesByTaskType">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getTaskTypeCategories_WSD_PortType_getCategoriesByTaskTypeResponse">
+    <wsdl:part name="parameters" element="tns:getCategoriesByTaskTypeResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getTaskTypeCategories_WSD_PortType">
+    <wsdl:operation name="getTaskTypeCategories">
+      <wsdl:input message="tns:getTaskTypeCategories_WSD_PortType_getCategoriesByTaskType">
+    </wsdl:input>
+      <wsdl:output message="tns:getTaskTypeCategories_WSD_PortType_getCategoriesByTaskTypeResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Task_WSD_getTaskTypeCategories_WSD_Binder" type="tns:getTaskTypeCategories_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getTaskTypeCategories">
+      <soap:operation soapAction="STEPS_UI_Student_Task_WSD_getTaskTypeCategories_WSD_Binder_getTaskTypeCategories" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getTaskTypeCategories_WSD">
+    <wsdl:port name="STEPS_UI_Student_Task_WSD_getTaskTypeCategories_WSD_Port" binding="tns:STEPS_UI_Student_Task_WSD_getTaskTypeCategories_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Task.WSD:getTaskTypeCategories_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

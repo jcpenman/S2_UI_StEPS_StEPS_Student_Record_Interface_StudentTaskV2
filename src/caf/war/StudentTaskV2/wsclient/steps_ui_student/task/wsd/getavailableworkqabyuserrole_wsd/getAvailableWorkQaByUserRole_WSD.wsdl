@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="getAvailableWorkQaByUserRole_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Task/WSD/getAvailableWorkQaByUserRole_WSD" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Task/WSD/getAvailableWorkQaByUserRole_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Task/WSD/getAvailableWorkQaByUserRole_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Task/WSD/getAvailableWorkQaByUserRole_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+          
+          <xsd:complexType name="getAvailableWorkQsByUserRole">
+            <xsd:sequence>
+              <xsd:element name="userId" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getAvailableWorkQsByUserRoleResponse">
+            <xsd:sequence>
+              <xsd:element name="AvailableWorkQs" nillable="true" type="tns:ArrayOfstring"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfstring">
+<xsd:sequence>
+			<xsd:element name="ArrayOfstringItem" type="xsd:string" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getAvailableWorkQsByUserRole" type="tns:getAvailableWorkQsByUserRole"/>
+			<xsd:element name="getAvailableWorkQsByUserRoleResponse" type="tns:getAvailableWorkQsByUserRoleResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getAvailableWorkQaByUserRole_WSD_PortType_getAvailableWorkQsByUserRole">
+    <wsdl:part name="parameters" element="tns:getAvailableWorkQsByUserRole">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getAvailableWorkQaByUserRole_WSD_PortType_getAvailableWorkQsByUserRoleResponse">
+    <wsdl:part name="parameters" element="tns:getAvailableWorkQsByUserRoleResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getAvailableWorkQaByUserRole_WSD_PortType">
+    <wsdl:operation name="getAvailableWorkQsByUserRole">
+      <wsdl:input message="tns:getAvailableWorkQaByUserRole_WSD_PortType_getAvailableWorkQsByUserRole">
+    </wsdl:input>
+      <wsdl:output message="tns:getAvailableWorkQaByUserRole_WSD_PortType_getAvailableWorkQsByUserRoleResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Task_WSD_getAvailableWorkQaByUserRole_WSD_Binder" type="tns:getAvailableWorkQaByUserRole_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getAvailableWorkQsByUserRole">
+      <soap:operation soapAction="STEPS_UI_Student_Task_WSD_getAvailableWorkQaByUserRole_WSD_Binder_getAvailableWorkQsByUserRole" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getAvailableWorkQaByUserRole_WSD">
+    <wsdl:port name="STEPS_UI_Student_Task_WSD_getAvailableWorkQaByUserRole_WSD_Port" binding="tns:STEPS_UI_Student_Task_WSD_getAvailableWorkQaByUserRole_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Task.WSD:getAvailableWorkQaByUserRole_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

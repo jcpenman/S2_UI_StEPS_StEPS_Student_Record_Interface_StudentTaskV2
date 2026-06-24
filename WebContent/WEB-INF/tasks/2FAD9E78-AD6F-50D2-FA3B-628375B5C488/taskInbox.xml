@@ -1,0 +1,34 @@
+<CONFIG xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xsi:noNamespaceSchemaLocation="http://www.webmethods.com/schema/xmlImport.xsd"
+>
+	<CONTEXT alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.task.app">
+		<folder name="Student Task V2 Inbox" description="Student Task V2 Inbox" alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.task.app.inbox" isTaskFolder="true">
+			<Mode type="sync">
+	            <page>
+	            	<row>
+	            		<column>
+	            			
+	            			<studenttaskv2___studenttaskv2inboxbar 
+	                            name="Search For"
+	            				description="Search for Student Task V2"
+	                            alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.task.app.inbox.bar">
+	                        </studenttaskv2___studenttaskv2inboxbar>
+	                        
+	                        
+	                        <studenttaskv2___studenttaskv2inboxresults
+	                            name="Task Results"
+	                            description="Student Task V2 search results"
+	                            alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.task.app.inbox.result">
+								
+	                            <wiring name="queryString" portlet="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.task.app.inbox.bar" property="lastSearchState"/>
+	                            
+	                        </studenttaskv2___studenttaskv2inboxresults>
+	                        
+	                    </column>
+	                </row>
+	                <hobos/>
+	            </page>
+	        </Mode>
+        </folder>
+    </CONTEXT>
+</CONFIG>

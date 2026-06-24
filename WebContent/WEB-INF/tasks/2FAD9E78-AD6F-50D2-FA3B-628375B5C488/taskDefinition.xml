@@ -1,0 +1,228 @@
+<!-- Task definition file -->
+<CONFIG xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xsi:noNamespaceSchemaLocation="http://www.webmethods.com/schema/xmlImport.xsd"
+    taskId="2FAD9E78-AD6F-50D2-FA3B-628375B5C488" 
+    displayName="Student Task V2" 
+    clientBeanName="StudentTaskV21" 
+    ruleContextBeanName="StudentTaskV2RuleContext"    
+>
+    <!-- Setup rules storage -->
+    <CONTEXT alias="task.rules.storage">
+        <folder name="2FAD9E78-AD6F-50D2-FA3B-628375B5C488 Rules" alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.rules.storage">
+            <folder name="Assignment" alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.routing.rules.storage"/>
+            <folder name="Filters" alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.filter.rules.storage"/>
+            <folder name="Change Rules" alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.change.rules.storage"/>
+            <folder name="Schedule" alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.schedule.rules.storage"/>
+            <folder name="Delegation" alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.delegation.rules.storage"/>
+            <folder name="Rule Editing Context Storage" alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.context.storage"/>
+        </folder>
+    </CONTEXT>
+    
+    <!-- saved search storage -->
+    <CONTEXT alias="folder.search.saved">
+    	<folder name="2FAD9E78-AD6F-50D2-FA3B-628375B5C488 Saved Searches" alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.saved.search.storage">
+    		<folder name="Global Searches" alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.saved.search.global.storage"/>
+    	</folder>
+    </CONTEXT>
+
+	<!-- subscription storage -->
+	<CONTEXT alias="task.subscriptions.storage">
+		<Mode type="sync">
+	        <folder name="2FAD9E78-AD6F-50D2-FA3B-628375B5C488 Subscriptions" alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.subscriptions.storage">
+			</folder>
+		</Mode>    
+    </CONTEXT>
+
+    <!-- setup test task application -->
+    <CONTEXT alias="task.definition.storage">
+        <wm_xt_task_definition
+        	name="2FAD9E78-AD6F-50D2-FA3B-628375B5C488"
+        	description="Student Task V2" 
+        	alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488,2FAD9E78-AD6F-50D2-FA3B-628375B5C488.definition" 
+        	audit_options="65535" 
+        	task_data_impl_class="caf.war.StudentTaskV2.taskclient.StudentTaskV21$TaskData"
+            isEnabled="true" 
+            distr_rules_folder_uri="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.routing.rules.storage" 
+            distr_filter_folder_uri="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.filter.rules.storage" 
+            trigger_rules_folder_uri="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.change.rules.storage" 
+            schedule_rules_folder_uri="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.schedule.rules.storage"
+            delegation_rules_folder_uri="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.delegation.rules.storage" 
+            task_client_name="StudentTaskV21"
+            subscriptions_folder="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.subscriptions.storage"
+			task_app_name="studenttaskv2"
+			task_description="Student Task V2" 
+			comment_storage_type="process rule set"
+			attach_storage_type=""
+			task_type_id="2FAD9E78-AD6F-50D2-FA3B-628375B5C488"
+			collab_tasks="2FAD9E78-AD6F-50D2-FA3B-628375B5C488"
+         view_task_portlet_uri="/portlet/studenttaskv2___studenttaskv2overview" queue_task_portlet_uri="/portlet/studenttaskv2___studenttaskv2start" indexTableDis="&lt;displayIndexTable&gt;&lt;tableName&gt;2FAD9E78-AD6F-50D2-FA3B-628375B5C488&lt;/tableName&gt;&lt;displayTableName&gt;Student Task V2&lt;/displayTableName&gt;&lt;displayFields&gt;&lt;displayField&gt;&lt;fieldName&gt;student_Data.studRefNum&lt;/fieldName&gt;&lt;displayFieldName&gt;studRefNum&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.student_Data.studRefNum}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;10&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;student_Data.forenames&lt;/fieldName&gt;&lt;displayFieldName&gt;forenames&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.student_Data.forenames}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;25&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;student_Data.surname&lt;/fieldName&gt;&lt;displayFieldName&gt;surname&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.student_Data.surname}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;25&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;student_Data.instCode&lt;/fieldName&gt;&lt;displayFieldName&gt;instCode&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.student_Data.instCode}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;5&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;student_Data.instName&lt;/fieldName&gt;&lt;displayFieldName&gt;instName&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.student_Data.instName}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;50&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;student_Data.crseCode&lt;/fieldName&gt;&lt;displayFieldName&gt;crseCode&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.student_Data.crseCode}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;5&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;student_Data.crseName&lt;/fieldName&gt;&lt;displayFieldName&gt;crseName&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.student_Data.crseName}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;50&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;student_Data.nino&lt;/fieldName&gt;&lt;displayFieldName&gt;nino&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.student_Data.nino}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;10&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;student_Data.slc_ref_no&lt;/fieldName&gt;&lt;displayFieldName&gt;slc_ref_no&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.student_Data.slc_ref_no}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;10&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;student_Data.dob&lt;/fieldName&gt;&lt;displayFieldName&gt;dob&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.student_Data.dob}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;10&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;student_Data.sortableDob&lt;/fieldName&gt;&lt;displayFieldName&gt;sortableDob&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.student_Data.sortableDob}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;10&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;student_Data.postCode&lt;/fieldName&gt;&lt;displayFieldName&gt;postCode&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.student_Data.postCode}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;15&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;task_Data.dateDue&lt;/fieldName&gt;&lt;displayFieldName&gt;dateDue&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.task_Data.dateDue}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;10&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;task_Data.sortableDateDue&lt;/fieldName&gt;&lt;displayFieldName&gt;sortableDateDue&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.task_Data.sortableDateDue}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;10&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;task_Data.dateReceived&lt;/fieldName&gt;&lt;displayFieldName&gt;dateReceived&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.task_Data.dateReceived}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;10&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;task_Data.sortableDateReceived&lt;/fieldName&gt;&lt;displayFieldName&gt;sortableDateReceived&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.task_Data.sortableDateReceived}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;10&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;task_Data.taskType&lt;/fieldName&gt;&lt;displayFieldName&gt;taskType&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.task_Data.taskType}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;50&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;task_Data.status&lt;/fieldName&gt;&lt;displayFieldName&gt;taskstatus&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.task_Data.status}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;25&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;task_Data.workQueue&lt;/fieldName&gt;&lt;displayFieldName&gt;workQueue&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.task_Data.workQueue}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;20&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;task_Data.qaID&lt;/fieldName&gt;&lt;displayFieldName&gt;qaID&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.task_Data.qaID}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;10&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;task_Data.userID&lt;/fieldName&gt;&lt;displayFieldName&gt;userID&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.task_Data.userID}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;10&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;task_Data.taskTypeDisplayLabel&lt;/fieldName&gt;&lt;displayFieldName&gt;taskTypeDisplayLabel&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.task_Data.taskTypeDisplayLabel}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;50&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;task_Data.previousUserID&lt;/fieldName&gt;&lt;displayFieldName&gt;previousUserID&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.task_Data.previousUserID}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;10&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;task_Data.previousQAID&lt;/fieldName&gt;&lt;displayFieldName&gt;previousQAID&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.task_Data.previousQAID}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;10&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;task_Data.category&lt;/fieldName&gt;&lt;displayFieldName&gt;category&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.task_Data.category}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;50&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;task_Data.categoryDisplayLabel&lt;/fieldName&gt;&lt;displayFieldName&gt;categoryDisplayLabel&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.task_Data.categoryDisplayLabel}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;50&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;displayField&gt;&lt;fieldName&gt;task_Data.isAssignedToNonCaseworkRole&lt;/fieldName&gt;&lt;displayFieldName&gt;isAssgToNonCaseworkRole&lt;/displayFieldName&gt;&lt;bindingExpression&gt;#{currentTask.taskData.task_Data.isAssignedToNonCaseworkRole}&lt;/bindingExpression&gt;&lt;dbType&gt;12&lt;/dbType&gt;&lt;size&gt;10&lt;/size&gt;&lt;bizDataType&gt;java.lang.String&lt;/bizDataType&gt;&lt;/displayField&gt;&lt;/displayFields&gt;&lt;/displayIndexTable&gt;" parent_task_type_id="" isHpstraEnabled="false" hpstraTableDis="&lt;hpstraIndexTable&gt;&lt;displayFields/&gt;&lt;/hpstraIndexTable&gt;"/>
+    </CONTEXT>
+
+    <!-- Setup Rule editing contexts -->
+    <CONTEXT alias="folder.rule.contexts">
+        <wm_task_rule_editing_context 
+        	name="2FAD9E78-AD6F-50D2-FA3B-628375B5C488 Assignment" 
+        	alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.distrib.rule.editing.context" 
+        	ruleType="distribution"
+            taskDefinitionURI="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.definition" 
+            rulesStorageFolder="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.routing.rules.storage"/>
+            
+        <wm_task_rule_editing_context 
+        	name="2FAD9E78-AD6F-50D2-FA3B-628375B5C488 Filters" 
+        	alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.distrib.filter.rule.editing.context" 
+        	ruleType="distribution.filter"
+            taskDefinitionURI="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.definition" 
+            rulesStorageFolder="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.filter.rules.storage"/>
+
+        <wm_task_rule_editing_context 
+        	name="2FAD9E78-AD6F-50D2-FA3B-628375B5C488 Change Rules" 
+        	alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.trigger.rule.editing.context" 
+        	ruleType="trigger"
+            taskDefinitionURI="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.definition" 
+            rulesStorageFolder="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.change.rules.storage"/>
+        
+        <wm_task_rule_editing_context 
+        	name="2FAD9E78-AD6F-50D2-FA3B-628375B5C488 Schedule" 
+        	alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.schedule.rule.editing.context" 
+        	ruleType="schedule"
+            taskDefinitionURI="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.definition" 
+            rulesStorageFolder="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.schedule.rules.storage"/>
+
+        <wm_task_rule_editing_context 
+        	name="2FAD9E78-AD6F-50D2-FA3B-628375B5C488 Delegation" 
+        	alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.delegation.rule.editing.context" 
+        	ruleType="delegation"
+            taskDefinitionURI="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.definition" 
+            rulesStorageFolder="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.delegation.rules.storage"/>
+
+    </CONTEXT>
+
+    <!-- include task rules file -->
+	<include include="/WEB-INF/tasks/2FAD9E78-AD6F-50D2-FA3B-628375B5C488/taskRules.xml"/>
+
+	<!-- Publish Task pages -->
+	<CONTEXT alias="webm.apps.workflow">
+		<folder name="Student Task V2" description="" alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.task.app" isTaskFolder="true"/>
+    </CONTEXT>
+
+	<CONTEXT alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.task.app">
+	    <!-- Setup Rule Admins -->
+        <folder name="Manage Assignments" alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.distribution.rules.admin.page">
+          <page>
+            <row>
+              <column>
+          	    <wm_ruleadmin name="Manage Assignments"
+	  		  	    alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.distribution.rules.admin"
+              		ruleFolderURI="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.routing.rules.storage"
+                    ruleTextResourceBundle="com.webmethods.portal.portlet.wm_ruleadmin.resources.RuleadminResources"
+                    viewRulesTextKey="text.taskrule.viewrules"
+                    evalOrderTextKey="text.taskrule.evalorder"
+                    addRuleTextKey="text.taskrule.addrule"
+                    modifyRuleTextKey="text.taskrule.modifyrule"
+                    cloneRuleTextKey="text.taskrule.clonerule"
+                    ruleEditingContextURI="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.distrib.rule.editing.context">
+                </wm_ruleadmin>
+            	<wm_task_search___returnurlbutton name="Return" alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.distribution.rules.return">
+                  <layout name="titlebar" value="false"/> 
+                  <layout name="border" value="false"/>            			
+            	</wm_task_search___returnurlbutton>
+              </column>
+            </row>
+            <hobos/>
+          </page>
+        </folder>
+        <folder name="Manage Filters" alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.distribution.filter.rules.admin.page">
+          <page>
+            <row>
+              <column>
+          		<wm_ruleadmin name="Manage Filters"
+					alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.distribution.filter.rules.admin"
+		            ruleFolderURI="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.filter.rules.storage"
+        		    ruleTextResourceBundle="com.webmethods.portal.portlet.wm_ruleadmin.resources.RuleadminResources"
+		            viewRulesTextKey="text.taskrule.viewrules"
+		            evalOrderTextKey="text.taskrule.evalorder"
+		            addRuleTextKey="text.taskrule.addrule"
+		            modifyRuleTextKey="text.taskrule.modifyrule"
+		            cloneRuleTextKey="text.taskrule.clonerule"
+		            ruleEditingContextURI="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.distrib.filter.rule.editing.context">
+        		</wm_ruleadmin>        
+            	<wm_task_search___returnurlbutton name="Return" alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.distribution.filter.rules.return">
+                  <layout name="titlebar" value="false"/> 
+                  <layout name="border" value="false"/>            			
+            	</wm_task_search___returnurlbutton>
+              </column>
+            </row>
+            <hobos/>
+          </page>
+        </folder>
+        <folder name="Manage Change Rules" alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.trigger.rules.admin.page">
+          <page>
+            <row>
+              <column>
+		        <wm_ruleadmin name="Manage Change Rules"
+					alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.trigger.rules.admin"
+		            ruleFolderURI="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.change.rules.storage"
+		            ruleTextResourceBundle="com.webmethods.portal.portlet.wm_ruleadmin.resources.RuleadminResources"
+		            viewRulesTextKey="text.taskrule.viewrules"
+		            evalOrderTextKey="text.taskrule.evalorder"
+		            addRuleTextKey="text.taskrule.addrule"
+		            modifyRuleTextKey="text.taskrule.modifyrule"
+		            cloneRuleTextKey="text.taskrule.clonerule"
+		            ruleEditingContextURI="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.trigger.rule.editing.context">
+		        </wm_ruleadmin>
+            	<wm_task_search___returnurlbutton name="Return" alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.trigger.rules.return">
+                  <layout name="titlebar" value="false"/> 
+                  <layout name="border" value="false"/>            			
+            	</wm_task_search___returnurlbutton>
+              </column>
+            </row>
+            <hobos/>
+          </page>
+        </folder>
+        <folder name="Manage Schedules" alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.schedule.rules.admin.page">
+          <page>
+            <row>
+              <column>
+		        <wm_ruleadmin name="Manage Schedules"
+					alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.schedule.rules.admin"
+		            ruleFolderURI="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.schedule.rules.storage"
+		            ruleTextResourceBundle="com.webmethods.portal.portlet.wm_ruleadmin.resources.RuleadminResources"
+		            viewRulesTextKey="text.taskrule.viewrules"
+		            evalOrderTextKey="text.taskrule.evalorder"
+		            addRuleTextKey="text.taskrule.addrule"
+		            modifyRuleTextKey="text.taskrule.modifyrule"
+		            cloneRuleTextKey="text.taskrule.clonerule"
+		            ruleEditingContextURI="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.schedule.rule.editing.context">
+		        </wm_ruleadmin>
+            	<wm_task_search___returnurlbutton name="Return" alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.schedule.rules.return">
+                  <layout name="titlebar" value="false"/> 
+                  <layout name="border" value="false"/>            			
+            	</wm_task_search___returnurlbutton>
+              </column>
+            </row>
+            <hobos/>
+          </page>
+        </folder>
+        <wm_ruleadmin name="Manage Delegations" 
+			alias="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.delegation.rules.admin"
+            ruleFolderURI="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.delegation.rules.storage"
+            ruleTextResourceBundle="com.webmethods.portal.portlet.wm_ruleadmin.resources.RuleadminResources"
+            viewRulesTextKey="text.taskrule.viewrules"
+            evalOrderTextKey="text.taskrule.evalorder"
+            addRuleTextKey="text.taskrule.addrule"
+            modifyRuleTextKey="text.taskrule.modifyrule"
+            cloneRuleTextKey="text.taskrule.clonerule"
+            ruleEditingContextURI="2FAD9E78-AD6F-50D2-FA3B-628375B5C488.delegation.rule.editing.context">
+        </wm_ruleadmin>
+    </CONTEXT>
+
+	<!-- Start Task -->
+	<include include="/WEB-INF/tasks/2FAD9E78-AD6F-50D2-FA3B-628375B5C488/taskStart.xml"/>
+	
+	<!-- Custom Task Details -->
+	<include include="/WEB-INF/tasks/2FAD9E78-AD6F-50D2-FA3B-628375B5C488/taskDetails.xml"/>
+	
+	<!-- Custom Inbox Page -->
+	<include include="/WEB-INF/tasks/2FAD9E78-AD6F-50D2-FA3B-628375B5C488/taskInbox.xml"/>
+	
+</CONFIG>

@@ -1,0 +1,1103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:caf_f="http://webmethods.com/jsf/caf/core"
+	xmlns:caf_h="http://webmethods.com/jsf/caf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:mws_h="http://webmethods.com/jsf/mws/html"
+	xmlns:h="http://xmlns.jcp.org/jsf/html">
+<ui:composition>
+
+	<caf_f:view pageManagedBean="StudentTaskV2ViewDefaultviewView"
+		preferencesBean="StudentTaskV2View">
+		<caf_f:design-time-attribute name="taskTypeID"
+			value="2FAD9E78-AD6F-50D2-FA3B-628375B5C488"></caf_f:design-time-attribute>
+		<caf_f:design-time-attribute name="taskPortletType" value="taskView"></caf_f:design-time-attribute>
+		<caf_f:design-time-attribute name="portlet" value="StudentTaskV2View"></caf_f:design-time-attribute>
+		<caf_h:form defaultFocus="_first" id="taskViewForm" rendered="true">
+			<caf_h:panelBlock id="renderPanel"
+				rendered="#{StudentTaskV2ViewDefaultviewView.studentTaskV2View.renderPortlet}">
+				<caf_h:formattedMessages globalOnly="true">
+					<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+				</caf_h:formattedMessages>
+				<caf_h:panelBlock id="refreshBlockPanel" rendered="true">
+					<caf_h:scriptBlock id="resetTaskTimerScriptSTV"
+						value="CAF.model('#{activePageBean.clientIds['taskViewForm:timerBlockPanelSTV']}').refresh();" rendered="true"></caf_h:scriptBlock>
+				</caf_h:panelBlock>
+				<caf_h:panelStaticRow id="taskLabelsRow" rendered="true">
+					<caf_h:panelStaticCell id="workFlowLabelsCell" width="33%" rendered="true">
+						<caf_h:outputText
+							value="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.taskTypeDisplayLabel}"
+							raw="false" id="taskTypeDisplayLabelText" escape="true"
+							rendered="true"
+							style="font-size: 15px;&#10;margin-left:5px; font-style: normal; font-weight: bold"></caf_h:outputText>
+						<caf_h:outputText value="Workflow" raw="false" id="workFlowText"
+							rendered="true" escape="true"
+							style="font-size:15px;&#10;margin-left:10px; font-style: normal; font-weight: bold"></caf_h:outputText>
+					</caf_h:panelStaticCell>
+					<caf_h:panelStaticCell id="taskOwnershipCell"
+						rendered="#{StudentTaskV2ViewDefaultviewView.taskAttributes.isInQA and not StudentTaskV2ViewDefaultviewView.taskAttributes.isQATask}"
+						width="33%">
+						<caf_h:outputText
+							value="This work item is in QA and being assessed by:"
+							raw="false" id="qaAssessedByLabelText"
+							rendered="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.qaID ne 'system'}"
+							escape="true" style="margin-left:5px;"></caf_h:outputText>
+						<caf_h:outputText
+							value="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.qaID}"
+							raw="false" id="qaIdText"
+							rendered="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.qaID ne 'system'}"
+							escape="true" style="margin-left:5px;"></caf_h:outputText>
+						<caf_h:outputText
+							value="This work item is in QA but is not yet accepted by a QA user in this work queue due to reassignment."
+							raw="false" id="qaNotAcceptedText"
+							rendered="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.qaID eq 'system'}"
+							escape="true" style="margin-left:5px;"></caf_h:outputText>
+					</caf_h:panelStaticCell>
+					<caf_h:panelStaticCell id="taskQADetailsCell"
+						rendered="#{StudentTaskV2ViewDefaultviewView.taskAttributes.isQATask}"
+						width="33%">
+						<caf_h:outputText value="QA work item for user:" raw="false"
+							id="qaWorkItemLabelText"
+							rendered="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.userID ne 'system'}"
+							escape="true" style="margin-left:5px;"></caf_h:outputText>
+						<caf_h:outputText
+							value="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.userID}"
+							raw="false" id="userIdText"
+							rendered="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.userID ne 'system'}"
+							escape="true" style="margin-left:5px;"></caf_h:outputText>
+						<caf_h:outputText
+							value="This work item is in QA but is not yet accepted by a caseworker in this work queue due to reassignment."
+							raw="false" id="qaNotAssignedText"
+							rendered="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.userID eq 'system'}"
+							escape="true" style="margin-left:5px;"></caf_h:outputText>
+					</caf_h:panelStaticCell>
+					<caf_h:panelStaticCell id="taskRoutingDetailsCell"
+						rendered="#{not empty StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.routeFrom}"
+						width="33%">
+						<caf_h:outputText value="This work item was assigned to"
+							raw="false" id="workItemAssignedLabelText" rendered="true"
+							escape="true" style="margin-left:5px;"></caf_h:outputText>
+						<caf_h:outputText
+							value="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.routeTo}"
+							raw="false" id="routeToText" rendered="true" escape="true"
+							style="margin-left:5px;"></caf_h:outputText>
+						<caf_h:outputText value="by" raw="false" id="byLabelText"
+							rendered="true" escape="true" label="by" style="margin-left:5px;"></caf_h:outputText>
+						<caf_h:outputText
+							value="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.routeFrom}"
+							raw="false" id="routeFromText" rendered="true" escape="true"
+							style="margin-left:5px;"></caf_h:outputText>
+						<caf_h:outputText value="because:" raw="false"
+							id="becauseLabelText" rendered="true" escape="true"
+							style="margin-left:5px;"></caf_h:outputText>
+						<caf_h:outputText
+							value="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.routingReasonStandard}"
+							raw="false" id="routingReasonText" rendered="true" escape="true"
+							style="margin-left:5px;"></caf_h:outputText>
+					</caf_h:panelStaticCell>
+					<caf_h:panelStaticCell id="workItemCell" rendered="#{not StudentTaskV2ViewDefaultviewView.taskAttributes.isAdHocTask}" width="33%">
+						<caf_h:outputText value="Work item category:" raw="false"
+							id="workItemOutputText" rendered="true" escape="true" style="margin-left:5px;"></caf_h:outputText>
+						<caf_h:outputText value="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.categoryDisplayLabel}" raw="false"
+							id="dsaOutputTextBox" rendered="true" escape="true" style="margin-left:5px;"></caf_h:outputText>
+					</caf_h:panelStaticCell>
+				</caf_h:panelStaticRow>
+				<caf_h:panelPropertySubGroup id="taskDataSubGroup" rendered="true"><f:facet name="abel"></f:facet>
+					<caf_h:panelStaticRow id="staticRow" rendered="true">
+						<caf_h:panelStaticCell id="displayMessagesCell"
+							rendered="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.infoButtonGroup.displayMessages.rendered}">
+							<caf_h:oneWayToggleButton value="Display Messages"
+								id="displayMessagesToggleButton"
+								for="taskViewForm:displayMessagesModalDialog" way="show"
+								style="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.infoButtonGroup.buttonGroupColour}"
+								disabled="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.infoButtonGroup.displayMessages.disabled}" rendered="true"></caf_h:oneWayToggleButton>
+
+
+
+						</caf_h:panelStaticCell>
+						<caf_h:panelStaticCell id="workFlowHistoryCell"
+							rendered="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.infoButtonGroup.workflowHistory.rendered}">
+							<caf_h:oneWayToggleButton value="Workflow History"
+								id="workFlowHistoryToggleButton" for="taskViewForm:qaAdminModalDialog"
+								way="show"
+								style="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.infoButtonGroup.buttonGroupColour}"
+								disabled="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.infoButtonGroup.workflowHistory.disabled}" rendered="true"></caf_h:oneWayToggleButton>
+						</caf_h:panelStaticCell>
+						<caf_h:panelStaticCell id="setWorkItemCategoryCell"
+							rendered="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.genericControlButtonGroup.updateWorkItemCategory.rendered}">
+							<caf_h:oneWayToggleButton value="Update Work Item Category"
+								id="setWorkItemCategoryToggleButton"
+								for="taskViewForm:setCategoryModalDialog" way="show"
+								style="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.genericControlButtonGroup.buttonGroupColour}"
+								disabled="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.genericControlButtonGroup.updateWorkItemCategory.disabled}" rendered="true"></caf_h:oneWayToggleButton>
+						</caf_h:panelStaticCell>
+						<caf_h:panelStaticCell id="saveForLaterCell"
+							rendered="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.genericControlButtonGroup.saveForLater.rendered}">
+							<caf_h:commandButton id="saveForLaterButton"
+								value="Save for Later"
+								style="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.genericControlButtonGroup.buttonGroupColour}"
+								disabled="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.genericControlButtonGroup.saveForLater.disabled}"
+								type="submit"
+								action="#{StudentTaskV2ViewDefaultviewView.returnToInbox}"
+								immediate="false" rendered="true" onclick="// Disable all buttons after click to avoid double click errors&#10;CAF.model('#{activePageBean.clientIds['taskDataSubGroup']}').setDisabled(true);"></caf_h:commandButton>
+						</caf_h:panelStaticCell>
+						<caf_h:panelStaticCell id="relocateToWQCell" rendered="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.genericControlButtonGroup.relocateToWorkQueue.rendered}">
+							<caf_h:commandButton value="Relocate to #{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.workQueue} Work Queue"
+								id="routeToWQButton" rendered="true" style="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.genericControlButtonGroup.buttonGroupColour}" disabled="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.genericControlButtonGroup.relocateToWorkQueue.disabled}" type="submit" action="#{StudentTaskV2ViewDefaultviewView.routeTo}" immediate="false">
+								<f:param id="parameter" name="routeTo" value="OWQ"></f:param>
+							</caf_h:commandButton>
+						</caf_h:panelStaticCell>
+
+						<caf_h:panelStaticCell id="returnToWorkFlowCell"
+							rendered="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.genericControlButtonGroup.returnToWorkflow.rendered}">
+							<caf_h:commandButton value="Return to Workflow" id="returnToWorkFlowButton" rendered="true" style="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.genericControlButtonGroup.buttonGroupColour}" disabled="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.genericControlButtonGroup.returnToWorkflow.disabled}" type="submit" action="#{StudentTaskV2ViewDefaultviewView.releaseToOthers}" immediate="false" onclick="// Disable all buttons after click to avoid double click errors&#10;CAF.model('#{activePageBean.clientIds['taskDataSubGroup']}').setDisabled(true);"></caf_h:commandButton>
+
+						</caf_h:panelStaticCell>
+						<caf_h:panelStaticCell id="pendCell"
+							rendered="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.genericControlButtonGroup.pend.rendered}">
+							<caf_h:oneWayToggleButton value="Pend" id="pendToggleButton"
+								rendered="true" for="taskViewForm:modalDialogPend" way="show"
+								style="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.genericControlButtonGroup.buttonGroupColour}"
+								disabled="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.genericControlButtonGroup.pend.disabled}"></caf_h:oneWayToggleButton>
+						</caf_h:panelStaticCell>
+						<caf_h:panelStaticCell id="completeCell1"
+							rendered="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.genericControlButtonGroup.complete.rendered}">
+							<caf_h:disjointForm id="disjointForm" rendered="true"
+								requireSessionToken="true">
+
+								<caf_h:panelBlock id="blockPanel1" rendered="true">
+									<caf_h:asyncCommandButton value="Complete" id="completeButton"
+										rendered="true"
+										refresh="taskViewForm:disjointForm:blockPanel123"
+										toggle="_none"
+										style="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.genericControlButtonGroup.buttonGroupColour}"
+										disabled="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.genericControlButtonGroup.complete.disabled}"
+										action="#{StudentTaskV2ViewDefaultviewView.checkApplication}"
+										immediate="false" onclick="null"></caf_h:asyncCommandButton>
+								</caf_h:panelBlock>
+								<caf_h:panelBlock id="blockPanel123" rendered="true">
+									<caf_h:outputText
+										value="#{StudentTaskV2ViewDefaultviewView.control.requestComplete}"
+										raw="false" id="htmlOutputText3" rendered="false"
+										escape="true"></caf_h:outputText>
+									<h:inputHidden id="reqCompleteHidden" rendered="true"
+										immediate="false" required="false"
+										useClientSideValidation="true">
+										<caf_f:design-time-attribute name="controlGetterMethod"
+											value="getReqCompleteHidden"></caf_f:design-time-attribute>
+									</h:inputHidden>
+									<h:inputHidden id="isAppNewHidden" rendered="true" value="#{StudentTaskV2ViewDefaultviewView.isApplicationNew.result.applicationNew}"></h:inputHidden>
+									<caf_h:commandHidden id="completeHiddenCmd" rendered="true" disabled="false" action="#{StudentTaskV2ViewDefaultviewView.complete}" immediate="false"></caf_h:commandHidden>
+									<caf_h:scriptBlock id="script" rendered="true" value="//const reqstCompleteHidden=CAF.model('#{activePageBean.clientIds['disjointForm:reqCompleteHidden']}').getValue();&#10;const appNew = CAF.model('#{activePageBean.clientIds['disjointForm:isAppNewHidden']}').getValue();&#10;//if(reqstCompleteHidden === 'true' &amp;&amp; appNew === 'true' ) {&#10;if(appNew === 'true' ) {&#10;	if(CAF.model('#{activePageBean.clientIds['modalDialogCantComplete']}')!=null) {&#10;		CAF.model('#{activePageBean.clientIds['modalDialogCantComplete']}').show(); &#10;	} &#10;} &#10;else if(appNew === 'false') {&#10;			if(CAF.model('#{activePageBean.clientIds['disjointForm:completeHiddenCmd']}')!=null) {&#10;				CAF.model('#{activePageBean.clientIds['disjointForm:completeHiddenCmd']}').raise(); &#10;			}&#10;}&#10;"></caf_h:scriptBlock>
+								</caf_h:panelBlock>
+							</caf_h:disjointForm>
+
+						</caf_h:panelStaticCell>
+						<caf_h:panelStaticCell id="passCell" rendered="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.qaControlButtonGroup.pass.rendered}">
+							<caf_h:commandButton value="Pass"
+								id="passButton" rendered="true" style="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.qaControlButtonGroup.buttonGroupColour}" disabled="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.qaControlButtonGroup.pass.disabled}" type="submit" action="#{StudentTaskV2ViewDefaultviewView.pass}" immediate="false"></caf_h:commandButton>
+						</caf_h:panelStaticCell>
+						<caf_h:panelStaticCell id="failAndReturnToUserCell" rendered="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.qaControlButtonGroup.fail_ReturnToUser.rendered}">
+							<caf_h:commandButton value="Fail: Return To User "
+								id="returnToUserButton" rendered="true" style="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.qaControlButtonGroup.buttonGroupColour}" disabled="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.qaControlButtonGroup.fail_ReturnToUser.disabled}" type="submit" action="#{StudentTaskV2ViewDefaultviewView.fail}" immediate="false">
+								<f:param id="parameter1" name="failAction" value="RETURN"></f:param>
+							</caf_h:commandButton>
+						</caf_h:panelStaticCell>
+						<caf_h:panelStaticCell id="failAndProgressCell" rendered="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.qaControlButtonGroup.fail_Progress.rendered}">
+							<caf_h:commandButton value="Fail: Progress With Changes"
+								id="progressWithChangesButton" rendered="true" style="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.qaControlButtonGroup.buttonGroupColour}" disabled="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.qaControlButtonGroup.fail_Progress.disabled}" type="submit" action="#{StudentTaskV2ViewDefaultviewView.fail}" immediate="false">
+								<f:param id="parameter2" name="failAction" value="PROGRESS"></f:param>
+							</caf_h:commandButton>
+						</caf_h:panelStaticCell>
+						<caf_h:panelStaticCell id="reassignToWQCell" rendered="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.reassignButtonGroup.reassignToWorkQueue.rendered}">
+							<caf_h:asyncCommandButton value="Reassign To Work Queue" id="reassignToWQButton" rendered="true" refresh="taskViewForm:reassignWQBlockPanel" toggle="taskViewForm:modalDialogReassignWQ" style="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.reassignButtonGroup.buttonGroupColour}" disabled="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.reassignButtonGroup.reassignToWorkQueue.disabled}" action="#{StudentTaskV2ViewDefaultviewView.determineWorkQueues}" immediate="false"></caf_h:asyncCommandButton>
+						</caf_h:panelStaticCell>
+						<caf_h:panelStaticCell id="reassignToUserCell" rendered="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.reassignButtonGroup.reassignToUser.rendered}">
+							<caf_h:oneWayToggleButton value="Reassign To User: #{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.routeFrom}"
+								id="reassignToUserToggleButton" rendered="true" for="taskViewForm:modalDialogReassignUser" way="show" style="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.reassignButtonGroup.buttonGroupColour}" disabled="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.reassignButtonGroup.reassignToUser.disabled}"></caf_h:oneWayToggleButton>
+						</caf_h:panelStaticCell>
+						<caf_h:panelStaticCell id="reassignToTLQCell" rendered="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.reassignButtonGroup.reassignToTeamLeader.rendered}">
+							<caf_h:oneWayToggleButton value="Reassign To Team Leader Queue"
+								id="reassignToTLQToggleButton" rendered="true" for="taskViewForm:modalDialogReassignTL" way="show" style="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.reassignButtonGroup.buttonGroupColour}" disabled="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.reassignButtonGroup.reassignToTeamLeader.disabled}"></caf_h:oneWayToggleButton>
+						</caf_h:panelStaticCell>
+						<caf_h:panelStaticCell id="changeToStudCorrCell" rendered="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.changeTaskTypeButtonGroup.changeToStudentCorres.rendered}">
+							<caf_h:asyncCommandButton value="Change To Student Correspondence"
+								id="changeToStudentCorrButton" rendered="true"
+								refresh="taskViewForm:changeWorkTypeBlockPanel" toggle="taskViewForm:changeTaskTypeModalDialog" style="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.changeTaskTypeButtonGroup.buttonGroupColour}" disabled="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.changeTaskTypeButtonGroup.changeToStudentCorres.disabled}" action="#{StudentTaskV2ViewDefaultviewView.requestChangeTaskType}" immediate="false">
+								<f:param id="parameter3" name="taskType" value="STUDENTCORRESPONDENCE"></f:param>
+							</caf_h:asyncCommandButton>
+						</caf_h:panelStaticCell>
+						<caf_h:panelStaticCell id="changeToDSACorrCell" rendered="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.changeTaskTypeButtonGroup.changeToDSACorres.rendered}">
+							<caf_h:asyncCommandButton value="Change To DSA Correspondence"
+								id="changeToDSACorrButton" rendered="true"
+								refresh="taskViewForm:changeWorkTypeBlockPanel" toggle="taskViewForm:changeTaskTypeModalDialog" style="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.changeTaskTypeButtonGroup.buttonGroupColour}" disabled="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.changeTaskTypeButtonGroup.changeToDSACorres.disabled}" action="#{StudentTaskV2ViewDefaultviewView.requestChangeTaskType}" immediate="false">
+								<f:param id="parameter4" name="taskType" value="DSACORRESPONDENCE"></f:param>
+							</caf_h:asyncCommandButton>
+						</caf_h:panelStaticCell>
+						<caf_h:panelStaticCell id="changeToNMSBAppCell" rendered="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.changeTaskTypeButtonGroup.changeToNMSBApp.rendered}">
+							<caf_h:asyncCommandButton value="Change To NMSB Application"
+								id="changeToNMSBAppButton"
+								style="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.changeTaskTypeButtonGroup.buttonGroupColour}"
+								rendered="true" refresh="taskViewForm:changeWorkTypeBlockPanel"
+								toggle="taskViewForm:changeTaskTypeModalDialog" disabled="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.changeTaskTypeButtonGroup.changeToNMSBApp.disabled}" action="#{StudentTaskV2ViewDefaultviewView.requestChangeTaskType}" immediate="false">
+								<f:param id="parameter5" name="taskType" value="NMSBAPPLICATION"></f:param>
+							</caf_h:asyncCommandButton>
+						</caf_h:panelStaticCell>
+						<caf_h:panelStaticCell id="changeToStudAppCell" rendered="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.changeTaskTypeButtonGroup.changeToStudApp.rendered}">
+							<caf_h:asyncCommandButton value="Change To Student Application"
+								id="changeToStudentAppButton" rendered="true"
+								refresh="taskViewForm:changeWorkTypeBlockPanel"
+								toggle="taskViewForm:changeTaskTypeModalDialog" style="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.changeTaskTypeButtonGroup.buttonGroupColour}" disabled="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.changeTaskTypeButtonGroup.changeToStudApp.disabled}" action="#{StudentTaskV2ViewDefaultviewView.requestChangeTaskType}" immediate="false">
+								<f:param id="parameter6" name="taskType" value="STUDENTAPPLICATION"></f:param>
+							</caf_h:asyncCommandButton>
+						</caf_h:panelStaticCell>
+					</caf_h:panelStaticRow>
+					
+
+
+
+				</caf_h:panelPropertySubGroup>
+				<caf_h:oneWayToggleButton rendered="false"
+					for=":taskViewForm:optionalPanel"
+					value='#{activePreferencesBean.portletResourcesProvider["view.task.toggle.task.info"]}'>
+					<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+				</caf_h:oneWayToggleButton>
+				<caf_h:panelStaticRow id="modalDialogsRow" rendered="true">
+					<caf_h:panelStaticCell id="modalDialogsCell" rendered="true">
+						<caf_h:modalDialog id="modalDialogCantComplete" rendered="true" disableWhenHidden="false" progressFlashOnComplete="true" progressUseHideShowEffect="false" lazy="false" refreshOnShow="false" twoPass="false" progressDelay="0">
+							<f:facet name="title">
+								<caf_h:outputText value="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.taskTypeDisplayLabel}" raw="false"
+									id="cantCompleteLabel" rendered="true" escape="true">
+									<caf_h:outputText raw="true"
+										id="htmlOutputText1"></caf_h:outputText>
+								</caf_h:outputText>
+							</f:facet>
+							
+							<f:facet name="cancel">
+								<caf_h:oneWayToggleButton value="Ok" for="taskViewForm:modalDialogCantComplete"
+									id="oneWayToggleButton" rendered="true" way="toggle" disabled="false"></caf_h:oneWayToggleButton>
+							</f:facet>
+							<caf_h:outputText value="You cannot complete this task as the Course Year this task is connected to is still of Application Status New.&#10;&#10;Please update the Application Status and try again." raw="false"
+								id="htmlOutputText2" rendered="true" escape="true"></caf_h:outputText>
+							<f:facet name="other"></f:facet>
+						</caf_h:modalDialog>
+						<caf_h:modalDialog id="qaAdminModalDialog" rendered="true">
+							<f:facet name="title">
+								<caf_h:outputText value="TASK WORKFLOW HISTORY" raw="true"
+									id="taskHistOutputText" rendered="true"></caf_h:outputText>
+							</f:facet>
+							<caf_h:dataAsyncTable rows="20" var="taskWorkFlowHistory" width="100%"
+								headerClass="portlet-section-subheader"
+								footerClass="portlet-section-footer"
+								rowClasses="portlet-section-body,portlet-section-alternate"
+								selectedRowClass="portlet-section-selected" id="taskWorkFlowHistory" rendered="true" first="0" fixedHeight="false" value="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.taskWorkFlowHistory}" progressDelay="0" flashOnChange="true" clientSideCache="false" bufferMin="0" bufferMax="0" bufferChunk="0">
+								<f:facet name="caption"></f:facet>
+								<f:facet name="header">
+									<caf_h:outputText value="Task Workflow History" raw="false"
+											id="taskHistoryText" rendered="true" escape="true"></caf_h:outputText>
+								</f:facet>
+								<f:facet name="footer">
+									<caf_h:dataPrevNext id="prevNext" rendered="true" showAlways="false" expandToEdges="true" for="taskViewForm:taskWorkFlowHistory">
+										<caf_h:panelBlock id="blockPanel" rendered="true" style="text-align:center;">
+											<caf_h:dataTotal id="dataTotal" rendered="true" changePageSize="false"></caf_h:dataTotal>
+										</caf_h:panelBlock>
+									</caf_h:dataPrevNext>
+								</f:facet>
+								<f:facet name="empty"></f:facet>
+								<caf_h:columnStandard id="htmlTableColumn" rendered="true" label="User" nowrap="false" optional="false" exportable="true" allowToggle="true" ascending="true" ordinal="0" sort="#{taskWorkFlowHistory.user}">
+									<caf_h:outputText value="#{taskWorkFlowHistory.user}" raw="true"
+										id="htmlOutputText1"></caf_h:outputText>
+									<f:facet name="header">
+										<caf_h:outputText value="User" raw="false"
+											id="userOutputText" rendered="true" escape="true"></caf_h:outputText>
+									</f:facet>
+								</caf_h:columnStandard>
+								<caf_h:columnStandard id="htmlTableColumn1" rendered="true" label="Date" nowrap="false" optional="false" exportable="true" allowToggle="true" ascending="true" ordinal="0" sort="#{taskWorkFlowHistory.date}">
+									<caf_h:outputText value="#{taskWorkFlowHistory.date}" raw="true" id="dateOutputText"></caf_h:outputText>
+									<f:facet name="header">
+										<caf_h:outputText value="Date" raw="true" id="dateValOutputText"></caf_h:outputText>
+									</f:facet>
+								</caf_h:columnStandard><caf_h:columnStandard id="htmlTableColumn2" allowToggle="true" ascending="true" sort="#{taskWorkFlowHistory.task_id}" ordinal="0" exportable="true" label="Task_id" nowrap="false" optional="false" rendered="true">
+									<caf_h:outputText value="#{taskWorkFlowHistory.task_id}" raw="true"
+										id="htmlOutputText5"></caf_h:outputText>
+									<f:facet name="header">
+										<caf_h:outputText value="Task_id" raw="true"
+											id="htmlOutputText4"></caf_h:outputText>
+									</f:facet>
+								</caf_h:columnStandard>
+								<caf_h:columnStandard id="htmlTableColumn3" label="Task_type" nowrap="false" optional="false" rendered="true" exportable="true" allowToggle="true" ascending="true" ordinal="0" sort="#{taskWorkFlowHistory.task_type}">
+									<caf_h:outputText value="#{taskWorkFlowHistory.task_type}" raw="true"
+										id="htmlOutputText7"></caf_h:outputText>
+									<f:facet name="header">
+										<caf_h:outputText value="Task_type" raw="true"
+											id="htmlOutputText6"></caf_h:outputText>
+									</f:facet>
+								</caf_h:columnStandard>
+								<caf_h:columnStandard id="htmlTableColumn4" allowToggle="true" ascending="true" ordinal="0" sort="#{taskWorkFlowHistory.action}" exportable="true" label="Action" nowrap="false" optional="false">
+									<caf_h:outputText value="#{taskWorkFlowHistory.action}" raw="false"
+										id="htmlOutputText9" rendered="true" escape="true"></caf_h:outputText>
+									<f:facet name="header">
+										<caf_h:outputText value="Action" raw="true"
+											id="htmlOutputText8"></caf_h:outputText>
+									</f:facet>
+								</caf_h:columnStandard>
+								<caf_h:columnStandard id="htmlTableColumn5" label="Client" nowrap="false" optional="false" exportable="true" allowToggle="true" ascending="true" ordinal="0" sort="#{taskWorkFlowHistory.client}">
+									<caf_h:outputText value="#{taskWorkFlowHistory.client}" raw="true"
+										id="htmlOutputText11"></caf_h:outputText>
+									<f:facet name="header">
+										<caf_h:outputText value="Client" raw="true"
+											id="htmlOutputText10"></caf_h:outputText>
+									</f:facet>
+								</caf_h:columnStandard>
+
+							</caf_h:dataAsyncTable>
+							
+							
+							<f:facet name="cancel">
+								<caf_h:oneWayToggleButton value="Ok" for="taskViewForm:qaAdminModalDialog"
+									id="qaAdminToggleButton" rendered="true" way="toggle" disabled="false"></caf_h:oneWayToggleButton>
+							</f:facet>
+							<f:facet name="other"></f:facet>
+						</caf_h:modalDialog>
+						<caf_h:modalDialog id="displayMessagesModalDialog" rendered="true" disableWhenHidden="false" progressFlashOnComplete="true" progressUseHideShowEffect="false" lazy="false" refreshOnShow="false" twoPass="false" progressDelay="0">
+							<f:facet name="title">
+								<caf_h:outputText value="STUDENT DISPLAY MESSAGES" raw="false"
+									id="studDispMsgText" rendered="true" escape="true"></caf_h:outputText>
+							</f:facet>
+							<caf_h:dataAsyncTable rows="10" var="displayMsg" width="100%"
+								headerClass="portlet-section-subheader"
+								footerClass="portlet-section-footer"
+								rowClasses="portlet-section-body,portlet-section-alternate"
+								selectedRowClass="portlet-section-selected" id="studDispMsgTable" rendered="true" first="0" fixedHeight="false" value="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.displayMsg}" progressDelay="0" flashOnChange="true" clientSideCache="false" bufferMin="0" bufferMax="0" bufferChunk="0">
+								<f:facet name="caption"></f:facet>
+								<f:facet name="header">
+									<caf_h:outputText value="Student Display Messages" raw="false"
+											id="studDispOutputText" rendered="true" escape="true"></caf_h:outputText>
+								</f:facet>
+								<f:facet name="footer">
+									<caf_h:dataPrevNext id="prevNext" rendered="true" showAlways="false" expandToEdges="true" for="taskViewForm:studDispMsgTable">
+										<caf_h:panelBlock id="dispMsgPanel" rendered="true" style="text-align:center;">
+											<caf_h:dataTotal id="dispMsgDataTotal" rendered="true" changePageSize="false"></caf_h:dataTotal>
+										</caf_h:panelBlock>
+									</caf_h:dataPrevNext>
+								</f:facet>
+								<f:facet name="empty"></f:facet>
+								<caf_h:columnStandard id="dispMsgColumn" rendered="true" label="Display Msg[i]" nowrap="false" optional="false" exportable="true" allowToggle="true" ascending="true" ordinal="0" sort="#{displayMsg}">
+									<caf_h:outputText value="#{displayMsg}" raw="false"
+										id="dispMsgText" rendered="true" escape="true"></caf_h:outputText>
+									<f:facet name="header"></f:facet>
+								</caf_h:columnStandard>
+								
+							</caf_h:dataAsyncTable>
+							<f:facet name="submit">
+								
+							</f:facet>
+							<f:facet name="cancel">
+								<caf_h:oneWayToggleButton value="Ok" for="taskViewForm:displayMessagesModalDialog"
+									id="displayMessagesCancelButton" rendered="true" way="toggle" disabled="false"></caf_h:oneWayToggleButton>
+							</f:facet>
+							<f:facet name="other"></f:facet>
+						</caf_h:modalDialog>
+						<caf_h:modalDialog id="setCategoryModalDialog" rendered="#{not StudentTaskV2ViewDefaultviewView.taskAttributes.isAdHocTask}" disableWhenHidden="false" progressFlashOnComplete="true" progressUseHideShowEffect="false" lazy="false" refreshOnShow="false" twoPass="false" progressDelay="0">
+							<f:facet name="title">
+								<caf_h:outputText value="SET WORK ITEM CATEGORY" raw="false"
+									id="setCatText" rendered="true" escape="true"></caf_h:outputText>
+							</f:facet>
+							<caf_h:panelBlock id="setCatBlockPanel" rendered="true">
+								<caf_h:panelStaticRow id="staticRow1" rendered="true">
+									<caf_h:panelStaticCell id="staticCell" rendered="true">
+										<caf_h:outputText value="Please choose a category from the list provided and click 'Apply' to confirm your selection." raw="false"
+											id="htmlOutputText4" rendered="true" escape="true"></caf_h:outputText>
+									</caf_h:panelStaticCell>
+								</caf_h:panelStaticRow>
+								<caf_h:panelStaticRow id="staticRow2" rendered="true">
+									<caf_h:panelStaticCell id="staticCell1" rendered="true">
+										<caf_h:outputText value="Categories:" raw="true"
+											id="htmlOutputText5"></caf_h:outputText>
+										<caf_h:selectOneMenu width="input20" disabledClass="disabled"
+											enabledClass="enabled" id="categoryDD" rendered="true"
+											style="margin-left:5px;" disabled="false" immediate="false"
+											value="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.category}"
+											sortByLabel="false" required="false">
+
+											<caf_f:selectItems id="selectItems" value="#{StudentTaskV2ViewDefaultviewView.categoriesByTaskTypeProvider}" rendered="true"></caf_f:selectItems>
+										</caf_h:selectOneMenu>
+										<h:inputHidden id="categoryDLHI" rendered="true" immediate="false" value="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.categoryDisplayLabel}"></h:inputHidden>
+									</caf_h:panelStaticCell>
+								</caf_h:panelStaticRow>
+							</caf_h:panelBlock>
+							<f:facet name="submit">
+								<caf_h:commandButton id="setCategoryButton" rendered="true" value="Apply" onclick="//This script updates Task_Data.category and Task_Data.categoryDisplayLabel task data&#10;&#10;//Get references to the dropdown holding the DSA Category Display Label and the hidden input&#10;//which will carry its value to the server&#10;var categoryDD = CAF.model('#{activePageBean.clientIds[&quot;categoryDD&quot;]}');&#10;var categoryDLHI = CAF.model('#{activePageBean.clientIds[&quot;categoryDLHI&quot;]}');&#10;&#10;//Get the label value&#10;var categoryDDSelectedValue = categoryDD.getValue();&#10;var categoryDDSelectedItem = categoryDD.get(categoryDDSelectedValue);&#10;var categoryDDSelectedItemLabel = categoryDDSelectedItem.label;&#10;&#10;//and set the hidden input value to the label value&#10;categoryDLHI.setValue(categoryDDSelectedItemLabel);&#10;&#10;//then fire the service to save the task data&#10;var saveTaskDataHiddenCommand = CAF.model('#{activePageBean.clientIds[&quot;saveTaskDataHiddenCommand&quot;]}');&#10;saveTaskDataHiddenCommand.go();&#10;&#10;//and hide the modal dialog&#10;var setCategoryModalDialog = CAF.model('#{activePageBean.clientIds[&quot;setCategoryModalDialog&quot;]}');&#10;setCategoryModalDialog.hide();"></caf_h:commandButton>
+							</f:facet>
+							<f:facet name="cancel">
+								<caf_h:oneWayToggleButton value="Cancel" for="taskViewForm:setCategoryModalDialog"
+									id="oneWayToggleButton3" rendered="true" way="toggle"></caf_h:oneWayToggleButton>
+							</f:facet>
+							<f:facet name="other"></f:facet>
+							<caf_h:asyncCommandHidden id="saveTaskDataHiddenCommand" rendered="true" refresh="taskViewForm:renderPanel" disabled="false" action="#{StudentTaskV2ViewDefaultviewView.submitTask}" immediate="false"></caf_h:asyncCommandHidden>
+						</caf_h:modalDialog>
+						<caf_h:modalDialog id="changeTaskTypeModalDialog" rendered="true" disableWhenHidden="false" progressFlashOnComplete="true" progressUseHideShowEffect="false" lazy="false" refreshOnShow="false" twoPass="false" progressDelay="0">
+							<f:facet name="title">
+								<caf_h:outputText value="CHANGE WORK ITEM TYPE" raw="true"
+									id="htmlOutputText6"></caf_h:outputText>
+							</f:facet>
+							<caf_h:panelBlock id="changeWorkTypeBlockPanel" rendered="true">
+								<caf_h:panelBlock id="dsaMessageBlockPanel" rendered="#{StudentTaskV2ViewDefaultviewView.taskAttributes.isDSATask and StudentTaskV2ViewDefaultviewView.taskAttributes.isCorrespondenceTask}">
+									<caf_h:panelStaticRow id="staticRow3" rendered="true">
+										<caf_h:panelStaticCell id="staticCell2" width="100%" rendered="true">
+											<caf_h:outputText value="Click 'Apply' to change this work item type from #{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.taskTypeDisplayLabel} to DSA Correspondence" raw="true"
+												id="htmlOutputText7"></caf_h:outputText>
+											<caf_h:outputText value="and reassign to the DSA Work Queue." raw="true"
+												id="htmlOutputText8" style="margin-left:3px;"></caf_h:outputText>
+										</caf_h:panelStaticCell>
+									</caf_h:panelStaticRow>
+								</caf_h:panelBlock>
+								<caf_h:panelBlock id="nmsbMessageBlockPanel" rendered="#{not StudentTaskV2ViewDefaultviewView.taskAttributes.isNMSBTask and not StudentTaskV2ViewDefaultviewView.taskAttributes.isCorrespondenceTask}">
+									<caf_h:panelStaticRow id="staticRow4" rendered="true">
+										<caf_h:panelStaticCell id="staticCell4" width="100%" rendered="true">
+											<caf_h:outputText value="Click 'Apply' to change this work item type from  #{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.taskTypeDisplayLabel} to Student Application NMSB" raw="true"
+												id="htmlOutputText9"></caf_h:outputText>
+											<caf_h:outputText value="and reassign to the NMSB Work Queue." raw="true"
+												id="htmlOutputText10" style="margin-left:3px;"></caf_h:outputText>
+										</caf_h:panelStaticCell>
+									</caf_h:panelStaticRow>
+								</caf_h:panelBlock>
+								<caf_h:panelBlock id="otherMessageBlockPanel" rendered="#{(StudentTaskV2ViewDefaultviewView.taskAttributes.isDSATask and StudentTaskV2ViewDefaultviewView.taskAttributes.isCorrespondenceTask) || (StudentTaskV2ViewDefaultviewView.taskAttributes.isNMSBTask and not StudentTaskV2ViewDefaultviewView.taskAttributes.isCorrespondenceTask)}">
+									<caf_h:panelStaticRow id="staticRow5" rendered="#{StudentTaskV2ViewDefaultviewView.taskAttributes.isDSATask and StudentTaskV2ViewDefaultviewView.taskAttributes.isCorrespondenceTask}">
+										<caf_h:panelStaticCell id="staticCell5" rendered="true" width="100%">
+											<caf_h:outputText value="You are about to change this work item type from #{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.taskTypeDisplayLabel} to Student Correspondence." raw="false"
+												id="htmlOutputText11" rendered="true" escape="true"></caf_h:outputText>
+										</caf_h:panelStaticCell>
+									</caf_h:panelStaticRow>
+									<caf_h:panelStaticRow id="staticRow6" rendered="#{StudentTaskV2ViewDefaultviewView.taskAttributes.isNMSBTask and not StudentTaskV2ViewDefaultviewView.taskAttributes.isCorrespondenceTask}">
+										<caf_h:panelStaticCell id="staticCell6" width="100%" rendered="true">
+											<caf_h:outputText value="You are about to change this work item type from #{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.taskTypeDisplayLabel} to Student Application." raw="false"
+												id="htmlOutputText12" rendered="true" escape="true"></caf_h:outputText>
+										</caf_h:panelStaticCell>
+									</caf_h:panelStaticRow>
+									<caf_h:panelStaticRow id="staticRow7" rendered="true">
+										<caf_h:panelStaticCell id="staticCell7" width="100%" rendered="true">
+											<caf_h:outputText value="Please select a Work Queue you wish to assign the work item to from the dropdown provided:" raw="false"
+												id="htmlOutputText13" rendered="true" escape="true"></caf_h:outputText>
+											<caf_h:selectOneMenu width="input40" disabledClass="disabled"
+												enabledClass="enabled" id="htmlSelectOneMenu"
+												rendered="true" style="margin-left:5px;" disabled="false"
+												readonly="false" immediate="false" sortByLabel="false" value="#{StudentTaskV2ViewDefaultviewView.routeToRequest.changeTaskTypeRouteTo}">
+												<caf_f:selectItems id="selectItems1" value="#{StudentTaskV2ViewDefaultviewView.workQueuesProvider}" rendered="true"></caf_f:selectItems>
+											</caf_h:selectOneMenu>
+										</caf_h:panelStaticCell>
+									</caf_h:panelStaticRow>
+									<caf_h:panelStaticRow id="staticRow8" rendered="true">
+										<caf_h:panelStaticCell id="staticCell8" width="100%" rendered="true">
+											<caf_h:outputText value="and click 'Apply' to make this change." raw="true"
+												id="htmlOutputText14" rendered="true" escape="true" style="ma"></caf_h:outputText>
+										</caf_h:panelStaticCell>
+									</caf_h:panelStaticRow>
+								</caf_h:panelBlock>
+							</caf_h:panelBlock>
+							<f:facet name="submit">
+								<caf_h:commandButton id="changeTaskTypeButton" rendered="true" value="Apply" type="submit" action="#{StudentTaskV2ViewDefaultviewView.changeTaskType}" immediate="false"></caf_h:commandButton>
+							</f:facet>
+							<f:facet name="cancel">
+								<caf_h:oneWayToggleButton value="Cancel" for="taskViewForm:changeTaskTypeModalDialog"
+									id="oneWayToggleButton1" rendered="true" way="toggle"></caf_h:oneWayToggleButton>
+							</f:facet>
+							<f:facet name="other"></f:facet>
+						</caf_h:modalDialog>
+						<caf_h:modalDialog id="modalDialogErrorChangeTaskType" rendered="true" disableWhenHidden="false" progressFlashOnComplete="true" progressUseHideShowEffect="false" lazy="false" refreshOnShow="false" twoPass="false" progressDelay="0">
+							<f:facet name="title">
+								<caf_h:outputText value="ERROR CHANGING WORK ITEM TYPE" raw="false"
+									id="htmlOutputText15" rendered="true" escape="true"></caf_h:outputText>
+							</f:facet>
+							<caf_h:panelBlock id="errorChangingBlockPanel" rendered="true">
+								<caf_h:panelStaticRow id="staticRow9" rendered="true">
+									<caf_h:panelStaticCell id="staticCell9" rendered="true">
+										<caf_h:outputText value="An error has occured and the work item type could not be changed.  Details are:" raw="false"
+											id="htmlOutputText25" rendered="true" escape="true"></caf_h:outputText>
+									</caf_h:panelStaticCell>
+								</caf_h:panelStaticRow>
+								<caf_h:panelStaticRow id="staticRow10">
+									<caf_h:panelStaticCell id="staticCell10" rendered="true">
+										<caf_h:outputText value="#{StudentTaskV2ViewDefaultviewView.reassignToWorkQ.result.error_text}" raw="false"
+											id="htmlOutputText26" rendered="true" escape="true"></caf_h:outputText>
+									</caf_h:panelStaticCell>
+								</caf_h:panelStaticRow>
+							</caf_h:panelBlock>
+							<f:facet name="submit">
+								
+							</f:facet>
+							<f:facet name="cancel">
+								<caf_h:oneWayToggleButton value="OK" for="taskViewForm:modalDialogErrorChangeTaskType"
+									id="changeTaskTypeErrorToggleButton" rendered="true" way="toggle" disabled="false"></caf_h:oneWayToggleButton>
+							</f:facet>
+							<f:facet name="other"></f:facet>
+						</caf_h:modalDialog>
+						<caf_h:modalDialog id="modalDialogPend" rendered="true">
+							<f:facet name="title">
+								<caf_h:outputText value="SET WORK ITEM TO PEND" raw="true"
+									id="htmlOutputText16"></caf_h:outputText>
+							</f:facet>
+							<f:facet name="submit">
+								<caf_h:commandButton id="pendButton" rendered="true" value="Apply" disabled="false" type="submit" action="#{StudentTaskV2ViewDefaultviewView.pend}" immediate="false"></caf_h:commandButton>
+							</f:facet>
+							<f:facet name="cancel">
+								<caf_h:asyncCommandButton id="cancelPendButton" rendered="true"
+									value="Cancel" refresh="taskViewForm:pendBlockPanel"
+									toggle="taskViewForm:modalDialogPend" action="#{StudentTaskV2ViewDefaultviewView.cancelRequest}" immediate="false" onclick="if(CAF.model(&quot;#{activePageBean.clientIds['pendDateDueInput']}&quot;)!=null) {&#10;	CAF.model(&quot;#{activePageBean.clientIds['pendDateDueInput']}&quot;).setValue(&quot;&quot;);&#10;}">
+									<f:param id="parameter7" name="cancelRequest" value="PEND"></f:param>
+								</caf_h:asyncCommandButton>
+							</f:facet>
+							<caf_h:panelBlock id="pendBlockPanel" rendered="true">
+								<caf_h:panelStaticRow id="staticRow11" rendered="true">
+									<caf_h:panelStaticCell id="staticCell11" rendered="true">
+										<caf_h:outputText value="Please choose a Pending reason and date then click 'Apply' to pend this work item." raw="false"
+											id="htmlOutputText27" rendered="true" escape="true"></caf_h:outputText>
+									</caf_h:panelStaticCell>
+								</caf_h:panelStaticRow>
+								<caf_h:panelStaticRow id="staticRow12" rendered="true">
+									<caf_h:panelStaticCell id="staticCell12" rendered="true">
+										<caf_h:selectOneMenu width="input20" disabledClass="disabled"
+											enabledClass="enabled" id="pendDD" rendered="true"
+											disabled="false" readonly="false" immediate="false"
+											value="#{StudentTaskV2ViewDefaultviewView.pendRequest.pendStatus}"
+											sortByLabel="false">
+											<caf_f:selectItems id="selectItems2" value="#{StudentTaskV2ViewDefaultviewView.taskPendStatusProvider}"></caf_f:selectItems>
+										</caf_h:selectOneMenu>
+										<caf_h:inputDate width="input8" id="pendDateDueInput"
+											rendered="true" style="margin-left:5px;" disabled="false"
+											readonly="false" showTime="false" showTimezone="false"
+											timezone="default" showSeconds="false" pattern="dd/MM/yyyy"
+											showMonthAndYearMenus="false" immediate="false"
+											value="#{StudentTaskV2ViewDefaultviewView.pendRequest.dueDate}"
+											valuePattern="dd/MM/yyyy" required="false"
+											useClientSideValidation="true"
+											validator="#{StudentTaskV2ViewDefaultviewView.pendDateDueInput_validator}">
+											
+										</caf_h:inputDate>
+									</caf_h:panelStaticCell>
+								</caf_h:panelStaticRow>
+								<caf_h:panelBlock id="blockPanel" rendered="true">
+									<caf_h:message showDetail="false" showSummary="true"
+										id="htmlMessage" rendered="true" tooltip="false" for="taskViewForm:pendDateDueInput"></caf_h:message>
+								</caf_h:panelBlock>
+
+								</caf_h:panelBlock>
+							<f:facet name="other"></f:facet>
+						</caf_h:modalDialog>
+						<caf_h:modalDialog id="modalDialogReassignTL" rendered="true">
+							<f:facet name="title">
+								<caf_h:outputText value="REASSIGN TO TEAM LEADER" raw="false"
+									id="htmlOutputText17" rendered="true" escape="true"></caf_h:outputText>
+							</f:facet>
+							<caf_h:panelBlock id="reassignTLQBlockPanel" rendered="true">
+								<caf_h:panelStaticRow id="staticRow13" rendered="true">
+									<caf_h:panelStaticCell id="staticCell13" rendered="true">
+										<caf_h:outputText value="Please choose a Routing reason and then click 'Apply' to reroute this work item." raw="false"
+											id="htmlOutputText28" rendered="true" escape="true"></caf_h:outputText>
+									</caf_h:panelStaticCell>
+								</caf_h:panelStaticRow>
+								<caf_h:panelStaticRow id="staticRow14" rendered="true">
+									<caf_h:panelStaticCell id="staticCell14" rendered="true">
+										<caf_h:outputText value="Reason:" raw="false"
+											id="htmlOutputText29" rendered="true" escape="true"></caf_h:outputText>
+										<caf_h:selectOneMenu width="input20" disabledClass="disabled"
+											enabledClass="enabled" id="reassignTLDD" rendered="true"
+											style="margin-left:5px;" disabled="false" readonly="false"
+											immediate="false" sortByLabel="false">
+											<caf_f:selectItems id="selectItems3" value="#{StudentTaskV2ViewDefaultviewView.reassignTLQReasonsProvider}" rendered="true" disabled="false"></caf_f:selectItems>
+										</caf_h:selectOneMenu>
+										<caf_h:scriptCustom id="customClientScript" rendered="true" for="taskViewForm:reassignTLDD" event="onValueChange" code="var reassignTLDD = CAF.model(&quot;#{activePageBean.clientIds['reassignTLDD']}&quot;);&#10;var reassignTLDDVal = reassignTLDD.getValue();&#10;var reassignTLButton = CAF.model(&quot;#{activePageBean.clientIds['reassignTLButton']}&quot;)&#10;&#10;//if the dropdown value changes to 'Custom Reason' disable the apply button and display&#10;//the custom reason input text control&#10;if(reassignTLDDVal=='Custom Reason') {&#10;	reassignTLButton.setDisabled(true);&#10;	CAF.model(&quot;#{activePageBean.clientIds['custReassignTLReasonHPanel']}&quot;).setVisible(true);&#10;} else {&#10;	//otherwise enable the apply button and hide&#10;	//the custom reason input text control&#10;	CAF.model(&quot;#{activePageBean.clientIds['reassignTLCustomReason']}&quot;).setValue(&quot;&quot;);	&#10;	reassignTLButton.setDisabled(false);&#10;	CAF.model(&quot;#{activePageBean.clientIds['custReassignTLReasonHPanel']}&quot;).setVisible(false);&#10;}"></caf_h:scriptCustom>
+										<h:inputHidden id="reassignTLCustomReasonHI" rendered="true" immediate="false" value="#{StudentTaskV2ViewDefaultviewView.routeToRequest.routeToTLQReason}"></h:inputHidden>
+									</caf_h:panelStaticCell>
+								</caf_h:panelStaticRow>
+								<caf_h:panelHideable id="custReassignTLReasonHPanel" rendered="true" visible="false" progressFlashOnComplete="true">
+									<caf_h:panelStaticRow id="staticRow15" rendered="true">
+										<caf_h:panelStaticCell id="staticCell15" rendered="true">
+											<caf_h:outputText value="Custom Reason:" raw="false"
+												id="htmlOutputText30" rendered="true" escape="true"></caf_h:outputText>
+											<caf_h:inputText width="input20" id="reassignTLCustomReason" rendered="true" style="margin-left:5px;" disabled="false" readonly="false" immediate="false"></caf_h:inputText>
+											<caf_h:scriptCustom id="customClientScript1" rendered="true" for="taskViewForm:reassignTLCustomReason" event="onchange" code="var reassignTLCustomReason = CAF.model(&quot;#{activePageBean.clientIds['reassignTLCustomReason']}&quot;);&#10;var reassignTLButton = CAF.model(&quot;#{activePageBean.clientIds['reassignTLButton']}&quot;)&#10;&#10;//if the custom reason input text control has an entry enable the 'Apply' button&#10;if(reassignTLCustomReason.getValue().length&gt;0) {&#10;	reassignTLButton.setDisabled(false);&#10;} else {&#10;	//otherwise disable the 'Apply' button&#10;	reassignTLButton.setDisabled(true);&#10;}&#10;"></caf_h:scriptCustom>
+										</caf_h:panelStaticCell>
+									</caf_h:panelStaticRow>
+								</caf_h:panelHideable>
+							</caf_h:panelBlock>
+							<f:facet name="submit">
+								<caf_h:commandButton id="reassignTLButton" value="Apply" rendered="true" onclick="var modalDialogReassignTL = CAF.model(&quot;#{activePageBean.clientIds['modalDialogReassignTL']}&quot;);&#10;var modalDialogReassignTLConfirm = CAF.model(&quot;#{activePageBean.clientIds['modalDialogReassignTLConfirm']}&quot;);&#10;&#10;&#10;var reassignReasonTLConfirmOutput = CAF.model(&quot;#{activePageBean.clientIds['reassignReasonTLConfirmOutput']}&quot;);&#10;var reassignTLDD = CAF.model(&quot;#{activePageBean.clientIds['reassignTLDD']}&quot;);&#10;var reassignTLCustomReason = CAF.model(&quot;#{activePageBean.clientIds['reassignTLCustomReason']}&quot;);&#10;var reassignTLCustomReasonHI = CAF.model(&quot;#{activePageBean.clientIds['reassignTLCustomReasonHI']}&quot;);&#10;var reassignWQCustomReasonHI = CAF.model(&quot;#{activePageBean.clientIds['reassignWQCustomReasonHI']}&quot;);&#10;var reassignUserCustomReasonHI = CAF.model(&quot;#{activePageBean.clientIds['reassignUserCustomReasonHI']}&quot;);&#10;&#10;//if there is a no custom reason then set the hidden input bound to the RoutingReasonProperty&#10;//and the output text in the confirmation dialog to the reason chosen in the dropdown&#10;if(reassignTLCustomReason.getValue().length==0) {&#10;	reassignTLCustomReasonHI.setValue(reassignTLDD.getValue());&#10;	reassignReasonTLConfirmOutput.setValue(reassignTLDD.getValue());&#10;} else {&#10;	//otherwise set the hidden input bound to the RoutingReasonProperty &#10;	//and the output text in the confirmation dialog to the custom reason&#10;	reassignTLCustomReasonHI.setValue(reassignTLCustomReason.getValue());&#10;	reassignReasonTLConfirmOutput.setValue(reassignTLCustomReason.getValue());&#10;}&#10;&#10;//since there is more than one input bound to the custom reason we need to blank the others.&#10;//the setter on the MWS then ignores any zero length or null setting of this reason string property&#10;reassignWQCustomReasonHI.setValue(&quot;&quot;);&#10;reassignUserCustomReasonHI .setValue(&quot;&quot;);&#10;&#10;//toggle the dialogs&#10;modalDialogReassignTL.setVisible(false);&#10;modalDialogReassignTLConfirm.setVisible(true);&#10;"></caf_h:commandButton>
+							</f:facet>
+							<f:facet name="cancel">
+								<caf_h:asyncCommandButton id="cancelReassignToTLQButton"
+									value="Cancel" rendered="true"
+									refresh="taskViewForm:reassignTLQBlockPanel"
+									toggle="taskViewForm:modalDialogReassignTL" action="#{StudentTaskV2ViewDefaultviewView.cancelRequest}" immediate="false" onclick="if(CAF.model(&quot;#{activePageBean.clientIds['reassignTLCustomReason']}&quot;)!=null) {&#10;	CAF.model(&quot;#{activePageBean.clientIds['reassignTLCustomReason']}&quot;).setValue(&quot;&quot;);&#10;}">
+									<f:param id="parameter8" name="cancelRequest" value="ROUTETO"></f:param>
+								</caf_h:asyncCommandButton>
+							</f:facet>
+							<f:facet name="other"></f:facet>
+						</caf_h:modalDialog>
+						<caf_h:modalDialog id="modalDialogReassignTLConfirm" rendered="true">
+							<f:facet name="title">
+								<caf_h:outputText value="REASSIGN TO TEAM LEADER CONFIRMATION" raw="true"
+									id="htmlOutputText18"></caf_h:outputText>
+							</f:facet>
+							<caf_h:panelStaticRow id="staticRow16" rendered="true">
+								<caf_h:panelStaticCell id="staticCell16" rendered="true">
+									<caf_h:outputText value="You have selected to reroute this work item to your Team Leader for the following reason: " raw="false"
+										id="htmlOutputText31" rendered="true" escape="true"></caf_h:outputText>
+									<caf_h:outputText raw="false"
+										id="reassignReasonTLConfirmOutput" rendered="true" escape="true"></caf_h:outputText>
+								</caf_h:panelStaticCell>
+							</caf_h:panelStaticRow>
+							<f:facet name="submit">
+								<caf_h:commandButton id="reassignTLConfirmButton" value="Confirm" rendered="true" type="submit" action="#{StudentTaskV2ViewDefaultviewView.routeTo}" immediate="false">
+									<f:param id="parameter9" name="routeTo" value="TL"></f:param>
+								</caf_h:commandButton>
+							</f:facet>
+							<f:facet name="cancel">
+								<caf_h:oneWayToggleButton value="Cancel" for="taskViewForm:modalDialogReassignTLConfirm"
+									id="reassignTLCancelToggleButton" rendered="true" way="toggle"></caf_h:oneWayToggleButton>
+							</f:facet>
+							<f:facet name="other"></f:facet>
+							<caf_h:panelStaticRow id="staticRow17" rendered="true">
+								<caf_h:panelStaticCell id="staticCell17" rendered="true">
+									<caf_h:outputText value="Please click 'Confirm' if you wish to proceed." raw="true"
+										id="htmlOutputText32"></caf_h:outputText>
+								</caf_h:panelStaticCell>
+							</caf_h:panelStaticRow>
+						</caf_h:modalDialog>
+						<caf_h:modalDialog id="modalDialogErrorReassignTLQueue" rendered="true" lazy="false" refreshOnShow="false" twoPass="false" progressDelay="0">
+							<f:facet name="title">
+								<caf_h:outputText value="ERROR REASSIGNING TO TEAM LEADER QUEUE" raw="true"
+									id="htmlOutputText19"></caf_h:outputText>
+							</f:facet>
+							<caf_h:panelBlock id="blockPanel1" rendered="true">
+								<caf_h:panelStaticRow id="staticRow18" rendered="true">
+									<caf_h:panelStaticCell id="staticCell18" rendered="true">
+										<caf_h:outputText value="An error has occured and work item could not be reassigned to the Team Leader queue.  Details are:" raw="true"
+											id="htmlOutputText33"></caf_h:outputText>
+									</caf_h:panelStaticCell>
+								</caf_h:panelStaticRow>
+								<caf_h:panelStaticRow id="staticRow19" rendered="true">
+									<caf_h:panelStaticCell id="staticCell19" rendered="true">
+										<caf_h:outputText value="#{StudentTaskV2ViewDefaultviewView.reassignToTLQ.result.error_text}" raw="true"
+											id="htmlOutputText34"></caf_h:outputText>
+									</caf_h:panelStaticCell>
+								</caf_h:panelStaticRow>
+							</caf_h:panelBlock>
+							<f:facet name="submit">
+								
+							</f:facet>
+							<f:facet name="cancel">
+								<caf_h:oneWayToggleButton value="OK" for="taskViewForm:modalDialogErrorReassignTLQueue"
+									id="reassignTLErrorToggleButton" rendered="true" way="toggle"></caf_h:oneWayToggleButton>
+							</f:facet>
+							<f:facet name="other"></f:facet>
+						</caf_h:modalDialog>
+						<caf_h:modalDialog id="modalDialogReassignWQ" rendered="true" lazy="false" refreshOnShow="false" twoPass="false" progressDelay="0">
+							<f:facet name="title">
+								<caf_h:outputText value="REASSIGN TO WORK QUEUE" raw="true"
+									id="htmlOutputText20"></caf_h:outputText>
+							</f:facet>
+							<caf_h:panelBlock id="reassignWQBlockPanel" rendered="true">
+								<caf_h:panelStaticRow id="staticRow20" rendered="true">
+									<caf_h:panelStaticCell id="staticCell20" rendered="true">
+										<caf_h:outputText value="Please choose a Work Queue and Routing reason and then click 'Apply' to reroute this work item." raw="false"
+											id="htmlOutputText35" rendered="true" escape="true"></caf_h:outputText>
+									</caf_h:panelStaticCell>
+								</caf_h:panelStaticRow>
+								<caf_h:panelStaticRow id="staticRow21" rendered="true">
+									<caf_h:panelStaticCell id="staticCell21" rendered="true">
+										<caf_h:outputText value="Work Queue:" raw="true"
+											id="htmlOutputText36"></caf_h:outputText>
+										<caf_h:selectOneMenu width="input40" disabledClass="disabled"
+											enabledClass="enabled" id="routeToWorkQDD" rendered="true"
+											style="margin-left:5px;" disabled="false" readonly="false"
+											immediate="false"
+											value="#{StudentTaskV2ViewDefaultviewView.routeToRequest.routeTo}"
+											sortByLabel="false">
+											<caf_f:selectItems id="selectItems4" value="#{StudentTaskV2ViewDefaultviewView.workQueuesProvider}" rendered="true"></caf_f:selectItems>
+										</caf_h:selectOneMenu>
+										<caf_h:scriptBlock id="resetWQDDScript" rendered="true" value="CAF.model(&quot;#{activePageBean.clientIds['routeToWorkQDD']}&quot;).selectNone();"></caf_h:scriptBlock>
+									</caf_h:panelStaticCell>
+								</caf_h:panelStaticRow>
+								<caf_h:panelStaticRow id="staticRow22" rendered="true">
+									<caf_h:panelStaticCell id="staticCell22" rendered="true">
+										<caf_h:outputText value="Reason:" raw="true"
+											id="htmlOutputText37"></caf_h:outputText>
+										<caf_h:selectOneMenu width="input20" disabledClass="disabled"
+											enabledClass="enabled" id="reassignWQDD" rendered="true"
+											style="margin-left:5px;" disabled="false" readonly="false">
+											<caf_f:selectItems id="selectItems5" value="#{StudentTaskV2ViewDefaultviewView.reassignWQReasonsProvider}" rendered="true"></caf_f:selectItems>
+										</caf_h:selectOneMenu>
+										<caf_h:scriptCustom id="customClientScript2" rendered="true" for="taskViewForm:reassignWQDD" event="onValueChange" code="var reassignWQDD = CAF.model(&quot;#{activePageBean.clientIds['reassignWQDD']}&quot;);&#10;var reassignWQDDVal = reassignWQDD.getValue();&#10;var reassignWQButton = CAF.model(&quot;#{activePageBean.clientIds['reassignWQButton']}&quot;)&#10;&#10;//if the dropdown value changes to 'Custom Reason' disable the apply button and display&#10;//the custom reason input text control&#10;&#10;if(reassignWQDDVal=='Custom Reason') {&#10;	reassignWQButton.setDisabled(true);&#10;	CAF.model(&quot;#{activePageBean.clientIds['custReassignWQReasonHPanel']}&quot;).setVisible(true);&#10;} else {&#10;	//otherwise enable the apply button and hide&#10;	//the custom reason input text control&#10;	CAF.model(&quot;#{activePageBean.clientIds['reassignWQCustomReason']}&quot;).setValue(&quot;&quot;);	&#10;	reassignWQButton.setDisabled(false);&#10;	CAF.model(&quot;#{activePageBean.clientIds['custReassignWQReasonHPanel']}&quot;).setVisible(false);&#10;}"></caf_h:scriptCustom>
+										<h:inputHidden id="reassignWQCustomReasonHI" rendered="true" immediate="false" value="#{StudentTaskV2ViewDefaultviewView.routeToRequest.routeToWQReason}"></h:inputHidden>
+										<caf_h:scriptBlock id="setInitialValueScript" value="CAF.model(&quot;#{activePageBean.clientIds['reassignWQDD']}&quot;).selectNone();" rendered="true"></caf_h:scriptBlock>
+									</caf_h:panelStaticCell>
+								</caf_h:panelStaticRow>
+								<caf_h:panelHideable id="custReassignWQReasonHPanel" rendered="true" visible="false">
+									<caf_h:panelStaticRow id="staticRow23" rendered="true">
+										<caf_h:panelStaticCell id="staticCell23" rendered="true">
+											<caf_h:outputText value="Custom Reason:" raw="true"
+												id="htmlOutputText38"></caf_h:outputText>
+											<caf_h:inputText width="input20" id="reassignWQCustomReason" rendered="true" style="margin-left:5px;" disabled="false" readonly="false"></caf_h:inputText>
+											<caf_h:scriptCustom id="customClientScript3" rendered="true" for="taskViewForm:reassignWQCustomReason" event="onValueChange" code="var reassignWQCustomReason = CAF.model(&quot;#{activePageBean.clientIds['reassignWQCustomReason']}&quot;);&#10;var reassignWQButton = CAF.model(&quot;#{activePageBean.clientIds['reassignWQButton']}&quot;)&#10;&#10;//if the custom reason input text control has an entry enable the 'Apply' button&#10;if(reassignWQCustomReason.getValue().length&gt;0) {&#10;	reassignWQButton.setDisabled(false);&#10;} else {&#10;	//otherwise disable the 'Apply' button&#10;	reassignWQButton.setDisabled(true);&#10;}&#10;"></caf_h:scriptCustom>
+										</caf_h:panelStaticCell>
+									</caf_h:panelStaticRow>
+								</caf_h:panelHideable>
+							</caf_h:panelBlock>
+							<f:facet name="submit">								<caf_h:outputButton id="reassignWQButton" rendered="true" label="Apply" onclick="var modalDialogReassignWQ = CAF.model(&quot;#{activePageBean.clientIds['modalDialogReassignWQ']}&quot;);&#10;var modalDialogReassignWQConfirm = CAF.model(&quot;#{activePageBean.clientIds['modalDialogReassignWQConfirm']}&quot;);&#10;&#10;&#10;var reassignReasonWQConfirmOutput = CAF.model(&quot;#{activePageBean.clientIds['reassignReasonWQConfirmOutput']}&quot;);&#10;var reassignWQDD = CAF.model(&quot;#{activePageBean.clientIds['reassignWQDD']}&quot;);&#10;var routeToWorkQDD = CAF.model(&quot;#{activePageBean.clientIds['routeToWorkQDD']}&quot;);&#10;&#10;//These assignments establish the label value of the reassignment work queue dropdown list&#10;//To be continued next week&#10;var routeToWorkQDDSelectedValue = routeToWorkQDD.getValue();&#10;var routeToWorkQDDSelectedItem = routeToWorkQDD.get(routeToWorkQDDSelectedValue);&#10;var routeToWorkQDDSelectedItemLabel = routeToWorkQDDSelectedItem.label;&#10;&#10;var routeToWorkQConfirmOutput = CAF.model(&quot;#{activePageBean.clientIds['routeToWorkQConfirmOutput']}&quot;);&#10;var reassignWQCustomReason = CAF.model(&quot;#{activePageBean.clientIds['reassignWQCustomReason']}&quot;);&#10;var reassignWQCustomReasonHI = CAF.model(&quot;#{activePageBean.clientIds['reassignWQCustomReasonHI']}&quot;);&#10;var reassignTLCustomReasonHI = CAF.model(&quot;#{activePageBean.clientIds['reassignTLCustomReasonHI']}&quot;);&#10;var reassignUserCustomReasonHI = CAF.model(&quot;#{activePageBean.clientIds['reassignUserCustomReasonHI']}&quot;);&#10;&#10;//set the work queue value in the confirmation dialog to the label selected in the dropdown&#10;routeToWorkQConfirmOutput.setValue(routeToWorkQDDSelectedItemLabel);&#10;&#10;//if there is a no custom reason then set the hidden input bound to the RoutingReasonProperty&#10;//and the output text in the confirmation dialog to the reason chosen in the dropdown&#10;if(reassignWQCustomReason.getValue().length==0) {&#10;	reassignWQCustomReasonHI.setValue(reassignWQDD.getValue());&#10;	reassignReasonWQConfirmOutput.setValue(reassignWQDD.getValue());&#10;} else {&#10;	//otherwise set the hidden input bound to the RoutingReasonProperty &#10;	//and the output text in the confirmation dialog to the custom reason&#10;	reassignWQCustomReasonHI.setValue(reassignWQCustomReason.getValue());&#10;	reassignReasonWQConfirmOutput.setValue(reassignWQCustomReason.getValue());&#10;}&#10;&#10;//since there is more than one input bound to the custom reason we need to blank the others.&#10;//the setter on the MWS then ignores any zero length or null setting of this reason string property&#10;reassignTLCustomReasonHI.setValue(&quot;&quot;);	&#10;reassignUserCustomReasonHI.setValue(&quot;&quot;);&#10;&#10;//toggle the dialogs&#10;modalDialogReassignWQ.setVisible(false);&#10;modalDialogReassignWQConfirm.setVisible(true);&#10;" disabled="true"></caf_h:outputButton>
+							</f:facet>
+							<f:facet name="cancel">
+								<caf_h:asyncCommandButton id="cancelReassignToWQButton"
+									rendered="true" value="Cancel"
+									refresh="taskViewForm:reassignWQBlockPanel"
+									toggle="taskViewForm:modalDialogReassignWQ">
+									<f:param id="parameter10" name="cancelRequest" value="ROUTETO"></f:param>
+								</caf_h:asyncCommandButton>
+							</f:facet>
+							<f:facet name="other"></f:facet>
+						</caf_h:modalDialog>
+						<caf_h:modalDialog id="modalDialogReassignWQConfirm" rendered="true">
+							<f:facet name="title">
+								<caf_h:outputText value="REASSIGN TO WORK QUEUE CONFIRMATION" raw="true"
+									id="htmlOutputText21"></caf_h:outputText>
+							</f:facet>
+							<caf_h:panelStaticRow id="staticRow24" rendered="true">
+								<caf_h:panelStaticCell id="staticCell24" rendered="true">
+									<caf_h:outputText value="You have selected to reroute this work item to the Work Queue:" raw="true"
+										id="htmlOutputText39"></caf_h:outputText>
+									<caf_h:outputText raw="false"
+										id="routeToWorkQConfirmOutput" rendered="true" escape="true" style="margin-left:5px;"></caf_h:outputText>
+									<caf_h:outputText value="for the following reason: " raw="true"
+										id="htmlOutputText40" style="margin-left:5px;"></caf_h:outputText>
+									<caf_h:outputText raw="false"
+										id="reassignReasonWQConfirmOutput" style="margin-left:5px;" rendered="true" escape="true"></caf_h:outputText>
+								</caf_h:panelStaticCell>
+							</caf_h:panelStaticRow>
+							<f:facet name="submit">
+								<caf_h:commandButton id="reassignWQConfirmButton" value="Confirm" rendered="true" type="submit" action="#{StudentTaskV2ViewDefaultviewView.routeTo}" immediate="false">
+									<f:param id="parameter11" name="routeTo" value="WQ"></f:param>
+								</caf_h:commandButton>
+							</f:facet>
+							<f:facet name="cancel">
+								<caf_h:oneWayToggleButton value="Cancel" for="taskViewForm:modalDialogReassignWQConfirm"
+									id="reassignWQCancelToggleButton" rendered="true" way="toggle"></caf_h:oneWayToggleButton>
+							</f:facet>
+							<caf_h:panelStaticRow id="staticRow25" rendered="true">
+								<caf_h:panelStaticCell id="staticCell25" rendered="true">
+									<caf_h:outputText value="Please click 'Confirm' if you wish to proceed." raw="true"
+										id="htmlOutputText41"></caf_h:outputText>
+								</caf_h:panelStaticCell>
+							</caf_h:panelStaticRow>
+							<f:facet name="other"></f:facet>
+						</caf_h:modalDialog>
+						<caf_h:modalDialog id="modalDialogErrorReassignWorkQueue" rendered="true">
+							<f:facet name="title">
+								<caf_h:outputText value="ERROR REASSIGNING TO WORK QUEUE" raw="true"
+									id="htmlOutputText22"></caf_h:outputText>
+							</f:facet>
+							<caf_h:panelBlock id="blockPanel2" rendered="true">
+								<caf_h:panelStaticRow id="staticRow26" rendered="true">
+									<caf_h:panelStaticCell id="staticCell26" rendered="true">
+										<caf_h:outputText value="An error has occured and work item could not be reassigned to the Work Queue.  Details are:" raw="true"
+											id="htmlOutputText42"></caf_h:outputText>
+									</caf_h:panelStaticCell>
+								</caf_h:panelStaticRow>
+								<caf_h:panelStaticRow id="staticRow27" rendered="true">
+									<caf_h:panelStaticCell id="staticCell27" rendered="true">
+										<caf_h:outputText value="#{StudentTaskV2ViewDefaultviewView.reassignToWorkQ.result.error_text}" raw="true"
+											id="htmlOutputText43"></caf_h:outputText>
+									</caf_h:panelStaticCell>
+								</caf_h:panelStaticRow>
+							</caf_h:panelBlock>
+							<f:facet name="submit">
+								
+							</f:facet>
+							<f:facet name="cancel">
+								<caf_h:oneWayToggleButton value="OK" for="taskViewForm:modalDialogErrorReassignWorkQueue"
+									id="reassignErrorToggleButton" rendered="true" way="toggle"></caf_h:oneWayToggleButton>
+							</f:facet>
+							<f:facet name="other"></f:facet>
+						</caf_h:modalDialog>
+						<caf_h:modalDialog id="modalDialogReassignUser" rendered="true">
+							<f:facet name="title">
+								<caf_h:outputText value="REASSIGN TO USER #{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.routeFrom}" raw="true"
+									id="htmlOutputText23"></caf_h:outputText>
+							</f:facet>
+							<caf_h:panelBlock id="reassignUserBlockPanel" rendered="true">
+								<caf_h:panelStaticRow id="staticRow28" rendered="true">
+									<caf_h:panelStaticCell id="staticCell28" rendered="true">
+										<caf_h:outputText value="Please choose a Routing reason and then click 'Apply' to reroute this work item." raw="true"
+											id="htmlOutputText44" rendered="true"></caf_h:outputText>
+									</caf_h:panelStaticCell>
+								</caf_h:panelStaticRow>
+								<caf_h:panelStaticRow id="staticRow29" rendered="true">
+									<caf_h:panelStaticCell id="staticCell29" rendered="true">
+										<caf_h:outputText value="Reason:" raw="true"
+											id="htmlOutputText45"></caf_h:outputText>
+										<caf_h:selectOneMenu width="input20" disabledClass="disabled"
+											enabledClass="enabled" id="reassignUserDD" rendered="true"
+											style="margin-left:5px;" disabled="false" readonly="false"
+											immediate="false" sortByLabel="false">
+											<caf_f:selectItems id="selectItems6" value="#{StudentTaskV2ViewDefaultviewView.reassignUserReasonsProvider}" rendered="true"></caf_f:selectItems>
+										</caf_h:selectOneMenu>
+										<caf_h:scriptCustom id="customClientScript4" rendered="true" for="taskViewForm:reassignUserDD" event="onValueChange" code="var reassignUserDD = CAF.model(&quot;#{activePageBean.clientIds['reassignUserDD']}&quot;);&#10;var reassignUserDDVal = reassignUserDD.getValue();&#10;var reassignUserButton = CAF.model(&quot;#{activePageBean.clientIds['reassignUserButton']}&quot;)&#10;&#10;//if the dropdown value changes to 'Custom Reason' disable the apply button and display&#10;//the custom reason input text control&#10;&#10;if(reassignUserDDVal=='Custom Reason') {&#10;	reassignUserButton.setDisabled(true);&#10;	CAF.model(&quot;#{activePageBean.clientIds['custReassignUserReasonHPanel']}&quot;).setVisible(true);&#10;} else {&#10;	//otherwise enable the apply button and hide&#10;	//the custom reason input text control&#10;	CAF.model(&quot;#{activePageBean.clientIds['reassignUserCustomReason']}&quot;).setValue(&quot;&quot;);	&#10;	reassignUserButton.setDisabled(false);&#10;	CAF.model(&quot;#{activePageBean.clientIds['custReassignUserReasonHPanel']}&quot;).setVisible(false);&#10;}"></caf_h:scriptCustom>
+										<h:inputHidden id="reassignUserCustomReasonHI" rendered="true" immediate="false" value="#{StudentTaskV2ViewDefaultviewView.routeToRequest.routeToUserReason}"></h:inputHidden>
+									</caf_h:panelStaticCell>
+								</caf_h:panelStaticRow><caf_h:panelHideable id="custReassignUserReasonHPanel" rendered="true">
+									<caf_h:panelStaticRow id="staticRow30" rendered="true">
+										<caf_h:panelStaticCell id="staticCell30" rendered="true">
+											<caf_h:outputText value="Custom Reason:" raw="true"
+												id="htmlOutputText46"></caf_h:outputText>
+											<caf_h:inputText width="input20" id="reassignUserCustomReason" rendered="true" style="margin-left:5px;" disabled="false" readonly="false"></caf_h:inputText>
+											<caf_h:scriptCustom id="customClientScript5" rendered="true" for="taskViewForm:reassignUserCustomReason" event="onchange" code="var reassignUserCustomReason = CAF.model(&quot;#{activePageBean.clientIds['reassignUserCustomReason']}&quot;);&#10;var reassignUserButton = CAF.model(&quot;#{activePageBean.clientIds['reassignUserButton']}&quot;)&#10;&#10;//if the custom reason input text control has an entry enable the 'Apply' button&#10;if(reassignUserCustomReason.getValue().length&gt;0) {&#10;	reassignUserButton.setDisabled(false);&#10;} else {&#10;	//otherwise disable the 'Apply' button&#10;	reassignUserButton.setDisabled(true);&#10;}&#10;"></caf_h:scriptCustom>
+										</caf_h:panelStaticCell>
+									</caf_h:panelStaticRow>
+								</caf_h:panelHideable>
+							</caf_h:panelBlock>
+							
+							<f:facet name="submit">
+								<caf_h:outputButton id="reassignUserButton" rendered="true" onclick="var modalDialogReassignUser = CAF.model(&quot;#{activePageBean.clientIds['modalDialogReassignUser']}&quot;);&#10;var modalDialogReassignUserConfirm = CAF.model(&quot;#{activePageBean.clientIds['modalDialogReassignUserConfirm']}&quot;);&#10;&#10;&#10;var reassignReasonUserConfirmOutput = CAF.model(&quot;#{activePageBean.clientIds['reassignReasonUserConfirmOutput']}&quot;);&#10;var reassignUserDD = CAF.model(&quot;#{activePageBean.clientIds['reassignUserDD']}&quot;);&#10;var reassignUserCustomReason = CAF.model(&quot;#{activePageBean.clientIds['reassignUserCustomReason']}&quot;);&#10;var reassignUserCustomReasonHI = CAF.model(&quot;#{activePageBean.clientIds['reassignUserCustomReasonHI']}&quot;);&#10;var reassignTLCustomReasonHI = CAF.model(&quot;#{activePageBean.clientIds['reassignTLCustomReasonHI']}&quot;);&#10;var reassignWQCustomReasonHI = CAF.model(&quot;#{activePageBean.clientIds['reassignWQCustomReasonHI']}&quot;);&#10;&#10;//if there is a no custom reason then set the hidden input bound to the RoutingReasonProperty&#10;//and the output text in the confirmation dialog to the reason chosen in the dropdown&#10;//if(reassignUserCustomReason.getValue().length==0) { object is null!&#10;if(!Boolean(reassignUserCustomReason)) {&#10;	reassignUserCustomReasonHI.setValue(reassignUserDD.getValue());&#10;	reassignReasonUserConfirmOutput.setValue(reassignUserDD.getValue());&#10;} else {&#10;	//otherwise set the hidden input bound to the RoutingReasonProperty &#10;	//and the output text in the confirmation dialog to the custom reason&#10;	reassignUserCustomReasonHI.setValue(reassignUserCustomReason.getValue());&#10;	reassignReasonUserConfirmOutput.setValue(reassignUserCustomReason.getValue());&#10;}&#10;&#10;//since there is more than one input bound to the custom reason we need to blank the others.&#10;//the setter on the MWS then ignores any zero length or null setting of this reason string property&#10;reassignTLCustomReasonHI.setValue(&quot;&quot;);	&#10;reassignWQCustomReasonHI .setValue(&quot;&quot;);&#10;&#10;//toggle the dialogs&#10;modalDialogReassignUser.setVisible(false);&#10;modalDialogReassignUserConfirm.setVisible(true);&#10;" label="Apply"></caf_h:outputButton>
+							</f:facet>
+							<f:facet name="cancel">
+								<caf_h:asyncCommandButton id="cancelReassignToUserButton"
+									value="Cancel" rendered="true"
+									refresh="taskViewForm:reassignUserBlockPanel"
+									toggle="taskViewForm:modalDialogReassignUser" action="#{StudentTaskV2ViewDefaultviewView.cancelRequest}" immediate="false" onclick="if(CAF.model(&quot;#{activePageBean.clientIds['reassignUserCustomReason']}&quot;)!=null) {&#10;	CAF.model(&quot;#{activePageBean.clientIds['reassignUserCustomReason']}&quot;).setValue(&quot;&quot;);&#10;}">
+									<f:param id="parameter12" name="cancelRequest" value="ROUTETO"></f:param>
+								</caf_h:asyncCommandButton>
+							</f:facet>
+							<f:facet name="other"></f:facet>
+						</caf_h:modalDialog>
+						<caf_h:modalDialog id="modalDialogReassignUserConfirm" rendered="true">
+							<f:facet name="title">
+								<caf_h:outputText value="REASSIGN TO USER #{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.routeFrom} CONFIRMATION" raw="true"
+									id="htmlOutputText24"></caf_h:outputText>
+							</f:facet>
+							<f:facet name="submit">
+								<caf_h:commandButton id="reassignUserConfirmButton"
+									value="Confirm" rendered="true" type="submit" action="#{StudentTaskV2ViewDefaultviewView.routeTo}" immediate="false">
+									<f:param id="parameter13" name="routeTo" value="U"></f:param>
+								</caf_h:commandButton>
+							</f:facet>
+							<f:facet name="cancel">
+								<caf_h:oneWayToggleButton value="Cancel" for="taskViewForm:modalDialogReassignUserConfirm"
+									id="reassignUserCancelToggleButton" rendered="true" way="toggle"></caf_h:oneWayToggleButton>
+							</f:facet>
+							<caf_h:panelStaticRow id="staticRow31" rendered="true">
+								<caf_h:panelStaticCell id="staticCell31" rendered="true">
+									<caf_h:outputText value="You have selected to reroute this work item to" raw="true"
+										id="htmlOutputText47"></caf_h:outputText>
+									<caf_h:outputText value="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.routeFrom}" raw="true"
+										id="htmlOutputText48" style="margin-left:5px;"></caf_h:outputText>
+									<caf_h:outputText value="for the following reason: " raw="true"
+										id="htmlOutputText49" style="margin-left:5px;"></caf_h:outputText>
+									<caf_h:outputText raw="false"
+										id="reassignReasonUserConfirmOutput" rendered="true" escape="true" style="margin-left:5px;"></caf_h:outputText>
+								</caf_h:panelStaticCell>
+							</caf_h:panelStaticRow>
+							<caf_h:panelStaticRow id="staticRow32" rendered="true">
+								<caf_h:panelStaticCell id="staticCell32" rendered="true">
+									<caf_h:outputText value="Please click 'Confirm' if you wish to proceed." raw="true"
+										id="htmlOutputText50"></caf_h:outputText>
+								</caf_h:panelStaticCell>
+							</caf_h:panelStaticRow>
+							<f:facet name="other"></f:facet>
+						</caf_h:modalDialog>
+						<caf_h:modalDialog id="modalDialogErrorReassignUser" rendered="true">
+							<f:facet name="title">
+								<caf_h:outputText value="ERROR REASSIGNING TO USER #{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskData.task_Data.routeFrom}" raw="true"
+									id="htmlOutputText51"></caf_h:outputText>
+							</f:facet>
+							<f:facet name="submit">
+								<caf_h:asyncCommandButton value="Apply" id="button"></caf_h:asyncCommandButton>
+							</f:facet>
+							<f:facet name="cancel">
+								<caf_h:oneWayToggleButton value="Cancel" for="taskViewForm:modalDialogErrorReassignUser"
+									id="oneWayToggleButton2"></caf_h:oneWayToggleButton>
+							</f:facet>
+							<caf_h:panelBlock id="blockPanel3" rendered="true">
+								<caf_h:panelStaticRow id="staticRow33" rendered="true">
+									<caf_h:panelStaticCell id="staticCell33" rendered="true">
+										<caf_h:outputText value="An error has occured and work item could not be reassigned to the User.  Details are:" raw="true"
+											id="htmlOutputText52"></caf_h:outputText>
+									</caf_h:panelStaticCell>
+								</caf_h:panelStaticRow><caf_h:panelStaticRow id="staticRow34" rendered="true">
+									<caf_h:panelStaticCell id="staticCell34" rendered="true">
+										<caf_h:outputText value="#{StudentTaskV2ViewDefaultviewView.reassignToUser.result.error_text}" raw="true"
+											id="htmlOutputText53"></caf_h:outputText>
+									</caf_h:panelStaticCell>
+								</caf_h:panelStaticRow>
+							</caf_h:panelBlock>
+							<f:facet name="other"></f:facet>
+							
+						</caf_h:modalDialog>
+						
+					</caf_h:panelStaticCell>
+					
+				</caf_h:panelStaticRow>
+				<caf_h:panelBlock id="scriptBlockPanel" rendered="true">
+					<caf_h:scriptBlock id="utilityScript" rendered="true" value="//This is a utility script block which contains methods called from other script blocks in this portlet&#10;&#10;//Show the change correspondence type error modal dialog&#10;function showChangeTaskTypeErrorDialog()&#10;{&#10;	CAF.model(&quot;#{activePageBean.clientIds['modalDialogErrorChangeTaskType']}&quot;).show();&#10;}&#10;&#10;//Show the reassign to TL Queue error modal dialog&#10;function showReassignTLQueueErrorDialog()&#10;{&#10;	CAF.model(&quot;#{activePageBean.clientIds['modalDialogErrorReassignTLQueue']}&quot;).show();&#10;}&#10;&#10;//Show the reassign to Work Queue error modal dialog&#10;function showReassignWorkQueueErrorDialog()&#10;{&#10;	CAF.model(&quot;#{activePageBean.clientIds['modalDialogErrorReassignWorkQueue']}&quot;).show();&#10;}&#10;&#10;//Show the reassign to User error modal dialog&#10;function showReassignUserErrorDialog()&#10;{&#10;	CAF.model(&quot;#{activePageBean.clientIds['modalDialogErrorReassignUser']}&quot;).show();&#10;}&#10;&#10;function showModalDialogPendDisplay()&#10;{&#10;	var modalDialogPend = CAF.model(&quot;#{activePageBean.clientIds['modalDialogPend']}&quot;);&#10;	modalDialogPend.setVisible(true);&#10;}&#10;"></caf_h:scriptBlock>
+					<caf_h:scriptBlock id="errorDialogScript" rendered="true" value="#{StudentTaskV2ViewDefaultviewView.control.errorDialogScript}"></caf_h:scriptBlock>
+				</caf_h:panelBlock>
+				<caf_h:panelHideable id="timerHideablePanel" rendered="true" progressFlashOnComplete="true" progressUseHideShowEffect="false" visible="false" lazy="false" refreshOnShow="false" twoPass="false" progressDelay="0">
+					<caf_h:panelPropertySubGroup label="Student Task View Refresh Timer"
+						id="timerSubGroup" rendered="true" disabled="false">
+						<f:facet name="label"></f:facet>
+						<caf_h:panelPropertyLine label="Last request"
+							id="propertyLine" rendered="true">
+							<caf_h:outputText value="#{StudentTaskV2ViewDefaultviewView.timer.lastRequestTime}" raw="false"
+								id="lastRequestTimeTextSTV" rendered="true" escape="true"></caf_h:outputText>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine label="Inactivity Time"
+							id="propertyLine1">
+							<caf_h:outputText value="#{StudentTaskV2ViewDefaultviewView.timer.inactivityTime}" raw="false"
+								id="timerTextSTV" rendered="true" escape="true"></caf_h:outputText>
+							<caf_h:outputText value=" minutes" raw="false"
+								id="unitText" rendered="true" escape="true"></caf_h:outputText>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine label="Time Left(sec)"
+							id="propertyLine2">
+							<caf_h:outputText value="insert text here" raw="false"
+								id="timeLeftTextSTV" rendered="true" escape="true"></caf_h:outputText>
+						</caf_h:panelPropertyLine>
+					</caf_h:panelPropertySubGroup>
+				</caf_h:panelHideable>
+
+				<caf_h:asyncCommandHidden id="refreshTaskHiddenCommandSTV" rendered="true" refresh="taskViewForm:refreshBlockPanel" disabled="false" action="#{StudentTaskV2ViewDefaultviewView.refreshTask}" immediate="false"></caf_h:asyncCommandHidden>
+				<caf_h:panelBlock id="timerBlockPanelSTV" rendered="true">
+					<caf_h:scriptBlock id="initialiseRefreshScriptSTV" rendered="#{StudentTaskV2ViewDefaultviewView.control.isProcessorUser}" value="function resetTaskTimerSTV() {&#10;	var timeLeft = CAF.model('#{activePageBean.clientIds['timerTextSTV']}').getValue()  * 60;&#10;	CAF.model('#{activePageBean.clientIds['timeLeftTextSTV']}').setValue(timeLeft);&#10;}&#10;&#10;function decrementTaskTimerSTV() {&#10;	var timeRemaining = CAF.model('#{activePageBean.clientIds['timeLeftTextSTV']}').getValue();&#10;	CAF.model('#{activePageBean.clientIds['timeLeftTextSTV']}').setValue(timeRemaining - 1);&#10;	if(timeRemaining &gt; 1) {&#10;		setTimeout(&quot;decrementTaskTimerSTV()&quot;,1000);&#10;	} else {&#10;		CAF.model('#{activePageBean.clientIds['refreshTaskHiddenCommandSTV']}').go();&#10;	}&#10;}&#10;resetTaskTimerSTV();&#10;decrementTaskTimerSTV();&#10;&#10;&#10;&#10;&#10;"></caf_h:scriptBlock>
+				</caf_h:panelBlock>
+				<caf_h:panelHideable id="optionalPanel" rendered="false">
+					<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+					<caf_h:panelPropertySubGroup
+						label='#{activePreferencesBean.portletResourcesProvider["view.task.task.info"]}'>
+						<f:facet name="label"></f:facet>
+						<caf_h:panelPropertyLine
+							label='#{activePreferencesBean.portletResourcesProvider["view.task.name"]}'>
+							<caf_h:outputText id="nameText"
+								value="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskInfo.name}"></caf_h:outputText>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine
+							label='#{activePreferencesBean.portletResourcesProvider["view.task.description"]}'>
+							<caf_h:outputText id="descriptionText"
+								value="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskInfo.description}"></caf_h:outputText>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine
+							label='#{activePreferencesBean.portletResourcesProvider["view.task.created.on"]}'>
+							<caf_h:outputText
+								value="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskInfo.createdDate}">
+								<caf_f:convertFormattedDateTime displayTime="true"
+									timePrecision="0"
+									pattern='#{portletUserAttributes["user.default.date.format"]}'
+									timeZone='#{portletUserAttributes["user.default.time_zone"]}'
+									patternTime='#{portletUserAttributes["user.default.time.format"]}'></caf_f:convertFormattedDateTime>
+							</caf_h:outputText>
+							<caf_h:outputFormat style="padding-left: 0.5em;&#10;"
+								id="htmlOutputFormat1"
+								value='#{activePreferencesBean.portletResourcesProvider["view.task.by"]}'>
+								<f:param
+									value="#{StudentTaskV2ViewDefaultviewView.taskDisplayProvider.createdByDisplayName}"></f:param>
+							</caf_h:outputFormat>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine
+							label='#{activePreferencesBean.portletResourcesProvider["view.task.last.modified"]}'>
+							<caf_h:outputText
+								value="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskInfo.lastModifiedDate}">
+								<caf_f:convertFormattedDateTime displayTime="true"
+									timePrecision="0"
+									pattern='#{portletUserAttributes["user.default.date.format"]}'
+									timeZone='#{portletUserAttributes["user.default.time_zone"]}'
+									patternTime='#{portletUserAttributes["user.default.time.format"]}'></caf_f:convertFormattedDateTime>
+							</caf_h:outputText>
+							<caf_h:outputFormat style="padding-left:0.5em"
+								id="htmlOutputFormat2"
+								value='#{activePreferencesBean.portletResourcesProvider["view.task.by"]}'>
+								<f:param
+									value="#{StudentTaskV2ViewDefaultviewView.taskDisplayProvider.lastModifiedDisplayName}"></f:param>
+							</caf_h:outputFormat>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine
+							label='#{activePreferencesBean.portletResourcesProvider["view.task.expires"]}'>
+							<caf_h:outputText
+								value="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskInfo.expireDate}">
+								<caf_f:convertFormattedDateTime displayTime="true"
+									timePrecision="0"
+									pattern='#{portletUserAttributes["user.default.date.format"]}'
+									timeZone='#{portletUserAttributes["user.default.time_zone"]}'
+									patternTime='#{portletUserAttributes["user.default.time.format"]}'></caf_f:convertFormattedDateTime>
+							</caf_h:outputText>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine
+							label='#{activePreferencesBean.portletResourcesProvider["view.task.status"]}'>
+							<caf_h:selectOneOutputText id="statusText"
+								value="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.taskInfo.status}">
+								<caf_f:selectItem itemValue="active" id="activeStatusItem"
+									itemLabel='#{activePreferencesBean.portletResourcesProvider["view.task.active"]}'></caf_f:selectItem>
+								<caf_f:selectItem itemValue="cancelled" id="cancelledStatusItem"
+									itemLabel='#{activePreferencesBean.portletResourcesProvider["view.task.canceled"]}'></caf_f:selectItem>
+								<caf_f:selectItem itemValue="completed" id="completedStatusItem"
+									itemLabel='#{activePreferencesBean.portletResourcesProvider["view.task.completed"]}'></caf_f:selectItem>
+								<caf_f:selectItem itemValue="error" id="errorStatusItem"
+									itemLabel='#{activePreferencesBean.portletResourcesProvider["view.task.error"]}'></caf_f:selectItem>
+								<caf_f:selectItem itemValue="expired" id="expiredStatusItem"
+									itemLabel='#{activePreferencesBean.portletResourcesProvider["view.task.expired"]}'></caf_f:selectItem>
+								<caf_f:selectItem itemValue="suspended" id="suspendedStatusItem"
+									itemLabel='#{activePreferencesBean.portletResourcesProvider["view.task.suspended"]}'></caf_f:selectItem>
+								<caf_f:selectItem itemValue="scheduled" id="scheduledStatusItem"
+									itemLabel='#{activePreferencesBean.portletResourcesProvider["view.task.scheduled"]}'></caf_f:selectItem>
+							</caf_h:selectOneOutputText>
+						</caf_h:panelPropertyLine>
+					</caf_h:panelPropertySubGroup>
+				</caf_h:panelHideable>
+			</caf_h:panelBlock>
+			<caf_h:panelBlock id="debugBlockPanel" rendered="#{StudentTaskV2ViewDefaultviewView.studentTaskV2View.showDebug}"><caf_h:panelSubmitGroup rendered="true" id="debugSubmitPanel">
+				<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+				<f:facet name="submit">
+					<caf_h:asyncCommandButton action="#{StudentTaskV2ViewDefaultviewView.submitTask}" disabled="#{not StudentTaskV2ViewDefaultviewView.taskDisplayProvider.activeStatus}" value='#{activePreferencesBean.portletResourcesProvider["view.task.submit"]}' rendered="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.autoAccept or StudentTaskV2ViewDefaultviewView.studentTaskV21.taskInfo.currentUserAccepted}"></caf_h:asyncCommandButton>
+				</f:facet>
+				<f:facet name="cancel">
+					<caf_h:commandButton action="#{StudentTaskV2ViewDefaultviewView.cancelView}" value='#{activePreferencesBean.portletResourcesProvider["view.task.return"]}' rendered="#{not empty activePreferencesBean.finishUrl}"></caf_h:commandButton>
+				</f:facet>
+				<f:facet name="previous">
+					<caf_h:asyncCommandButton action="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.acceptTask}" disabled="#{not StudentTaskV2ViewDefaultviewView.taskDisplayProvider.activeStatus}" value='#{activePreferencesBean.portletResourcesProvider["view.task.accept"]}' rendered="#{not StudentTaskV2ViewDefaultviewView.studentTaskV21.autoAccept and not StudentTaskV2ViewDefaultviewView.studentTaskV21.taskInfo.currentUserAccepted}"></caf_h:asyncCommandButton>
+				</f:facet>
+				<f:facet name="next">
+					<caf_h:asyncCommandButton action="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.unacceptTask}" disabled="#{not StudentTaskV2ViewDefaultviewView.taskDisplayProvider.activeStatus}" value='#{activePreferencesBean.portletResourcesProvider["view.task.release"]}' rendered="#{not StudentTaskV2ViewDefaultviewView.studentTaskV21.autoAccept and StudentTaskV2ViewDefaultviewView.studentTaskV21.taskInfo.currentUserAccepted}"></caf_h:asyncCommandButton>
+				</f:facet>
+				<caf_h:commandButton action="#{StudentTaskV2ViewDefaultviewView.completeTask}" disabled="#{not StudentTaskV2ViewDefaultviewView.taskDisplayProvider.activeStatus}" value='#{activePreferencesBean.portletResourcesProvider["view.task.complete"]}' rendered="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.autoAccept or StudentTaskV2ViewDefaultviewView.studentTaskV21.taskInfo.currentUserAccepted}"></caf_h:commandButton>
+				<caf_h:oneWayToggleButton rendered="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.adhocRouting}" for=":assignToForm:assignedPrincipalPicker" disabled="#{not StudentTaskV2ViewDefaultviewView.taskDisplayProvider.activeStatus}" id="toggleAssignedPrincipalPicker" value='#{activePreferencesBean.portletResourcesProvider["view.task.assign.users"]}' way="show"></caf_h:oneWayToggleButton>
+			</caf_h:panelSubmitGroup></caf_h:panelBlock>
+
+
+
+
+
+
+			
+		</caf_h:form>
+		<caf_h:form defaultFocus="_first" id="assignToForm"
+			rendered="#{StudentTaskV2ViewDefaultviewView.studentTaskV21.adhocRouting}">
+			<mws_h:peoplePickerDialog groupSearchAllowed="false"
+				targetValue="#{StudentTaskV2ViewDefaultviewView.principalList}"
+				id="assignedPrincipalPicker"
+				applyButtonAction="#{StudentTaskV2ViewDefaultviewView.assignToPrincipals}">
+				<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+				<f:facet name="popupPanel">
+					<f:subview id="assignTargetPickerPopup">
+						<caf_h:asyncCommandLink id="showAvailability"
+							value='#{activePreferencesBean.portletResourcesProvider["view.task.show.availability"]}'
+							onclick="CAF.Popup.hideAll();" refresh="personCalendarDialog"
+							toggle="personCalendarDialog">
+							<f:param name="personURI" value="#{row.principalURI}"></f:param>
+						</caf_h:asyncCommandLink>
+					</f:subview>
+				</f:facet>
+			</mws_h:peoplePickerDialog>
+			<mws_h:personCalendarDialog id="personCalendarDialog"
+				personURI="#{param.personURI}"></mws_h:personCalendarDialog>
+		</caf_h:form>
+	</caf_f:view>
+</ui:composition>
+</html>

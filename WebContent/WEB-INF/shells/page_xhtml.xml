@@ -1,0 +1,53 @@
+<CONFIG xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xsi:noNamespaceSchemaLocation="http://www.webmethods.com/schema/xmlImport.xsd"
+>
+  <!-- Custom Application Folders -->
+  <context alias="folder.custom.apps">
+    <folder name="StudentTaskV2" userAlias="folder.StudentTaskV2.page">
+      <page>
+        <row>
+          <column width="100%">
+            <!-- TODO: define any portlet instances you want to show on the page here -->
+          </column>
+        </row>
+      </page>
+      <!-- TODO: define any additional nested sub-pages here -->
+    </folder>
+  </context>  
+
+  <!-- Declare WebSpace -->
+  <executeCommand commandName="addwebspace"
+      webspaceID="folder.StudentTaskV2.page"
+      alias="app.StudentTaskV2"
+  />  
+
+  <!-- Create Shell if it doesn't already exist -->
+  <context alias="folder.shells">
+    <wm_xt_shell unless="exists" 
+        name="StudentTaskV2 - page"
+        template="/studenttaskv2/page.xhtml"
+        parent="shell.noodle"
+        userAlias="shell.StudentTaskV2.page"/>
+  </context>
+  
+  <!-- Create Shell Rule if it doesn't already exist -->
+  <context alias="shell.rule.folder">
+    <wm_xt_portalrules unless="exists" 
+        name="StudentTaskV2 - page"
+        ruleText="portalResource isDescendant (&quot;folder.StudentTaskV2.page&quot;)"
+        targetURI="shell.StudentTaskV2.page"
+        info="-1"/>
+  </context>
+
+  
+  <!--  (optional) skin rule to match the shell rules. Uncomment if you want to specify a specific skin for your application pages. -->
+  <!--
+  <context alias="skin.rule.folder">
+    <wm_xt_portalrules unless="exists" 
+        name="StudentTaskV2 - page"
+        ruleText="portalResource isDescendant (&quot;folder.StudentTaskV2.page&quot;)"
+        targetURI="skin.noodle.twilight"
+        info="-1"/>
+  </context>
+  -->
+</CONFIG>

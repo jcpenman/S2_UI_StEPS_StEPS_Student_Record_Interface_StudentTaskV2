@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:caf_f="http://webmethods.com/jsf/caf/core"
+	xmlns:caf_h="http://webmethods.com/jsf/caf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+<ui:composition>
+	<caf_f:view
+		pageManagedBean="StudentTaskV2RelatedTasksViewDefaultviewView"
+		preferencesBean="StudentTaskV2RelatedTasksView">
+		<caf_f:design-time-attribute name="portlet"
+			value="StudentTaskV2RelatedTasksView"></caf_f:design-time-attribute>
+		<caf_h:formattedMessages id="messages"></caf_h:formattedMessages>
+		<caf_h:form defaultFocus="_first" id="defaultForm">
+			<caf_h:dataAsyncTable
+				rowClasses="portlet-section-body,portlet-section-alternate"
+				id="asyncTable"
+				value="#{StudentTaskV2RelatedTasksViewDefaultviewView.currentStudentTasks}"
+				var="currentStudTask" rows="5"
+				headerClass="portlet-section-subheader"
+				footerClass="portlet-section-footer"
+				selectedRowClass="portlet-section-selected" width="100%" first="0">
+				<f:facet name="caption"></f:facet>
+				<f:facet name="header">
+					<caf_h:outputText raw="true" id="htmlOutputText6"
+						value="Student Tasks"></caf_h:outputText>
+				</f:facet>
+				<f:facet name="footer">
+					<caf_h:dataPrevNext id="prevNext" showAlways="true">
+						<caf_h:panelBlock style="text-align:center;" id="blockPanel">
+							<caf_h:dataTotal id="dataTotal"></caf_h:dataTotal>
+						</caf_h:panelBlock>
+					</caf_h:dataPrevNext>
+				</f:facet>
+				<f:facet name="empty"></f:facet>
+				<caf_h:columnStandard id="htmlTableColumn" align="left">
+					<f:facet name="header">
+						<caf_h:outputText raw="true" id="htmlOutputText" value="Task ID"></caf_h:outputText>
+					</f:facet>
+					<caf_h:outputText raw="true" id="htmlOutputText2"
+						value="#{currentStudTask.taskID}"></caf_h:outputText>
+				</caf_h:columnStandard>
+				<caf_h:columnStandard id="htmlTableColumn2" align="left">
+					<f:facet name="header">
+						<caf_h:outputText raw="true" id="htmlOutputText4"
+							value="Task Type"></caf_h:outputText>
+					</f:facet>
+					<caf_h:outputText raw="true" id="htmlOutputText5"
+						value="#{currentStudTask.taskTypeDisplayLabel}"></caf_h:outputText>
+				</caf_h:columnStandard>
+				<caf_h:columnStandard id="htmlTableColumn1" align="left">
+					<f:facet name="header">
+						<caf_h:outputText raw="true" id="htmlOutputText1"
+							value="Last Accepted By"></caf_h:outputText>
+					</f:facet>
+					<caf_h:outputText raw="true" id="htmlOutputText3"
+						value="#{currentStudTask.lastAcceptedBy}"></caf_h:outputText>
+				</caf_h:columnStandard>
+				<caf_h:columnStandard id="htmlTableColumn4" align="left">
+					<caf_h:outputText value="#{currentStudTask.assignedTo}" raw="true"
+						id="htmlOutputText9"></caf_h:outputText>
+					<f:facet name="header">
+						<caf_h:outputText value="Assigned To" raw="true"
+							id="htmlOutputText7"></caf_h:outputText>
+					</f:facet>
+				</caf_h:columnStandard>
+				<caf_h:columnStandard id="htmlTableColumn3" align="left">
+					<caf_h:outputText value="#{currentStudTask.createdDate}" raw="true"
+						id="htmlOutputText8"></caf_h:outputText>
+					<f:facet name="header">
+						<caf_h:outputText value="Created Date" raw="true"
+							id="htmlOutputText10"></caf_h:outputText>
+					</f:facet>
+				</caf_h:columnStandard>
+				<caf_h:columnStandard id="htmlTableColumn5">
+					
+					<caf_h:asyncCommandButton value="Complete" id="completeButton" style="#{StudentTaskV2ViewDefaultviewView.control.buttonGroupController.genericControlButtonGroup.buttonGroupColour}" disabled="#{!currentStudTask.userCanAccept}" action="#{StudentTaskV2RelatedTasksViewDefaultviewView.completeRelatedTaskFromUI}" immediate="true">
+						<f:param id="parameter" name="selectedTaskID" value="#{currentStudTask.taskID}"></f:param>
+					</caf_h:asyncCommandButton>
+					<f:facet name="header"></f:facet>
+				</caf_h:columnStandard>
+			</caf_h:dataAsyncTable>
+		</caf_h:form>
+	</caf_f:view>
+</ui:composition>
+</html>

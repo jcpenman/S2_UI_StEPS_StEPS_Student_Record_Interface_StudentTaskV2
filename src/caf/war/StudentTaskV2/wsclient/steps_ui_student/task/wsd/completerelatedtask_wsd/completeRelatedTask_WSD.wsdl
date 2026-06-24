@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="completeRelatedTask_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student.Task.Flow.Framework.StudentRelatedTasks" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://s5957v/STEPS_UI_Student.Task.Flow.Framework.StudentRelatedTasks" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns1="http://WMSTEPSIS/STEPS_UI_Student.Task.Flow.Framework.StudentRelatedTasks">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/STEPS_UI_Student.Task.Flow.Framework.StudentRelatedTasks" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student.Task.Flow.Framework.StudentRelatedTasks" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+          <xsd:element name="completeRelatedTask" type="tns:completeRelatedTask"/>
+          <xsd:complexType name="completeRelatedTask">
+            <xsd:sequence>
+              <xsd:element name="taskID" nillable="true" type="xsd:string"/>
+              <xsd:element name="userID" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="completeRelatedTask_WSD_PortType_completeRelatedTask">
+    <wsdl:part name="parameters" element="tns1:completeRelatedTask">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="completeRelatedTask_WSD_PortType">
+    <wsdl:operation name="completeRelatedTask">
+      <wsdl:input message="tns1:completeRelatedTask_WSD_PortType_completeRelatedTask">
+    </wsdl:input>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Task_Flow_Framework_StudentRelatedTasks_completeRelatedTask_WSD_Binder" type="tns1:completeRelatedTask_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="completeRelatedTask">
+      <soap:operation soapAction="STEPS_UI_Student_Task_Flow_Framework_StudentRelatedTasks_completeRelatedTask_WSD_Binder_completeRelatedTask" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="STEPS_UI_Student.Task.WSD.completeRelatedTask_WSD">
+    <wsdl:port name="STEPS_UI_Student_Task_Flow_Framework_StudentRelatedTasks_completeRelatedTask_WSD_Port" binding="tns1:STEPS_UI_Student_Task_Flow_Framework_StudentRelatedTasks_completeRelatedTask_WSD_Binder">
+      <soap:address location="http://s5957v:5555/ws/STEPS_UI_Student.Task.WSD:completeRelatedTask_WSD/STEPS_UI_Student_Task_Flow_Framework_StudentRelatedTasks_completeRelatedTask_WSD_Port"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

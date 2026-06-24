@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="getTaskStatuses_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Task/WSD/getTaskStatuses_WSD" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Task/WSD/getTaskStatuses_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Task/WSD/getTaskStatuses_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Task/WSD/getTaskStatuses_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+          
+          <xsd:complexType name="getAppStatus">
+            <xsd:sequence>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getAppStatusResponse">
+            <xsd:sequence>
+              <xsd:element name="TaskStatuses" nillable="true" type="tns:ArrayOfGenericDD"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="GenericDD">
+            <xsd:sequence>
+              <xsd:element name="value" nillable="true" type="xsd:string"/>
+              <xsd:element name="label" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfGenericDD">
+<xsd:sequence>
+			<xsd:element name="ArrayOfGenericDDItem" type="tns:GenericDD" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getAppStatus" type="tns:getAppStatus"/>
+			<xsd:element name="getAppStatusResponse" type="tns:getAppStatusResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getTaskStatuses_WSD_PortType_getAppStatusResponse">
+    <wsdl:part name="parameters" element="tns:getAppStatusResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getTaskStatuses_WSD_PortType_getAppStatus">
+    <wsdl:part name="parameters" element="tns:getAppStatus">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getTaskStatuses_WSD_PortType">
+    <wsdl:operation name="getTaskStatuses">
+      <wsdl:input message="tns:getTaskStatuses_WSD_PortType_getAppStatus">
+    </wsdl:input>
+      <wsdl:output message="tns:getTaskStatuses_WSD_PortType_getAppStatusResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Task_WSD_getTaskStatuses_WSD_Binder" type="tns:getTaskStatuses_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getTaskStatuses">
+      <soap:operation soapAction="STEPS_UI_Student_Task_WSD_getTaskStatuses_WSD_Binder_getTaskStatuses" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getTaskStatuses_WSD">
+    <wsdl:port name="STEPS_UI_Student_Task_WSD_getTaskStatuses_WSD_Port" binding="tns:STEPS_UI_Student_Task_WSD_getTaskStatuses_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Task.WSD:getTaskStatuses_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
